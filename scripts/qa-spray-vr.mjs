@@ -109,16 +109,22 @@ async function run() {
     console.log('GEM_V4 mid-spray diag:', JSON.stringify(midSprayDiag));
     await page.screenshot({ path: resolve(OUT_DIR, '01b_gem_spray_mist_mid.png') });
 
-    // 충분히 젖은 후(미스트가 완전히 걷힌 뒤 젖은 스타킹 암화·광택 + 맨살 투명 물방울 줄기 확인)
+    // 충분히 젖은 직후(~0.35초: 짙은 젖은 스타킹 색감 + 맨살 위 스르륵 흘러내리는 투명 물줄기 확인)
     await page.evaluate(() => {
       const sim = window.__STOCKING_SIM__;
-      sim.simulateSpray('R', 0.66, 6, 0.50);
-      sim.simulateSpray('R', 0.88, 4, 0.50);
+      sim.simulateSpray('R', 0.64, 5, 0.50);
+      sim.simulateSpray('R', 0.92, 4, 0.50);
     });
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(320);
     const wetDiag = await page.evaluate(() => window.__STOCKING_SIM__.getWaterDiagnostics());
-    console.log('GEM_V4 wet diag:', JSON.stringify(wetDiag));
+    console.log('GEM_V4 wet-flowing diag:', JSON.stringify(wetDiag));
     await page.screenshot({ path: resolve(OUT_DIR, '01c_gem_wet_gloss_closeup.png') });
+
+    // ~2.8초 경과: 물줄기는 스르륵 사라지고 매끄러운 피부 광택 + 짙은 젖은 스타킹 색감만 남은 상태 확인
+    await page.waitForTimeout(2600);
+    const afterRunoffDiag = await page.evaluate(() => window.__STOCKING_SIM__.getWaterDiagnostics());
+    console.log('GEM_V4 after-runoff sheen diag:', JSON.stringify(afterRunoffDiag));
+    await page.screenshot({ path: resolve(OUT_DIR, '01e_gem_skin_sheen_after_runoff.png') });
 
     // 젖은 스타킹을 당겼다 놓을 때 물방울 비산 + 피부/반대쪽 다리 튐!
     await page.evaluate(() => {

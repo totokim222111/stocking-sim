@@ -119,6 +119,45 @@ describe('WaterSpraySystem', () => {
     sys.dispose();
   });
 
+  it('slides bare-skin rivulets away quickly while keeping silky skin sheen that slowly evaporates', () => {
+    const sys = new WaterSpraySystem();
+    const cam = new THREE.PerspectiveCamera();
+    const colR = createSyntheticCollider('R', -0.09);
+    const origin = new THREE.Vector3(0.2, 0.85, 0.5);
+    const hit = new THREE.Vector3(-0.09, 0.82, 0.065);
+
+    // 맨살 허벅지(legV=0.92 > cuffV=0.84)에 분무
+    for (let i = 0; i < 3; i++) {
+      sys.emitSprayBurst(origin, hit, 'R', 0.5, 0.92, 0.84, 1.0, 1.0);
+    }
+
+    // 0.3초 경과: 물줄기가 스르륵 흘러내리는 중이고 피부 광택(skinWet)도 높음
+    for (let f = 0; f < 18; f++) {
+      sys.step(1 / 60, cam, METRICS, [{ side: 'R', cuffV: 0.84, collider: colR }]);
+    }
+    const mid = sys.sampleWetness('R', 0.5, 0.92);
+    expect(mid.skinWet).toBeGreaterThan(0.45);
+    expect(mid.fabricWet).toBe(0);
+
+    // 3.5초 경과: 흘러내리던 물줄기는 완전히 사라졌지만, 피부 광택(skinWet)은 아직 은은히 유지됨
+    for (let f = 0; f < 210; f++) {
+      sys.step(1 / 60, cam, METRICS, [{ side: 'R', cuffV: 0.84, collider: colR }]);
+    }
+    const afterRunoff = sys.sampleWetness('R', 0.5, 0.92);
+    expect(sys.getDiagnostics().activeDrips).toBe(0);
+    expect(afterRunoff.bead).toBeLessThan(0.02);
+    expect(afterRunoff.skinWet).toBeGreaterThan(0.18);
+    expect(afterRunoff.skinWet).toBeLessThan(mid.skinWet);
+
+    // 25초 추가 경과: 피부 광택까지 깨끗하게 천천히 증발 완료
+    for (let f = 0; f < 1500; f++) {
+      sys.step(1 / 60, cam, METRICS, [{ side: 'R', cuffV: 0.84, collider: colR }]);
+    }
+    const afterDry = sys.sampleWetness('R', 0.5, 0.92);
+    expect(afterDry.skinWet).toBeLessThan(0.01);
+    sys.dispose();
+  });
+
   it('respects Quest 2 VR performance droplet budget cap', () => {
     const sys = new WaterSpraySystem();
     sys.setQualityBudget(true);

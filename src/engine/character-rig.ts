@@ -549,9 +549,10 @@ export function enhanceSkinMaterial(
                + texture2D(uTissueMap, vec2(u3, vRow)) * w3;
         }
 
-        float evalFragSkinHeight(out float outTearRimAO, out vec3 outWetInfo) {
+        float evalFragSkinHeight(out float outTearRimAO, out vec3 outWetInfo, out vec2 outRivGrad) {
           outTearRimAO = 0.0;
           outWetInfo = vec3(0.0);
+          outRivGrad = vec2(0.0);
           if (abs(vLegCoord.x) < 0.5 || vLegSoftness < 0.001) return 0.0;
           float sideSign = vLegCoord.x;
           float legV = vLegCoord.y;
@@ -564,20 +565,19 @@ export function enhanceSkinMaterial(
           vec4 tissueF = sampleTissueCubic(legV, sideSign);
           float h = tissueF.r * 0.00085 * uSkinMicroScale * (0.22 + 0.78 * soft);
 
-          // 4탭 부드러운 필터링으로 WetMap 8비트 텍셀 계단 노이즈를 완전 제거
+          // 5탭 부드러운 필터링으로 WetMap 샘플링 (피부 자체 굴곡 h는 절대 변형하지 않아 피부병변 느낌 0%)
           vec2 wetUv = vec2(legU, clamp(legV / 1.16, 0.0, 1.0));
-          vec2 texel = vec2(1.0 / 384.0);
+          vec2 texel = vec2(1.0 / 256.0);
           vec4 wC = sideSign > 0.0 ? texture2D(uWetMapL, wetUv) : texture2D(uWetMapR, wetUv);
           vec4 wL = sideSign > 0.0 ? texture2D(uWetMapL, wetUv - vec2(texel.x, 0.0)) : texture2D(uWetMapR, wetUv - vec2(texel.x, 0.0));
           vec4 wR = sideSign > 0.0 ? texture2D(uWetMapL, wetUv + vec2(texel.x, 0.0)) : texture2D(uWetMapR, wetUv + vec2(texel.x, 0.0));
           vec4 wD = sideSign > 0.0 ? texture2D(uWetMapL, wetUv - vec2(0.0, texel.y)) : texture2D(uWetMapR, wetUv - vec2(0.0, texel.y));
           vec4 wU = sideSign > 0.0 ? texture2D(uWetMapL, wetUv + vec2(0.0, texel.y)) : texture2D(uWetMapR, wetUv + vec2(0.0, texel.y));
           vec4 wetF = wC * 0.40 + (wL + wR + wD + wU) * 0.15;
+          // x=skinSheen(은은한 피부 광택), y=rivuletFlow(스르륵 흘러내리는 순간 물줄기), z=freshFilm(직후 수막)
           outWetInfo = vec3(wetF.g, wetF.b, wetF.a);
-          // 매끄러운 물방울 돔 곡률(과도한 급경사 없이 은은한 투명 구슬 볼륨)
-          float smoothBead = smoothstep(0.14, 0.88, wetF.b);
-          float smoothDrip = smoothstep(0.12, 0.85, wetF.a);
-          h += (smoothBead * 0.00072 + smoothDrip * 0.00038) * uSkinMicroScale;
+          // 물줄기 스페큘러 전용 해석적 기울기 (피부 디퓨즈 노멀에는 일절 적용하지 않음!)
+          outRivGrad = vec2(wR.b - wL.b, wU.b - wD.b);
 
           if (isKneehigh < 0.5) {
             float covered = tissueF.b;
@@ -618,13 +618,11 @@ export function enhanceSkinMaterial(
         // 오버니/니하이 경계 눌림 미세 음영(Skindentation AO) + 당김 눌림 음영 + 올나감 테두리 그림자
         float tearRimAO = 0.0;
         vec3 skinWetInfo = vec3(0.0);
-        float skinBumpH = evalFragSkinHeight(tearRimAO, skinWetInfo);
+        vec2 skinRivGrad = vec2(0.0);
+        float skinBumpH = evalFragSkinHeight(tearRimAO, skinWetInfo, skinRivGrad);
         float creaseAO = clamp(vCuffGroove * 0.22 + vPullIndent * 0.14 + tearRimAO * 0.16, 0.0, 0.36);
         diffuseColor.rgb *= (1.0 - creaseAO * vec3(0.55, 0.72, 0.80));
-        // 젖은 피부는 미세하게 깊고 촉촉한 색감 + 투명 물방울 가장자리 아주 섬세한 굴절 음영
-        float wetBeadEdge = smoothstep(0.22, 0.58, skinWetInfo.y) * (1.0 - smoothstep(0.66, 0.96, skinWetInfo.y));
-        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.91, 0.85, 0.82), clamp(skinWetInfo.x * 0.68, 0.0, 0.68));
-        diffuseColor.rgb *= (1.0 - wetBeadEdge * 0.055 - skinWetInfo.z * 0.03);
+        // 맑은 물은 피부색을 얼룩지게 어둡히거나 반점 테두리를 남기지 않는다 (순수 피부 톤 100% 보존)
 
         // 타격 직후 피부 홍조(Hit-Blush: 니하이삭스 강타 시 더 선명하고 붉은 자국)
         float totalBlush = 0.0;
@@ -650,14 +648,14 @@ export function enhanceSkinMaterial(
       .replace(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
-        // 젖은 피부 및 맺힌 투명 물방울 부위는 유리질 액체 광택으로 급감 (실제 PBR 소프트박스 반사 극대화)
-        float wetGloss = clamp(skinWetInfo.x * 0.94 + skinWetInfo.y * 0.85 + skinWetInfo.z * 0.70, 0.0, 1.0);
-        roughnessFactor = mix(roughnessFactor, 0.048, wetGloss);`,
+        // 촉촉하게 젖은 피부 광택: 과도한 플라스틱/오일 반사 없이 자연스럽게 은은한 수분 광택만 유지
+        float wetSheenRough = clamp(skinWetInfo.x * 0.88 + skinWetInfo.z * 0.55 + skinWetInfo.y * 0.50, 0.0, 1.0);
+        roughnessFactor = mix(roughnessFactor, 0.145, smoothstep(0.02, 0.90, wetSheenRough));`,
       )
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-        // 경계 눌림·올나감 솟음·당김 눌림·맺힌 투명 물방울의 스크린 공간 기울기로 실제 굴절/하이라이트 롤오버 생성
+        // 경계 눌림·올나감 솟음·당김 눌림의 스크린 공간 기울기 (물방울 돌기는 절대 피부 노멀에 넣지 않음!)
         if (abs(vLegCoord.x) > 0.5 && vLegSoftness > 0.001) {
           vec3 surfPos = -vViewPosition;
           vec3 dPosX = dFdx(surfPos);
@@ -676,22 +674,44 @@ export function enhanceSkinMaterial(
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        // 부드러운 피하산란(SSS) 랩 음영 + 투명 물방울/수막의 날카로운 스튜디오 핀포인트 반사 (면 발광 없음!)
+        // 부드러운 피하산란(SSS) 랩 음영 + 피부 위 투명 수막 광택 & 스르륵 흐르는 물줄기 클리어코트 반사
+        vec3 skinN = normalize(normal);
         vec3 skinViewV = normalize(vViewPosition);
-        float skinNdv = clamp(abs(dot(normalize(normal), skinViewV)), 0.0, 1.0);
+        float skinNdv = clamp(abs(dot(skinN, skinViewV)), 0.0, 1.0);
         float skinRim = pow(1.0 - skinNdv, 2.1);
         totalEmissiveRadiance += diffuseColor.rgb * vec3(0.24, 0.11, 0.09) * skinRim * 0.32;
-        if (skinWetInfo.x > 0.04 || skinWetInfo.y > 0.08 || skinWetInfo.z > 0.08) {
-          vec3 keyHalf = normalize(normalize(vec3(0.45, 0.72, 0.55)) + skinViewV);
-          vec3 fillHalf = normalize(normalize(vec3(-0.62, 0.45, 0.64)) + skinViewV);
-          float sharpSpec = pow(max(0.0, dot(normalize(normal), keyHalf)), 110.0) * 1.45
-                          + pow(max(0.0, dot(normalize(normal), fillHalf)), 85.0) * 0.65;
-          float wetMask = clamp(skinWetInfo.x * 0.55 + skinWetInfo.y * 0.95 + skinWetInfo.z * 0.75, 0.0, 1.0);
-          totalEmissiveRadiance += vec3(0.95, 0.98, 1.0) * sharpSpec * wetMask;
+
+        float sheenMask = smoothstep(0.04, 0.92, clamp(skinWetInfo.x * 0.82 + skinWetInfo.z * 0.42, 0.0, 1.0));
+        if (sheenMask > 0.005 || skinWetInfo.y > 0.03) {
+          vec3 keyHalf = normalize(normalize(vec3(0.42, 0.68, 0.58)) + skinViewV);
+          vec3 fillHalf = normalize(normalize(vec3(-0.58, 0.44, 0.68)) + skinViewV);
+
+          // 1) 매끄러운 피부 곡면을 따라 은은하게 유지되다 천천히 사라지는 촉촉한 수분 광택 (하얗게 뜨지 않게 절제)
+          if (sheenMask > 0.005) {
+            float broadSheen = pow(max(0.0, dot(skinN, keyHalf)), 28.0) * 0.11
+                             + pow(max(0.0, dot(skinN, fillHalf)), 24.0) * 0.06;
+            float crispSheen = pow(max(0.0, dot(skinN, keyHalf)), 96.0) * 0.28
+                             + pow(max(0.0, dot(skinN, fillHalf)), 78.0) * 0.13;
+            float fresSheen = pow(1.0 - skinNdv, 3.4) * 0.055;
+            totalEmissiveRadiance += vec3(0.98, 0.97, 0.99) * (broadSheen + crispSheen + fresSheen) * sheenMask;
+          }
+
+          // 2) 스르륵 흘러내리다 <1초 만에 사라지는 투명 물줄기 전용 클리어코트 반사선 (피부 디퓨즈·굴곡 미접촉!)
+          if (skinWetInfo.y > 0.03) {
+            vec3 upRef = abs(skinN.y) < 0.92 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+            vec3 tangU = normalize(cross(upRef, skinN));
+            vec3 tangV = normalize(cross(skinN, tangU));
+            vec3 waterN = normalize(skinN - tangU * (skinRivGrad.x * 1.45) - tangV * (skinRivGrad.y * 1.45));
+            float rivSpec = pow(max(0.0, dot(waterN, keyHalf)), 108.0) * 0.95
+                          + pow(max(0.0, dot(waterN, fillHalf)), 82.0) * 0.48;
+            float rivEdge = clamp(length(skinRivGrad) * 1.65, 0.0, 1.0);
+            float rivSilky = smoothstep(0.05, 0.85, skinWetInfo.y);
+            totalEmissiveRadiance += vec3(0.94, 0.98, 1.0) * (rivSpec + rivEdge * 0.12 * (0.4 + 0.6 * (1.0 - skinNdv))) * rivSilky;
+          }
         }`,
       );
   };
-  material.customProgramCacheKey = () => 'stocking-sim-skin-v8';
+  material.customProgramCacheKey = () => 'stocking-sim-skin-v10';
   material.needsUpdate = true;
 }
 
