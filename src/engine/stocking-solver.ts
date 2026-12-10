@@ -176,6 +176,27 @@ export class StockingLegSolver {
     return this.particleLegV[this.pinch.grabParticle] ?? -1;
   }
 
+  getActivePinchSample(): {
+    pos: THREE.Vector3;
+    normal: THREE.Vector3;
+    u: number;
+    legV: number;
+    speed: number;
+  } | null {
+    if (!this.pinch.active || this.pinch.intent !== 'tent' || this.pinch.grabParticle < 0) return null;
+    const gp = this.pinch.grabParticle;
+    const p3 = gp * 3;
+    this.pullOriginOut.set(this.pos[p3], this.pos[p3 + 1], this.pos[p3 + 2]);
+    this.pullDirOut.set(this.restNorm[p3], this.restNorm[p3 + 1], this.restNorm[p3 + 2]);
+    return {
+      pos: this.pullOriginOut,
+      normal: this.pullDirOut,
+      u: this.particleUv[gp * 2],
+      legV: this.particleLegV[gp] ?? 0.5,
+      speed: this.pinch.speedWorld,
+    };
+  }
+
   constructor(
     data: FittedLegSleeveData,
     ladder: LadderRunSimulator,
@@ -1172,6 +1193,7 @@ export class StockingLegSolver {
           side: this.side,
           uv: [this.particleUv[hitIdx * 2], this.particleUv[hitIdx * 2 + 1]],
           worldPos: [this.restWorld[p3], this.restWorld[p3 + 1], this.restWorld[p3 + 2]],
+          worldNormal: [this.restNorm[p3], this.restNorm[p3 + 1], this.restNorm[p3 + 2]],
           intensity: Math.min(1, hitIntensity * elastBoost),
           styleMode: this.styleMode,
           slapStrength: isKneehigh ? 1.42 : 1.0,

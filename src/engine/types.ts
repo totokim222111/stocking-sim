@@ -10,7 +10,9 @@ export type StockingPattern = 'plain' | 'backseam' | 'fishnet' | 'ribbed' | 'dot
 
 export type LightingPresetId = 'dark_studio' | 'rim_dramatic' | 'bright_studio';
 
-export type InteractionMode = 'pull' | 'tear' | 'orbit';
+export type InteractionMode = 'pull' | 'tear' | 'spray' | 'orbit';
+
+export type VrQualityTier = 'performance' | 'balanced';
 
 export type PosePresetId = 'stand' | 'close_knees' | 'straight' | 'sit';
 
@@ -59,6 +61,7 @@ export interface SnapImpactEvent {
   side: LegSide;
   uv: [number, number];
   worldPos: [number, number, number];
+  worldNormal?: [number, number, number];
   intensity: number;
   styleMode: StockingStyleMode;
   slapStrength: number;
@@ -119,6 +122,8 @@ export interface SkinBlushUniforms {
   uSlouch: { value: THREE.Vector2 };
   uRunMapL: { value: THREE.Texture };
   uRunMapR: { value: THREE.Texture };
+  uWetMapL: { value: THREE.Texture };
+  uWetMapR: { value: THREE.Texture };
   uTissueMap: { value: THREE.Texture };
   uPullPos: { value: THREE.Vector3 };
   uPullDir: { value: THREE.Vector3 };

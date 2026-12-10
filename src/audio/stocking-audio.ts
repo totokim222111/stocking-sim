@@ -16,6 +16,8 @@ export class StockingAudioEngine {
   private muted = false;
   private lastLadderTickTime = 0;
   private lastFlinchTime = 0;
+  private lastSprayTime = 0;
+  private lastSplashTime = 0;
   private smoothedSpeed = 0;
 
   get isMuted(): boolean {
@@ -136,14 +138,15 @@ export class StockingAudioEngine {
 
   /**
    * 놓은 스타킹/니하이가 피부에 부딪힐 때 찰싹! 타격음을 합성한다.
-   * 니하이삭스는 더 묵직한 고무단+피부 찰싹임, 시어 스타킹은 날렵한 나일론 스냅음을 낸다.
+   * 젖은 상태(wetness > 0)에서는 물막이 터지는 촉촉한 "피챡/찰싹!" 질감을 겹친다.
    */
-  playSnapSlap(intensity: number, denier: number, isKneehigh = false): void {
+  playSnapSlap(intensity: number, denier: number, isKneehigh = false, wetness = 0): void {
     if (!this.ctx || !this.masterGain || !this.noiseBuffer || this.muted) return;
     const ctx = this.ctx;
     const now = ctx.currentTime;
     const power = Math.max(0.1, Math.min(1.2, intensity * (isKneehigh ? 1.18 : 1.0)));
     const denNorm = (denier - 10) / 70;
+    const wet = Math.max(0, Math.min(1, wetness));
 
     // 1. 피부 찰싹 저역 탄성 펀치
     const osc = ctx.createOscillator();
@@ -181,6 +184,111 @@ export class StockingAudioEngine {
     crackFilter.connect(crackGain);
     crackGain.connect(this.masterGain);
     crack.start(now, Math.random() * 0.8, 0.065);
+
+    // 3. 젖은 스타킹 타격 시 물막 파열 + 사방으로 튀는 미세 물방울 소리
+    if (wet > 0.08) {
+      this.playWaterSplash(power * (0.45 + wet * 0.85));
+    }
+  }
+
+  /**
+   * 분무기 압력 노즐 분사음("치이익—")을 합성한다.
+   */
+  playSprayMist(strength = 1.0): void {
+    if (!this.ctx || !this.masterGain || !this.noiseBuffer || this.muted) return;
+    const now = this.ctx.currentTime;
+    if (now - this.lastSprayTime < 0.16) return;
+    this.lastSprayTime = now;
+
+    const p = Math.max(0.25, Math.min(1.2, strength));
+
+    // 고역 미세 안개 노즐 쉬이익
+    const mistSrc = this.ctx.createBufferSource();
+    mistSrc.buffer = this.noiseBuffer;
+    mistSrc.playbackRate.value = 1.85 + Math.random() * 0.25;
+
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(3400, now);
+
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(5200 + Math.random() * 650, now);
+    bp.frequency.exponentialRampToValueAtTime(3100, now + 0.17);
+    bp.Q.value = 0.85;
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.19 * p, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+
+    mistSrc.connect(hp);
+    hp.connect(bp);
+    bp.connect(gain);
+    gain.connect(this.masterGain);
+    mistSrc.start(now, Math.random() * 0.9, 0.21);
+
+    // 노즐 밸브 짧은 펌프 클릭
+    const click = this.ctx.createOscillator();
+    const clickGain = this.ctx.createGain();
+    click.type = 'sine';
+    click.frequency.setValueAtTime(920, now);
+    click.frequency.exponentialRampToValueAtTime(280, now + 0.018);
+    clickGain.gain.setValueAtTime(0.045 * p, now);
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+    click.connect(clickGain);
+    clickGain.connect(this.masterGain);
+    click.start(now);
+    click.stop(now + 0.022);
+  }
+
+  /**
+   * 젖은 스타킹을 튕길 때 피부와 주변으로 물방울이 튀는 청량한 스플래시 사운드.
+   */
+  playWaterSplash(intensity = 0.7): void {
+    if (!this.ctx || !this.masterGain || !this.noiseBuffer || this.muted) return;
+    const now = this.ctx.currentTime;
+    if (now - this.lastSplashTime < 0.07) return;
+    this.lastSplashTime = now;
+
+    const p = Math.max(0.15, Math.min(1.2, intensity));
+
+    // 물막 파열 스플래시 버스트
+    const burst = this.ctx.createBufferSource();
+    burst.buffer = this.noiseBuffer;
+    burst.playbackRate.value = 1.45;
+    const filt = this.ctx.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.setValueAtTime(3400, now);
+    filt.frequency.exponentialRampToValueAtTime(1150, now + 0.11);
+    filt.Q.value = 1.1;
+    const bGain = this.ctx.createGain();
+    bGain.gain.setValueAtTime(0.001, now);
+    bGain.gain.linearRampToValueAtTime(0.24 * p, now + 0.004);
+    bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    burst.connect(filt);
+    filt.connect(bGain);
+    bGain.connect(this.masterGain);
+    burst.start(now, Math.random() * 0.7, 0.14);
+
+    // 튕겨 나간 작은 물방울들이 피부/바닥에 떨어지는 3~5개 미세 '톡톡' 공명음
+    const dropCount = Math.min(5, Math.max(2, Math.round(2 + p * 3)));
+    for (let i = 0; i < dropCount; i++) {
+      const t0 = now + 0.015 + i * 0.022 + Math.random() * 0.018;
+      const osc = this.ctx.createOscillator();
+      const dGain = this.ctx.createGain();
+      osc.type = 'sine';
+      const baseF = 1100 + Math.random() * 1400;
+      osc.frequency.setValueAtTime(baseF, t0);
+      osc.frequency.exponentialRampToValueAtTime(baseF * 1.55, t0 + 0.026);
+      dGain.gain.setValueAtTime(0.001, t0);
+      dGain.gain.linearRampToValueAtTime(0.032 * p * (1 - i * 0.14), t0 + 0.003);
+      dGain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.032);
+      osc.connect(dGain);
+      dGain.connect(this.masterGain);
+      osc.start(t0);
+      osc.stop(t0 + 0.036);
+    }
   }
 
   /**

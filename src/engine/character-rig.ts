@@ -331,6 +331,8 @@ export function createSkinBlushUniforms(): SkinBlushUniforms {
     uSlouch: { value: new THREE.Vector2(0, 0) },
     uRunMapL: { value: emptyTex },
     uRunMapR: { value: emptyTex },
+    uWetMapL: { value: emptyTex },
+    uWetMapR: { value: emptyTex },
     uTissueMap: { value: neutralTissue },
     uPullPos: { value: new THREE.Vector3(0, -10, 0) },
     uPullDir: { value: new THREE.Vector3(0, 0, 1) },
@@ -365,6 +367,8 @@ export function enhanceSkinMaterial(
     shader.uniforms.uSlouch = skinUniforms.uSlouch;
     shader.uniforms.uRunMapL = skinUniforms.uRunMapL;
     shader.uniforms.uRunMapR = skinUniforms.uRunMapR;
+    shader.uniforms.uWetMapL = skinUniforms.uWetMapL;
+    shader.uniforms.uWetMapR = skinUniforms.uWetMapR;
     shader.uniforms.uTissueMap = skinUniforms.uTissueMap;
     shader.uniforms.uPullPos = skinUniforms.uPullPos;
     shader.uniforms.uPullDir = skinUniforms.uPullDir;
@@ -386,6 +390,8 @@ export function enhanceSkinMaterial(
         uniform vec2 uSlouch;
         uniform sampler2D uRunMapL;
         uniform sampler2D uRunMapR;
+        uniform sampler2D uWetMapL;
+        uniform sampler2D uWetMapR;
         uniform sampler2D uTissueMap;
         uniform vec3 uPullPos;
         uniform vec3 uPullDir;
@@ -502,6 +508,8 @@ export function enhanceSkinMaterial(
         uniform vec2 uSlouch;
         uniform sampler2D uRunMapL;
         uniform sampler2D uRunMapR;
+        uniform sampler2D uWetMapL;
+        uniform sampler2D uWetMapR;
         uniform sampler2D uTissueMap;
         uniform vec3 uPullPos;
         uniform vec4 uPullInfo;
@@ -541,8 +549,9 @@ export function enhanceSkinMaterial(
                + texture2D(uTissueMap, vec2(u3, vRow)) * w3;
         }
 
-        float evalFragSkinHeight(out float outTearRimAO) {
+        float evalFragSkinHeight(out float outTearRimAO, out vec3 outWetInfo) {
           outTearRimAO = 0.0;
+          outWetInfo = vec3(0.0);
           if (abs(vLegCoord.x) < 0.5 || vLegSoftness < 0.001) return 0.0;
           float sideSign = vLegCoord.x;
           float legV = vLegCoord.y;
@@ -554,6 +563,21 @@ export function enhanceSkinMaterial(
 
           vec4 tissueF = sampleTissueCubic(legV, sideSign);
           float h = tissueF.r * 0.00085 * uSkinMicroScale * (0.22 + 0.78 * soft);
+
+          // 4탭 부드러운 필터링으로 WetMap 8비트 텍셀 계단 노이즈를 완전 제거
+          vec2 wetUv = vec2(legU, clamp(legV / 1.16, 0.0, 1.0));
+          vec2 texel = vec2(1.0 / 384.0);
+          vec4 wC = sideSign > 0.0 ? texture2D(uWetMapL, wetUv) : texture2D(uWetMapR, wetUv);
+          vec4 wL = sideSign > 0.0 ? texture2D(uWetMapL, wetUv - vec2(texel.x, 0.0)) : texture2D(uWetMapR, wetUv - vec2(texel.x, 0.0));
+          vec4 wR = sideSign > 0.0 ? texture2D(uWetMapL, wetUv + vec2(texel.x, 0.0)) : texture2D(uWetMapR, wetUv + vec2(texel.x, 0.0));
+          vec4 wD = sideSign > 0.0 ? texture2D(uWetMapL, wetUv - vec2(0.0, texel.y)) : texture2D(uWetMapR, wetUv - vec2(0.0, texel.y));
+          vec4 wU = sideSign > 0.0 ? texture2D(uWetMapL, wetUv + vec2(0.0, texel.y)) : texture2D(uWetMapR, wetUv + vec2(0.0, texel.y));
+          vec4 wetF = wC * 0.40 + (wL + wR + wD + wU) * 0.15;
+          outWetInfo = vec3(wetF.g, wetF.b, wetF.a);
+          // 매끄러운 물방울 돔 곡률(과도한 급경사 없이 은은한 투명 구슬 볼륨)
+          float smoothBead = smoothstep(0.14, 0.88, wetF.b);
+          float smoothDrip = smoothstep(0.12, 0.85, wetF.a);
+          h += (smoothBead * 0.00072 + smoothDrip * 0.00038) * uSkinMicroScale;
 
           if (isKneehigh < 0.5) {
             float covered = tissueF.b;
@@ -593,9 +617,14 @@ export function enhanceSkinMaterial(
 
         // 오버니/니하이 경계 눌림 미세 음영(Skindentation AO) + 당김 눌림 음영 + 올나감 테두리 그림자
         float tearRimAO = 0.0;
-        float skinBumpH = evalFragSkinHeight(tearRimAO);
+        vec3 skinWetInfo = vec3(0.0);
+        float skinBumpH = evalFragSkinHeight(tearRimAO, skinWetInfo);
         float creaseAO = clamp(vCuffGroove * 0.22 + vPullIndent * 0.14 + tearRimAO * 0.16, 0.0, 0.36);
         diffuseColor.rgb *= (1.0 - creaseAO * vec3(0.55, 0.72, 0.80));
+        // 젖은 피부는 미세하게 깊고 촉촉한 색감 + 투명 물방울 가장자리 아주 섬세한 굴절 음영
+        float wetBeadEdge = smoothstep(0.22, 0.58, skinWetInfo.y) * (1.0 - smoothstep(0.66, 0.96, skinWetInfo.y));
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.91, 0.85, 0.82), clamp(skinWetInfo.x * 0.68, 0.0, 0.68));
+        diffuseColor.rgb *= (1.0 - wetBeadEdge * 0.055 - skinWetInfo.z * 0.03);
 
         // 타격 직후 피부 홍조(Hit-Blush: 니하이삭스 강타 시 더 선명하고 붉은 자국)
         float totalBlush = 0.0;
@@ -619,9 +648,16 @@ export function enhanceSkinMaterial(
         diffuseColor.rgb = mix(diffuseColor.rgb, targetBlushCol, totalBlush);`,
       )
       .replace(
+        '#include <roughnessmap_fragment>',
+        `#include <roughnessmap_fragment>
+        // 젖은 피부 및 맺힌 투명 물방울 부위는 유리질 액체 광택으로 급감 (실제 PBR 소프트박스 반사 극대화)
+        float wetGloss = clamp(skinWetInfo.x * 0.94 + skinWetInfo.y * 0.85 + skinWetInfo.z * 0.70, 0.0, 1.0);
+        roughnessFactor = mix(roughnessFactor, 0.048, wetGloss);`,
+      )
+      .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-        // 경계 눌림·올나감 솟음·당김 눌림의 스크린 공간 기울기로 스튜디오 하이라이트 롤오버 생성
+        // 경계 눌림·올나감 솟음·당김 눌림·맺힌 투명 물방울의 스크린 공간 기울기로 실제 굴절/하이라이트 롤오버 생성
         if (abs(vLegCoord.x) > 0.5 && vLegSoftness > 0.001) {
           vec3 surfPos = -vViewPosition;
           vec3 dPosX = dFdx(surfPos);
@@ -633,19 +669,29 @@ export function enhanceSkinMaterial(
           float det = dot(dPosX, r1);
           if (abs(det) > 1e-8) {
             vec3 surfGrad = sign(det) * (dHx * r1 + dHy * r2);
-            normal = normalize(abs(det) * normal - surfGrad * 1.6);
+            normal = normalize(abs(det) * normal - surfGrad * 1.45);
           }
         }`,
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        // 부드러운 피하산란(SSS) 랩 음영: 시어 스타킹 아래에서도 살결 입체감 유지
-        float skinRim = pow(clamp(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.1);
-        totalEmissiveRadiance += diffuseColor.rgb * vec3(0.24, 0.11, 0.09) * skinRim * 0.32;`,
+        // 부드러운 피하산란(SSS) 랩 음영 + 투명 물방울/수막의 날카로운 스튜디오 핀포인트 반사 (면 발광 없음!)
+        vec3 skinViewV = normalize(vViewPosition);
+        float skinNdv = clamp(abs(dot(normalize(normal), skinViewV)), 0.0, 1.0);
+        float skinRim = pow(1.0 - skinNdv, 2.1);
+        totalEmissiveRadiance += diffuseColor.rgb * vec3(0.24, 0.11, 0.09) * skinRim * 0.32;
+        if (skinWetInfo.x > 0.04 || skinWetInfo.y > 0.08 || skinWetInfo.z > 0.08) {
+          vec3 keyHalf = normalize(normalize(vec3(0.45, 0.72, 0.55)) + skinViewV);
+          vec3 fillHalf = normalize(normalize(vec3(-0.62, 0.45, 0.64)) + skinViewV);
+          float sharpSpec = pow(max(0.0, dot(normalize(normal), keyHalf)), 110.0) * 1.45
+                          + pow(max(0.0, dot(normalize(normal), fillHalf)), 85.0) * 0.65;
+          float wetMask = clamp(skinWetInfo.x * 0.55 + skinWetInfo.y * 0.95 + skinWetInfo.z * 0.75, 0.0, 1.0);
+          totalEmissiveRadiance += vec3(0.95, 0.98, 1.0) * sharpSpec * wetMask;
+        }`,
       );
   };
-  material.customProgramCacheKey = () => 'stocking-sim-skin-v5';
+  material.customProgramCacheKey = () => 'stocking-sim-skin-v8';
   material.needsUpdate = true;
 }
 

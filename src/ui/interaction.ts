@@ -7,6 +7,7 @@ import type { InteractionMode } from '../engine/types';
 export interface InteractionCallbacks {
   getMode: () => InteractionMode;
   getSolvers: () => StockingLegSolver[];
+  onSprayAtRay: (ray: THREE.Ray) => boolean;
   onFirstInteract: () => void;
 }
 
@@ -28,6 +29,9 @@ export class StockingPointerController {
 
   private activePointerId: number | null = null;
   private activeSolver: StockingLegSolver | null = null;
+  private sprayingPointerId: number | null = null;
+  private sprayCooldown = 0;
+  private lastSprayClient = { x: 0, y: 0 };
   private pointers = new Map<number, { x: number; y: number }>();
 
   constructor(
@@ -59,23 +63,49 @@ export class StockingPointerController {
     return this.activeSolver;
   }
 
+  get isSpraying(): boolean {
+    return this.sprayingPointerId !== null;
+  }
+
+  update(dt: number): void {
+    if (this.sprayingPointerId === null) return;
+    if (this.callbacks.getMode() !== 'spray') {
+      this.stopSpraying();
+      return;
+    }
+    this.sprayCooldown -= dt;
+    if (this.sprayCooldown <= 0) {
+      this.updateNdc(this.lastSprayClient.x, this.lastSprayClient.y);
+      this.raycaster.setFromCamera(this.ndc, this.camera);
+      this.callbacks.onSprayAtRay(this.raycaster.ray);
+      this.sprayCooldown = 0.16;
+    }
+  }
+
   private updateNdc(clientX: number, clientY: number): void {
     const rect = this.canvas.getBoundingClientRect();
     this.ndc.x = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
     this.ndc.y = -((clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
   }
 
-  private updateReticle(clientX: number, clientY: number, strain: number, tearMode: boolean): void {
+  private updateReticle(clientX: number, clientY: number, strain: number, mode: 'pull' | 'tear' | 'spray'): void {
     if (!this.reticle) return;
-    this.reticle.style.transform = `translate3d(${clientX}px, ${clientY}px, 0) scale(${(1 + strain * 0.45).toFixed(3)})`;
+    const scale = mode === 'spray' ? 1.25 : 1 + strain * 0.45;
+    this.reticle.style.transform = `translate3d(${clientX}px, ${clientY}px, 0) scale(${scale.toFixed(3)})`;
     this.reticle.dataset.active = 'true';
-    this.reticle.dataset.mode = tearMode ? 'tear' : 'pull';
+    this.reticle.dataset.mode = mode;
     this.reticle.style.setProperty('--strain', strain.toFixed(3));
   }
 
   private hideReticle(): void {
     if (!this.reticle) return;
     this.reticle.dataset.active = 'false';
+  }
+
+  private stopSpraying(): void {
+    this.sprayingPointerId = null;
+    this.sprayCooldown = 0;
+    this.hideReticle();
   }
 
   private onPointerDown(e: PointerEvent): void {
@@ -85,6 +115,7 @@ export class StockingPointerController {
     // 멀티터치(2손가락 이상) 시 카메라 핀치/회전 우선
     if (this.pointers.size >= 2) {
       this.releasePinch();
+      this.stopSpraying();
       this.controls.enabled = true;
       return;
     }
@@ -95,11 +126,34 @@ export class StockingPointerController {
       return;
     }
 
+    this.updateNdc(e.clientX, e.clientY);
+    this.raycaster.setFromCamera(this.ndc, this.camera);
+
+    // 분무기 모드: 다리/스타킹을 가리키고 누르면 가압 분무 시작, 빈 곳은 시점 회전 허용
+    if (mode === 'spray') {
+      const hit = this.callbacks.onSprayAtRay(this.raycaster.ray);
+      if (!hit) {
+        this.controls.enabled = true;
+        return;
+      }
+      this.callbacks.onFirstInteract();
+      this.sprayingPointerId = e.pointerId;
+      this.lastSprayClient.x = e.clientX;
+      this.lastSprayClient.y = e.clientY;
+      this.sprayCooldown = 0.16;
+      this.controls.enabled = false;
+      try {
+        this.canvas.setPointerCapture(e.pointerId);
+      } catch {
+        // 합성 이벤트 무시
+      }
+      this.updateReticle(e.clientX, e.clientY, 0.35, 'spray');
+      return;
+    }
+
     const solvers = this.callbacks.getSolvers();
     if (solvers.length === 0) return;
 
-    this.updateNdc(e.clientX, e.clientY);
-    this.raycaster.setFromCamera(this.ndc, this.camera);
     const meshes = solvers.map((s) => s.meshFront);
     const hits = this.raycaster.intersectObjects(meshes, false);
 
@@ -133,20 +187,26 @@ export class StockingPointerController {
     this.dragPlane.setFromNormalAndCoplanarPoint(this.camDir.clone().negate(), hit.point);
 
     solver.beginPinch(hit.point, this.grabNormalWorld, mode === 'tear');
-    this.updateReticle(e.clientX, e.clientY, 0, mode === 'tear');
+    this.updateReticle(e.clientX, e.clientY, 0, mode === 'tear' ? 'tear' : 'pull');
   }
 
   private onPointerMove(e: PointerEvent): void {
     if (this.pointers.has(e.pointerId)) {
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     }
+
+    if (this.sprayingPointerId === e.pointerId) {
+      this.lastSprayClient.x = e.clientX;
+      this.lastSprayClient.y = e.clientY;
+      this.updateReticle(e.clientX, e.clientY, 0.35, 'spray');
+      return;
+    }
+
     if (!this.activeSolver || this.activePointerId !== e.pointerId) return;
 
     this.updateNdc(e.clientX, e.clientY);
     this.raycaster.setFromCamera(this.ndc, this.camera);
     if (this.raycaster.ray.intersectPlane(this.dragPlane, this.planeHit)) {
-      // 좌우 드래그에는 외향 법선 당김감을 더해 텐트를 직관적으로 만들고,
-      // 상하 드래그(오버니/니하이 윗단 무릎 내리기)는 순수 수직 축 이동이 유지되게 한다.
       if (!this.activeSolver.isCuffSliding) {
         const dx = this.planeHit.x - this.grabOriginWorld.x;
         const dz = this.planeHit.z - this.grabOriginWorld.z;
@@ -159,12 +219,25 @@ export class StockingPointerController {
       e.clientX,
       e.clientY,
       this.activeSolver.currentStrainRatio,
-      this.callbacks.getMode() === 'tear',
+      this.callbacks.getMode() === 'tear' ? 'tear' : 'pull',
     );
   }
 
   private onPointerUp(e: PointerEvent): void {
     this.pointers.delete(e.pointerId);
+    if (this.sprayingPointerId === e.pointerId) {
+      this.stopSpraying();
+      this.controls.enabled = true;
+      try {
+        if (this.canvas.hasPointerCapture(e.pointerId)) {
+          this.canvas.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // 무시
+      }
+      return;
+    }
+
     if (this.activePointerId === e.pointerId) {
       this.releasePinch();
       this.controls.enabled = true;

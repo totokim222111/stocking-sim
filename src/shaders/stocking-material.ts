@@ -7,6 +7,8 @@ export interface SharedStockingUniforms {
   uDenier: { value: number };
   uPattern: { value: number }; // 0: plain, 1: backseam, 2: fishnet, 3: ribbed, 4: dot, 5: lace
   uStyleMode: { value: number }; // 0: pantyhose, 1: overknee, 2: tech_overknee, 3: kneehigh
+  uCuffV: { value: THREE.Vector2 };
+  uSlouch: { value: THREE.Vector2 };
   uCapTopFadeY: { value: number };
   uCapBottomFadeY: { value: number };
   uCapScale: { value: number };
@@ -44,6 +46,8 @@ export function createSharedStockingUniforms(): SharedStockingUniforms {
     uDenier: { value: 22 },
     uPattern: { value: 0 },
     uStyleMode: { value: 1 },
+    uCuffV: { value: new THREE.Vector2(0.84, 0.84) },
+    uSlouch: { value: new THREE.Vector2(0, 0) },
     uCapTopFadeY: { value: 0.78 },
     uCapBottomFadeY: { value: 0.095 },
     uCapScale: { value: 1.0 },
@@ -150,6 +154,8 @@ vec3 evalTechOverkneeBand(vec2 stUv) {
  */
 export function createStockingSleeveMaterials(
   runMap: THREE.Texture,
+  wetMap: THREE.Texture,
+  sideSign: number,
   shared: SharedStockingUniforms,
 ): { back: THREE.MeshPhysicalMaterial; front: THREE.MeshPhysicalMaterial } {
   const makeMat = (side: THREE.Side, backPass: number) => {
@@ -177,7 +183,11 @@ export function createStockingSleeveMaterials(
       shader.uniforms.uDenier = shared.uDenier;
       shader.uniforms.uPattern = shared.uPattern;
       shader.uniforms.uStyleMode = shared.uStyleMode;
+      shader.uniforms.uCuffV = shared.uCuffV;
+      shader.uniforms.uSlouch = shared.uSlouch;
       shader.uniforms.uRunMap = { value: runMap };
+      shader.uniforms.uWetMap = { value: wetMap };
+      shader.uniforms.uSideSign = { value: sideSign };
       shader.uniforms.uBackPass = { value: backPass };
 
       shader.vertexShader = shader.vertexShader
@@ -207,7 +217,11 @@ export function createStockingSleeveMaterials(
           uniform float uDenier;
           uniform float uPattern;
           uniform float uStyleMode;
+          uniform vec2 uCuffV;
+          uniform vec2 uSlouch;
           uniform sampler2D uRunMap;
+          uniform sampler2D uWetMap;
+          uniform float uSideSign;
           uniform float uBackPass;
           varying vec2 vStockingUv;
           varying float vStretch;
@@ -224,6 +238,21 @@ export function createStockingSleeveMaterials(
           float isTechOverknee = step(1.5, uStyleMode) * (1.0 - step(2.5, uStyleMode));
           float isKneehigh = step(2.5, uStyleMode);
           float techBlueGlow = 0.0;
+
+          // 실시간 젖음(WetMap) 4탭 부드러운 샘플링
+          float wetCuff = uSideSign > 0.0 ? uCuffV.x : uCuffV.y;
+          float wetSlouch = uSideSign > 0.0 ? uSlouch.x : uSlouch.y;
+          float mappedLegV = pow(clamp(stUv.y, 0.0, 1.0), max(0.62, 1.0 - 0.34 * wetSlouch)) * wetCuff;
+          vec2 stWetUv = vec2(stUv.x, clamp(mappedLegV / 1.16, 0.0, 1.0));
+          vec2 stWetPx = vec2(1.0 / 384.0);
+          vec4 wetData = texture2D(uWetMap, stWetUv) * 0.44
+                       + (texture2D(uWetMap, stWetUv + vec2(stWetPx.x, 0.0))
+                        + texture2D(uWetMap, stWetUv - vec2(stWetPx.x, 0.0))
+                        + texture2D(uWetMap, stWetUv + vec2(0.0, stWetPx.y))
+                        + texture2D(uWetMap, stWetUv - vec2(0.0, stWetPx.y))) * 0.14;
+          float wetFabric = wetData.r;
+          float wetBead = wetData.b;
+          float wetDrip = wetData.a;
 
           vec3 viewN = normalize(vNormal);
           if (!gl_FrontFacing) viewN = -viewN;
@@ -252,12 +281,15 @@ export function createStockingSleeveMaterials(
             // 탄성 당김 시 니트 틈으로 아주 미세하게 피부가 비치는 정도만 허용
             float stretchThinSock = clamp((stretch - 1.0) * 0.22, 0.0, 0.14);
             alpha = clamp((0.96 - stretchThinSock + fresSock * 0.04) * (0.92 + 0.08 * topHem), 0.78, 0.99);
+            // 젖은 코튼 니하이는 더 묵직하고 어둡게 젖어 밀착
+            alpha = mix(alpha, max(0.86, alpha * 0.94), wetFabric * 0.7);
 
             dye = uNylonColor * (1.0 + microKnit + cuffZone * cuffRib - cuffSeam * 0.22 - foldValley * 0.34);
+            dye *= mix(1.0, 0.44, wetFabric * 0.92);
             // 코튼 특유의 은은한 가장자리 보풀(벨벳 림)
-            dye += vec3(0.045) * fresSock * (0.5 + 0.5 * dot(uNylonColor, vec3(0.33)));
+            dye += vec3(0.045) * fresSock * (0.5 + 0.5 * dot(uNylonColor, vec3(0.33))) * (1.0 - wetFabric * 0.6);
           } else {
-            // 팬티스타킹(0) / 오버니스타킹(1): 시어 나일론
+            // 팬티스타킹(0) / 오버니스타킹(1) / 테크 오버니(2): 시어 나일론
             float denNorm = clamp((uDenier - 10.0) / 70.0, 0.0, 1.0);
             float baseDensity = mix(0.22, 0.92, pow(denNorm, 0.72));
             float stretchThin = 1.0 / pow(stretch, 1.55);
@@ -293,6 +325,9 @@ export function createStockingSleeveMaterials(
               alpha = mix(0.06 + fresnel * 0.18, clamp(alpha + 0.35, 0.42, 0.96), laceMask);
             }
             alpha = clamp(alpha + patternMod * (1.0 - fishnetHole * 0.65), 0.02, 0.98);
+
+            // 젖은 시어 나일론: 수분 굴절률 정합으로 정면 비침이 깊어지고 짙은 먹색 젖은 실크처럼 밀착
+            alpha = mix(alpha, clamp(alpha * 0.76 + fresnel * 0.26, 0.14, 0.96), wetFabric * 0.78);
 
             // 오버니스타킹 상단 스캘럽 플로럴 레이스 밴드 또는 지피짱 기본 테크 블루 V라인 밴드
             float laceBand = 0.0;
@@ -351,6 +386,8 @@ export function createStockingSleeveMaterials(
 
             dye = uNylonColor * (1.0 + weave - bandCompression * 0.24 - tearShadow * 0.16 - foldValley * 0.28);
             dye *= mix(1.06, 0.58, fresnel);
+            // 젖은 스타킹 섬유 내부 전반사 흡수로 짙고 촉촉한 암화 (건조 부위와 또렷한 명암 대비!)
+            dye *= mix(1.0, 0.30, clamp(wetFabric * 0.96 + wetDrip * 0.32, 0.0, 1.0));
             dye = mix(dye, uNylonColor * 0.42, curledRim * 0.80);
             dye = mix(dye, uNylonColor * 0.72, laceBand * 0.55);
             dye = mix(dye, uNylonColor * 0.62, techWeltMask * 0.55);
@@ -375,10 +412,12 @@ export function createStockingSleeveMaterials(
           float isKneeR = step(2.5, uStyleMode);
           if (isKneeR > 0.5) {
             roughnessFactor = clamp(0.80 + vFold * 0.12, 0.72, 0.94);
+            roughnessFactor = mix(roughnessFactor, 0.24, clamp(wetFabric * 0.85 + wetBead * 0.35, 0.0, 1.0));
           } else {
             vec4 runRough = texture2D(uRunMap, vStockingUv);
             float stretchR = max(1.0, vStretch);
             roughnessFactor = clamp(mix(0.38, 0.24, clamp((stretchR - 1.0) * 1.4, 0.0, 1.0)) + runRough.g * 0.45 + vFold * 0.22 - techBlueGlow * 0.18, 0.14, 0.92);
+            roughnessFactor = mix(roughnessFactor, 0.048, clamp(wetFabric * 0.96 + wetBead * 0.65, 0.0, 1.0));
           }`,
         )
         .replace(
@@ -386,10 +425,19 @@ export function createStockingSleeveMaterials(
           `#include <emissivemap_fragment>
           if (techBlueGlow > 0.01) {
             totalEmissiveRadiance += vec3(0.04, 0.28, 0.90) * techBlueGlow * 0.44;
+          }
+          // 젖은 스타킹의 날카로운 스튜디오 소프트박스 수막 반사 (면 발광·우유빛 원천 차단!)
+          if (uBackPass < 0.5 && (wetFabric > 0.05 || wetBead > 0.12 || wetDrip > 0.12)) {
+            vec3 stKeyHalf = normalize(normalize(vec3(0.45, 0.72, 0.55)) + viewV);
+            vec3 stFillHalf = normalize(normalize(vec3(-0.62, 0.45, 0.64)) + viewV);
+            float stSpec = pow(max(0.0, dot(viewN, stKeyHalf)), 96.0) * 1.25
+                         + pow(max(0.0, dot(viewN, stFillHalf)), 76.0) * 0.55;
+            float stWetMask = clamp(wetFabric * 0.72 + wetBead * 0.90 + wetDrip * 0.65, 0.0, 1.0);
+            totalEmissiveRadiance += vec3(0.92, 0.96, 1.0) * stSpec * stWetMask;
           }`,
         );
     };
-    mat.customProgramCacheKey = () => `stocking-phys-sleeve-v5-${backPass}`;
+    mat.customProgramCacheKey = () => `stocking-phys-sleeve-v8-${backPass}`;
     return mat;
   };
 

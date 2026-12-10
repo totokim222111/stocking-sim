@@ -23,7 +23,9 @@ import type {
   LegSide,
   LightingPresetId,
   StockingConfig,
+  VrQualityTier,
 } from './engine/types';
+import { WaterSpraySystem } from './engine/water-spray';
 import {
   createSharedStockingUniforms,
   createStockingCapMaterial,
@@ -33,6 +35,7 @@ import {
 } from './shaders/stocking-material';
 import { StockingHud } from './ui/hud';
 import { StockingPointerController } from './ui/interaction';
+import { VrSessionManager } from './vr/vr-manager';
 
 interface SimRuntime {
   rig: CharacterRig;
@@ -310,10 +313,16 @@ async function bootstrap(): Promise<void> {
   contactShadow.position.y = 0.002;
   scene.add(contactShadow);
 
+  // 분무기 물안개·젖음·튕김 물튐 통합 시뮬레이터 (총 2 draw calls)
+  const waterSpray = new WaterSpraySystem();
+  scene.add(waterSpray.group);
+
   let activeCharacter: CharacterId = 'gemhwang';
   let activeManifest: Record<string, any> | undefined;
   let activeMotionClips: THREE.AnimationClip[] = [];
   let isSwitchingCharacter = false;
+  let vrOptimizedActive = false;
+  let vrQualityTier: VrQualityTier = 'performance';
   const assetCache = new Map<CharacterId, CharacterAssetBundle>();
 
   const initialPreset = CHARACTER_PRESETS[activeCharacter];
@@ -376,6 +385,37 @@ async function bootstrap(): Promise<void> {
 
   let runtime: SimRuntime | null = null;
   let totalImpactCount = 0;
+
+  /**
+   * VR 전용 그래픽·드로우콜 최적화 프로필 적용/해제.
+   * - VR 입장 시 실시간 그림자 패스(~25 draw calls, ~120k tris) 제거(바닥 접지 그림자로 대체),
+   *   스타킹 BackSide 2차 패스 생략(2 draw calls + 12k tris + 50% 반투명 필레이트 절감),
+   *   파티클·XPBD 서브스텝 경량화.
+   */
+  const applyVrGraphicsProfile = (optimized: boolean, tier: VrQualityTier) => {
+    vrOptimizedActive = optimized;
+    vrQualityTier = tier;
+
+    const disableRealShadows = optimized;
+    renderer.shadowMap.enabled = !disableRealShadows;
+    keyLight.castShadow = !disableRealShadows;
+
+    // VR 배경은 투명 CSS 그라데이션이 보이지 않으므로 스튜디오 다크 슬레이트 배경색 부여
+    scene.background = vr.isInVr ? new THREE.Color('#141f25') : null;
+    waterSpray.setQualityBudget(optimized && tier === 'performance');
+
+    if (runtime) {
+      const hideBackPass = optimized;
+      runtime.solverL.meshBack.visible = !hideBackPass;
+      runtime.solverR.meshBack.visible = !hideBackPass;
+      for (const m of runtime.rig.allMeshes) {
+        m.castShadow = !disableRealShadows;
+      }
+    }
+
+    document.body.classList.toggle('is-vr-session', vr.isInVr);
+    controls.enabled = !vr.isInVr;
+  };
 
   const updateFloorLevel = () => {
     if (!runtime) return;
@@ -483,6 +523,7 @@ async function bootstrap(): Promise<void> {
 
   const snapCamera = (preset: CameraPresetId, instant = false) => {
     activeCamPreset = preset;
+    if (vr.isInVr) return;
     const { pos, target } = computeCameraTarget(preset);
     if (instant) {
       camera.position.copy(pos);
@@ -543,6 +584,81 @@ async function bootstrap(): Promise<void> {
     },
   ];
 
+  // 분무기 광선 -> 스타킹/허벅지 피부 정밀 매핑 및 미스트 분사
+  const sprayRaycaster = new THREE.Raycaster();
+  const sprayNozzleOrigin = new THREE.Vector3();
+  const sprayCamRight = new THREE.Vector3();
+  const sprayCamUp = new THREE.Vector3();
+  const sprayCamDir = new THREE.Vector3();
+  const tmpImpactPos = new THREE.Vector3();
+  const tmpImpactNorm = new THREE.Vector3();
+
+  const sprayAlongRay = (origin: THREE.Vector3, dir: THREE.Vector3, fromDesktopCamera: boolean): boolean => {
+    if (!runtime) return false;
+    sprayRaycaster.ray.origin.copy(origin);
+    sprayRaycaster.ray.direction.copy(dir).normalize();
+
+    const targets: THREE.Object3D[] = [
+      runtime.solverL.meshFront,
+      runtime.solverR.meshFront,
+      ...runtime.rig.legSkinMeshes.filter((m) => m.visible),
+    ];
+    const hits = sprayRaycaster.intersectObjects(targets, false);
+    if (hits.length === 0) return false;
+
+    const hit = hits[0];
+    const m = runtime.rig.metrics;
+    const spanY = Math.max(0.15, m.topBandY - m.ankleBandY);
+    const legV = (hit.point.y - m.ankleBandY) / spanY;
+    if (legV < -0.02 || legV > 1.16) return false;
+
+    let side: LegSide;
+    let legU: number;
+    if (hit.object === runtime.solverL.meshFront) {
+      side = 'L';
+      legU = hit.uv ? hit.uv.x : 0.5;
+    } else if (hit.object === runtime.solverR.meshFront) {
+      side = 'R';
+      legU = hit.uv ? hit.uv.x : 0.5;
+    } else {
+      side = hit.point.x >= m.centerX ? 'L' : 'R';
+      const sleeve = side === 'L' ? runtime.fitted.left : runtime.fitted.right;
+      const row = Math.max(0, Math.min(sleeve.rows - 1, Math.round(Math.max(0, Math.min(1, legV)) * (sleeve.rows - 1))));
+      const cx = sleeve.rowCenters[row * 2];
+      const cz = sleeve.rowCenters[row * 2 + 1];
+      const ang = Math.atan2(hit.point.z - cz, hit.point.x - cx);
+      legU = (((ang + Math.PI * 0.5) / (Math.PI * 2)) % 1 + 1) % 1;
+    }
+
+    if (fromDesktopCamera) {
+      camera.getWorldDirection(sprayCamDir);
+      sprayCamRight.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+      sprayCamUp.setFromMatrixColumn(camera.matrixWorld, 1).normalize();
+      const s = m.scale;
+      sprayNozzleOrigin
+        .copy(camera.position)
+        .addScaledVector(sprayCamDir, 0.24 * s)
+        .addScaledVector(sprayCamRight, 0.22 * s)
+        .addScaledVector(sprayCamUp, -0.14 * s);
+    } else {
+      sprayNozzleOrigin.copy(origin);
+    }
+
+    const solver = side === 'L' ? runtime.solverL : runtime.solverR;
+    waterSpray.emitSprayBurst(
+      sprayNozzleOrigin,
+      hit.point,
+      side,
+      legU,
+      legV,
+      solver.currentCuffV,
+      m.scale,
+      1.0,
+    );
+    audio.playSprayMist(1.0);
+    return true;
+  };
+
   const loader = new GLTFLoader();
 
   const applyWearablesNow = () => {
@@ -565,6 +681,8 @@ async function bootstrap(): Promise<void> {
     su.uDenier.value = config.denier;
     su.uCuffV.value.set(runtime.solverL.currentCuffV, runtime.solverR.currentCuffV);
     su.uSlouch.value.set(runtime.solverL.slouchRatio, runtime.solverR.slouchRatio);
+    sharedUniforms.uCuffV.value.set(runtime.solverL.currentCuffV, runtime.solverR.currentCuffV);
+    sharedUniforms.uSlouch.value.set(runtime.solverL.slouchRatio, runtime.solverR.slouchRatio);
 
     const pull = runtime.solverL.getActivePullDeform() ?? runtime.solverR.getActivePullDeform();
     if (pull && pull.active) {
@@ -583,6 +701,7 @@ async function bootstrap(): Promise<void> {
     reportProgress = false,
   ) => {
     disposeRuntime();
+    waterSpray.clearAll();
     activeManifest = manifest;
     activeMotionClips = motionClips;
     scene.add(modelRoot);
@@ -611,10 +730,12 @@ async function bootstrap(): Promise<void> {
     const softTissue = new ThighSoftTissueSolver();
     rig.skinUniforms.uRunMapL.value = ladderL.texture;
     rig.skinUniforms.uRunMapR.value = ladderR.texture;
+    rig.skinUniforms.uWetMapL.value = waterSpray.wetMapL.texture;
+    rig.skinUniforms.uWetMapR.value = waterSpray.wetMapR.texture;
     rig.skinUniforms.uTissueMap.value = softTissue.texture;
 
-    const matsL = createStockingSleeveMaterials(ladderL.texture, sharedUniforms);
-    const matsR = createStockingSleeveMaterials(ladderR.texture, sharedUniforms);
+    const matsL = createStockingSleeveMaterials(ladderL.texture, waterSpray.wetMapL.texture, 1.0, sharedUniforms);
+    const matsR = createStockingSleeveMaterials(ladderR.texture, waterSpray.wetMapR.texture, -1.0, sharedUniforms);
 
     const solverL = new StockingLegSolver(fitted.left, ladderL, matsL.back, matsL.front, config.styleMode);
     const solverR = new StockingLegSolver(fitted.right, ladderR, matsR.back, matsR.front, config.styleMode);
@@ -623,7 +744,6 @@ async function bootstrap(): Promise<void> {
     scene.add(solverL.meshBack, solverL.meshFront, solverR.meshBack, solverR.meshFront);
 
     if (reportProgress) setLoadingProgress(93, '의상 · 헤어 2차 물리 안착 중...');
-    // 중요: 피팅이 깨끗한 레스트 포즈에서 끝난 뒤 2차 물리(치마/헤어/바스트/자켓)와 포즈 컨트롤러를 초기화한다.
     const secondary = new SecondaryPhysicsController(rig, manifest);
     await secondary.init();
 
@@ -662,11 +782,57 @@ async function bootstrap(): Promise<void> {
 
     updateFloorLevel();
     syncUniformsFromConfig();
+    applyVrGraphicsProfile(vrOptimizedActive, vrQualityTier);
     pushLiveSkinUniforms();
     snapCamera(activeCamPreset, true);
   };
 
   let hud: StockingHud | null = null;
+
+  const applyConfigPatch = (patch: Partial<StockingConfig>) => {
+    const styleChanged = patch.styleMode !== undefined && patch.styleMode !== config.styleMode;
+    const poseChanged = patch.pose !== undefined && patch.pose !== config.pose;
+    Object.assign(config, patch);
+    if (patch.lighting) applyLightingPreset(config.lighting);
+    syncUniformsFromConfig();
+    if (runtime) {
+      applyWearablesNow();
+      if (poseChanged) {
+        runtime.reactions.setPose(config.pose, !vr.isInVr);
+        if (!vr.isInVr) {
+          runtime.secondary.settle(16, 1 / 60);
+          runtime.solverL.snapToLiveRest();
+          runtime.solverR.snapToLiveRest();
+        }
+      }
+      if (styleChanged) {
+        runtime.solverL.setStyleMode(config.styleMode, false);
+        runtime.solverR.setStyleMode(config.styleMode, false);
+        const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
+        runtime.softTissue.snapToEquilibrium(tInL, tInR);
+        runtime.solverL.snapToLiveRest();
+        runtime.solverR.snapToLiveRest();
+      }
+      for (const bc of runtime.fitted.briefCaps) {
+        bc.visible = config.styleMode === 'pantyhose';
+      }
+      hud?.syncConfigControls(config, runtime.rig.capabilities);
+      pushLiveSkinUniforms();
+    }
+  };
+
+  const resetAllStockings = () => {
+    if (!runtime) return;
+    runtime.solverL.reset();
+    runtime.solverR.reset();
+    runtime.reactions.clearBlush();
+    waterSpray.clearAll();
+    const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
+    runtime.softTissue.snapToEquilibrium(tInL, tInR);
+    runtime.solverL.snapToLiveRest();
+    runtime.solverR.snapToLiveRest();
+    pushLiveSkinUniforms();
+  };
 
   const fetchCharacterBundle = async (charId: CharacterId): Promise<CharacterAssetBundle> => {
     const cached = assetCache.get(charId);
@@ -716,13 +882,12 @@ async function bootstrap(): Promise<void> {
       const preset = CHARACTER_PRESETS[charId];
       activeCharacter = charId;
 
-      if (!isInitial) {
+      if (!isInitial && !vr.isInVr) {
         showLoadingScreen(8, `${preset.name} 불러오는 중...`, charId);
-      } else {
+      } else if (isInitial) {
         setLoadingTheme(charId);
       }
 
-      // 캐릭터 고유 기본 착용 스타킹 및 기본 의상 세팅 적용
       config.styleMode = preset.defaultStyleMode;
       config.colorHex = preset.defaultColorHex;
       config.sheenHex = preset.defaultSheenHex;
@@ -734,39 +899,76 @@ async function bootstrap(): Promise<void> {
       config.showPouch = true;
 
       const bundle = await fetchCharacterBundle(charId);
-      setLoadingProgress(82, `${preset.name} 장면 구성 중...`);
-      // GLTFLoader.parseAsync는 버퍼를 소비하므로 캐시 원본 보존을 위해 slice(0) 전달
+      if (!vr.isInVr) setLoadingProgress(82, `${preset.name} 장면 구성 중...`);
       const gltf = await loader.parseAsync(bundle.pbrBuf.slice(0), '');
-      await buildRuntimeFromScene(gltf.scene, bundle.manifest, bundle.motionClips, true);
+      await buildRuntimeFromScene(gltf.scene, bundle.manifest, bundle.motionClips, !vr.isInVr);
 
       hud?.setActiveCharacter(charId);
       if (runtime) hud?.syncConfigControls(config, runtime.rig.capabilities);
-      hideLoadingScreen();
+      if (!vr.isInVr) hideLoadingScreen();
+      vr.refreshPanel();
     } finally {
       isSwitchingCharacter = false;
       hud?.setCharacterBusy(false);
     }
   };
 
+  // WebXR VR 매니저 (Quest 2 72Hz 드로우콜 최적화 + 표준 손 + 트리거 보정 + 분무기)
+  const vr = new VrSessionManager(renderer, scene, camera, {
+    getMode: () => interactionMode,
+    getCharacter: () => activeCharacter,
+    getStyleMode: () => config.styleMode,
+    getSolvers: () => (runtime ? [runtime.solverL, runtime.solverR] : []),
+    getSprayTargets: () =>
+      runtime ? [runtime.solverL.meshFront, runtime.solverR.meshFront, ...runtime.rig.legSkinMeshes] : [],
+    getFloorY: () => floorMesh.position.y,
+    getCharacterCenter: () =>
+      new THREE.Vector3(runtime?.rig.metrics.centerX ?? 0, 0, runtime?.rig.metrics.centerZ ?? 0),
+    onSprayFromRay: (origin, dir) => sprayAlongRay(origin, dir, false),
+    onPanelAction: (action) => {
+      switch (action.type) {
+        case 'mode':
+          interactionMode = action.value;
+          hud?.setMode(action.value);
+          break;
+        case 'character':
+          void switchCharacter(action.value, false);
+          break;
+        case 'style':
+          applyConfigPatch({ styleMode: action.value });
+          break;
+        case 'reset':
+          resetAllStockings();
+          break;
+        case 'dry':
+          waterSpray.clearAll();
+          break;
+        default:
+          break;
+      }
+    },
+    onVrStateChange: (optimized, tier) => {
+      applyVrGraphicsProfile(optimized, tier);
+    },
+    onCalibrationChange: (cal, calibrating) => {
+      hud?.syncVrControls(cal, calibrating);
+    },
+  });
+
   await switchCharacter('gemhwang', true);
 
   const initialCaps = runtime!.rig.capabilities;
-  hud = new StockingHud(hudRoot, config, activeCharacter, initialCaps, {
+  hud = new StockingHud(hudRoot, config, activeCharacter, initialCaps, vr.getCalibration(), {
     onModeChange: (m) => {
       interactionMode = m;
+      vr.refreshPanel();
     },
     onCameraPreset: (p) => {
       snapCamera(p, false);
     },
-    onResetStockings: () => {
-      if (!runtime) return;
-      runtime.solverL.reset();
-      runtime.solverR.reset();
-      runtime.reactions.clearBlush();
-      const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
-      runtime.softTissue.snapToEquilibrium(tInL, tInR);
-      runtime.solverL.snapToLiveRest();
-      runtime.solverR.snapToLiveRest();
+    onResetStockings: resetAllStockings,
+    onDryWater: () => {
+      waterSpray.clearAll();
     },
     onToggleMute: () => {
       audio.unlock();
@@ -776,27 +978,25 @@ async function bootstrap(): Promise<void> {
     onCharacterChange: (cid) => {
       void switchCharacter(cid, false);
     },
-    onConfigChange: (patch) => {
-      const styleChanged = patch.styleMode !== undefined && patch.styleMode !== config.styleMode;
-      Object.assign(config, patch);
-      if (patch.lighting) applyLightingPreset(config.lighting);
-      syncUniformsFromConfig();
-      if (runtime) {
-        applyWearablesNow();
-        runtime.reactions.setPose(config.pose);
-        if (styleChanged) {
-          runtime.solverL.setStyleMode(config.styleMode, false);
-          runtime.solverR.setStyleMode(config.styleMode, false);
-          const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
-          runtime.softTissue.snapToEquilibrium(tInL, tInR);
-          runtime.solverL.snapToLiveRest();
-          runtime.solverR.snapToLiveRest();
-        }
-        for (const bc of runtime.fitted.briefCaps) {
-          bc.visible = config.styleMode === 'pantyhose';
-        }
+    onConfigChange: applyConfigPatch,
+    onEnterVr: async () => {
+      audio.unlock();
+      const ok = await vr.enterVr();
+      if (!ok) {
+        hud?.showNotice('WebXR VR 헤드셋(Quest 2 등)이 감지되지 않았습니다. Quest 브라우저에서 VR 입장을 눌러주세요.');
       }
     },
+    onVrTierChange: (tier) => vr.setQualityTier(tier),
+    onVrToggleCalibrate: () => {
+      const next = !vr.isCalibrating;
+      vr.setCalibrating(next);
+      if (next && !vr.isInVr) {
+        hud?.showNotice('VR 입장 후 트리거를 누른 채 실제 손 각도·위치를 맞추고 떼면 저장됩니다.');
+      }
+    },
+    onVrToggleMirror: () => vr.setMirrorSymmetry(!vr.getCalibration().mirrorSymmetry),
+    onVrResetCalibration: () => vr.resetCalibration(),
+    onVrManualRightOffset: (offset) => vr.setManualHandOffset('right', offset),
     onUploadGlb: async (file) => {
       showLoadingScreen(20, '커스텀 GLB 불러오는 중...', activeCharacter);
       const buf = await file.arrayBuffer();
@@ -807,6 +1007,8 @@ async function bootstrap(): Promise<void> {
       hideLoadingScreen();
     },
   });
+
+  void vr.checkSupport().then((supported) => hud?.setVrSupport(supported));
 
   window.addEventListener('dragover', (e) => e.preventDefault());
   window.addEventListener('drop', async (e) => {
@@ -826,10 +1028,12 @@ async function bootstrap(): Promise<void> {
   const pointer = new StockingPointerController(canvas, camera, controls, audio, reticle, {
     getMode: () => interactionMode,
     getSolvers: () => (runtime ? [runtime.solverL, runtime.solverR] : []),
+    onSprayAtRay: (ray) => sprayAlongRay(ray.origin, ray.direction, true),
     onFirstInteract: () => hud?.dismissHint(),
   });
 
   window.addEventListener('resize', () => {
+    if (vr.isInVr) return;
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -839,6 +1043,52 @@ async function bootstrap(): Promise<void> {
     getMetrics: () => runtime?.rig.metrics ?? null,
     getCoverage: () => runtime?.fitted.coverageRatio ?? null,
     getCapabilities: () => runtime?.rig.capabilities ?? null,
+    getWaterDiagnostics: () => waterSpray.getDiagnostics(),
+    getVrMetrics: () => vr.getMetrics(),
+    setMode: (mode: InteractionMode) => {
+      interactionMode = mode;
+      hud?.setMode(mode);
+      vr.refreshPanel();
+    },
+    setVrOptimizationPreview: (active: boolean, tier?: VrQualityTier) => {
+      vr.setOptimizationPreview(active, tier);
+      return vr.getMetrics();
+    },
+    previewVrHandsAndPanel: (visible: boolean, sprayMode = false, calibrating = false) => {
+      vr.setPreviewShowcase(visible, sprayMode, calibrating);
+      return vr.getMetrics();
+    },
+    clearWater: () => waterSpray.clearAll(),
+    simulateSpray: (side: LegSide, legV = 0.68, bursts = 5, legU = 0.5) => {
+      if (!runtime) return null;
+      const solver = side === 'L' ? runtime.solverL : runtime.solverR;
+      const m = runtime.rig.metrics;
+      const s = m.scale;
+      const sleeve = side === 'L' ? runtime.fitted.left : runtime.fitted.right;
+      const clampedV = Math.max(0.05, Math.min(1.05, legV));
+      const row = Math.max(0, Math.min(sleeve.rows - 1, Math.round(Math.min(1, clampedV) * (sleeve.rows - 1))));
+      const frontC = Math.floor((((legU % 1) + 1) % 1) * sleeve.cols) % sleeve.cols;
+      const pIdx = row * sleeve.cols + frontC;
+      const hitPos = new THREE.Vector3(
+        solver.restWorld[pIdx * 3],
+        m.ankleBandY + clampedV * (m.topBandY - m.ankleBandY),
+        solver.restWorld[pIdx * 3 + 2],
+      );
+      const origin = hitPos.clone().add(new THREE.Vector3(0.24 * s, 0.04 * s, 0.42 * s));
+      for (let i = 0; i < bursts; i++) {
+        waterSpray.emitSprayBurst(
+          origin,
+          hitPos,
+          side,
+          legU + (i - bursts * 0.5) * 0.015,
+          clampedV + (i - bursts * 0.5) * 0.025,
+          solver.currentCuffV,
+          s,
+          1.15,
+        );
+      }
+      return waterSpray.getDiagnostics();
+    },
     switchCharacter: async (charId: CharacterId) => {
       await switchCharacter(charId, false);
       return {
@@ -865,35 +1115,7 @@ async function bootstrap(): Promise<void> {
       flinchAmount: runtime?.reactions.activeFlinchAmount ?? 0,
       impactCount: totalImpactCount,
     }),
-    setConfig: (patch: Partial<StockingConfig>) => {
-      const styleChanged = patch.styleMode !== undefined && patch.styleMode !== config.styleMode;
-      const poseChanged = patch.pose !== undefined && patch.pose !== config.pose;
-      Object.assign(config, patch);
-      if (patch.lighting) applyLightingPreset(config.lighting);
-      syncUniformsFromConfig();
-      if (runtime) {
-        applyWearablesNow();
-        if (poseChanged) {
-          runtime.reactions.setPose(config.pose, true);
-          runtime.secondary.settle(16, 1 / 60);
-          runtime.solverL.snapToLiveRest();
-          runtime.solverR.snapToLiveRest();
-        }
-        if (styleChanged) {
-          runtime.solverL.setStyleMode(config.styleMode, false);
-          runtime.solverR.setStyleMode(config.styleMode, false);
-          const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
-          runtime.softTissue.snapToEquilibrium(tInL, tInR);
-          runtime.solverL.snapToLiveRest();
-          runtime.solverR.snapToLiveRest();
-        }
-        for (const bc of runtime.fitted.briefCaps) {
-          bc.visible = config.styleMode === 'pantyhose';
-        }
-        hud?.syncConfigControls(config, runtime.rig.capabilities);
-        pushLiveSkinUniforms();
-      }
-    },
+    setConfig: applyConfigPatch,
     setCameraPreset: (p: CameraPresetId) => {
       hud?.setCameraPreset(p);
       snapCamera(p, true);
@@ -904,11 +1126,7 @@ async function bootstrap(): Promise<void> {
       controls.target.set(target[0], target[1], target[2]);
       controls.update();
     },
-    previewLoadingScreen: (
-      pct: number | null,
-      label?: string,
-      charId?: CharacterId,
-    ) => {
+    previewLoadingScreen: (pct: number | null, label?: string, charId?: CharacterId) => {
       if (pct === null) {
         hideLoadingScreen();
       } else {
@@ -924,17 +1142,7 @@ async function bootstrap(): Promise<void> {
             R: runtime.softTissue.getDiagnostics('R'),
           }
         : null,
-    resetStockings: () => {
-      if (!runtime) return;
-      runtime.solverL.reset();
-      runtime.solverR.reset();
-      runtime.reactions.clearBlush();
-      const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
-      runtime.softTissue.snapToEquilibrium(tInL, tInR);
-      runtime.solverL.snapToLiveRest();
-      runtime.solverR.snapToLiveRest();
-      pushLiveSkinUniforms();
-    },
+    resetStockings: resetAllStockings,
     simulateCuffSlide: (side: LegSide, targetCuffV: number, immediate = true) => {
       if (!runtime) return null;
       const solver = side === 'L' ? runtime.solverL : runtime.solverR;
@@ -1069,9 +1277,11 @@ async function bootstrap(): Promise<void> {
       const softTissue = new ThighSoftTissueSolver();
       runtime.rig.skinUniforms.uRunMapL.value = ladderL.texture;
       runtime.rig.skinUniforms.uRunMapR.value = ladderR.texture;
+      runtime.rig.skinUniforms.uWetMapL.value = waterSpray.wetMapL.texture;
+      runtime.rig.skinUniforms.uWetMapR.value = waterSpray.wetMapR.texture;
       runtime.rig.skinUniforms.uTissueMap.value = softTissue.texture;
-      const matsL = createStockingSleeveMaterials(ladderL.texture, sharedUniforms);
-      const matsR = createStockingSleeveMaterials(ladderR.texture, sharedUniforms);
+      const matsL = createStockingSleeveMaterials(ladderL.texture, waterSpray.wetMapL.texture, 1.0, sharedUniforms);
+      const matsR = createStockingSleeveMaterials(ladderR.texture, waterSpray.wetMapR.texture, -1.0, sharedUniforms);
       const solverL = new StockingLegSolver(fitted.left, ladderL, matsL.back, matsL.front, config.styleMode);
       const solverR = new StockingLegSolver(fitted.right, ladderR, matsR.back, matsR.front, config.styleMode);
       solverL.setSkinDispSampler((v) => softTissue.sampleDispMeters('L', v, metrics.scale));
@@ -1114,6 +1324,7 @@ async function bootstrap(): Promise<void> {
       };
       updateFloorLevel();
       syncUniformsFromConfig();
+      applyVrGraphicsProfile(vrOptimizedActive, vrQualityTier);
       pushLiveSkinUniforms();
       snapCamera(activeCamPreset, true);
       return { metrics, coverage: fitted.coverageRatio };
@@ -1121,20 +1332,23 @@ async function bootstrap(): Promise<void> {
   };
 
   let lastTime = performance.now();
-  const substeps = isMobile ? 4 : 5;
+  let stretchShedCooldown = 0;
 
+  // WebXR(72Hz) 및 데스크톱/모바일 공통 렌더 루프
   const animate = (now: number) => {
-    requestAnimationFrame(animate);
     const dt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
 
-    if (camAnim && camAnim.active) {
+    if (camAnim && camAnim.active && !vr.isInVr) {
       camAnim.t = Math.min(1, camAnim.t + dt * 4.5);
       const ease = 1 - Math.pow(1 - camAnim.t, 3);
       camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
       controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
       if (camAnim.t >= 1) camAnim = null;
     }
+
+    pointer.update(dt);
+    vr.update(dt);
 
     if (runtime) {
       const activeSolver = pointer.currentPinchSolver;
@@ -1146,11 +1360,12 @@ async function bootstrap(): Promise<void> {
       // 2. 검증된 치마·헤어·바스트·자켓 2차 물리 실행
       runtime.secondary.step(dt);
 
-      // 3. 단단한 푸딩 허벅지 연부조직 스프링 선행 갱신 (커프 내릴 때 안 닿는 피부 즉각 복원!)
+      // 3. 단단한 푸딩 허벅지 연부조직 스프링 선행 갱신
       const [tInL, tInR] = makeTissueInputs(runtime.solverL, runtime.solverR);
       runtime.softTissue.step(dt, tInL, tInR);
 
-      // 4. 좌/우 스타킹 XPBD 탄성·무릎 흘러내림·픽셀 올나감 진행
+      // 4. 좌/우 스타킹 XPBD 탄성·무릎 흘러내림·픽셀 올나감 진행 (VR 성능 모드는 3 서브스텝 최적화)
+      const substeps = vrOptimizedActive ? (vrQualityTier === 'performance' ? 3 : 4) : isMobile ? 4 : 5;
       const stepParams = {
         dt,
         substeps,
@@ -1162,11 +1377,36 @@ async function bootstrap(): Promise<void> {
       const resL = runtime.solverL.step(stepParams);
       const resR = runtime.solverR.step(stepParams);
 
+      // 젖은 스타킹을 빠르게 잡아당길 때 미세 물방울 날림
+      stretchShedCooldown = Math.max(0, stretchShedCooldown - dt);
+      if (stretchShedCooldown <= 0) {
+        for (const sv of [runtime.solverL, runtime.solverR]) {
+          const sample = sv.getActivePinchSample();
+          if (sample && sample.speed > 0.28 * runtime.rig.metrics.scale) {
+            const wet = waterSpray.sampleWetness(sv.side, sample.u, sample.legV);
+            if (wet.fabricWet > 0.14) {
+              waterSpray.emitStretchShed(
+                sample.pos,
+                sample.normal,
+                sv.side,
+                wet.fabricWet,
+                sample.speed,
+                runtime.rig.metrics.scale,
+              );
+              stretchShedCooldown = 0.085;
+            }
+          }
+        }
+      }
+
       for (const res of [resL, resR]) {
         if (res.impact) {
           totalImpactCount++;
           const hitSolver = res.impact.side === 'L' ? runtime.solverL : runtime.solverR;
           const hitLegV = res.impact.uv[1] * hitSolver.currentCuffV;
+          const wetSample = waterSpray.sampleWetness(res.impact.side, res.impact.uv[0], hitLegV);
+          const hitWetness = Math.max(wetSample.fabricWet, wetSample.skinWet);
+
           runtime.softTissue.injectSlapImpulse(
             res.impact.side,
             hitLegV,
@@ -1178,8 +1418,33 @@ async function bootstrap(): Promise<void> {
             res.impact.intensity * 0.45,
           );
           runtime.reactions.onSnapImpact(res.impact);
-          audio.playSnapSlap(res.impact.intensity, config.denier, res.impact.styleMode === 'kneehigh');
+          audio.playSnapSlap(
+            res.impact.intensity,
+            config.denier,
+            res.impact.styleMode === 'kneehigh',
+            hitWetness,
+          );
           audio.playFlinchBreath(res.impact.intensity);
+
+          // 젖은 스타킹 찰싹 타격 시 주변 공중 및 허벅지 피부·반대쪽 다리로 물방울 비산!
+          if (hitWetness > 0.06) {
+            tmpImpactPos.set(...res.impact.worldPos);
+            if (res.impact.worldNormal) {
+              tmpImpactNorm.set(...res.impact.worldNormal);
+            } else {
+              tmpImpactNorm.set(0, 0, 1);
+            }
+            waterSpray.emitSnapSplash(
+              tmpImpactPos,
+              tmpImpactNorm,
+              res.impact.side,
+              res.impact.uv[0],
+              hitLegV,
+              res.impact.intensity,
+              hitWetness,
+              runtime.rig.metrics.scale,
+            );
+          }
         }
         if (res.newTears > 0) {
           audio.playTear(0.75 + Math.min(0.25, res.newTears * 0.08));
@@ -1189,13 +1454,27 @@ async function bootstrap(): Promise<void> {
         }
       }
 
-      // 5. 허벅지 피부 셰이더에 실시간 윗단 위치·흘러내림·당김 눌림 동기화
+      // 5. 분무기 물안개·3D 탄도 물방울(다리 피부 충돌 스플래터)·중력 물줄기 갱신
+      waterSpray.step(
+        dt,
+        vr.isInVr ? renderer.xr.getCamera() : camera,
+        runtime.rig.metrics,
+        [
+          { side: 'L', cuffV: runtime.solverL.currentCuffV, collider: runtime.fitted.left.collider },
+          { side: 'R', cuffV: runtime.solverR.currentCuffV, collider: runtime.fitted.right.collider },
+        ],
+        floorMesh.position.y,
+      );
+
+      // 6. 허벅지 피부 및 스타킹 셰이더에 실시간 윗단 위치·흘러내림·당김 눌림 동기화
       pushLiveSkinUniforms();
 
-      hud?.updateStatus(
-        activeStrain,
-        runtime.solverL.totalTears + runtime.solverR.totalTears,
-      );
+      if (!vr.isInVr) {
+        hud?.updateStatus(
+          activeStrain,
+          runtime.solverL.totalTears + runtime.solverR.totalTears,
+        );
+      }
 
       const audioSpeed = activeSolver
         ? activeSolver.isCuffSliding
@@ -1210,11 +1489,11 @@ async function bootstrap(): Promise<void> {
       audio.updateBreathing(runtime.reactions.breathPhase, activeStrain);
     }
 
-    controls.update();
+    if (!vr.isInVr) controls.update();
     renderer.render(scene, camera);
   };
 
-  requestAnimationFrame(animate);
+  renderer.setAnimationLoop(animate);
 }
 
 void bootstrap();

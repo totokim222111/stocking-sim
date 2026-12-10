@@ -10,7 +10,14 @@ import type {
   StockingConfig,
   StockingPattern,
   StockingStyleMode,
+  VrQualityTier,
 } from '../engine/types';
+import {
+  eulerCmToHandOffset,
+  handOffsetToEulerCm,
+  type VrCalibrationData,
+  type VrHandOffset,
+} from '../vr/vr-hand-calibration';
 
 export const COLOR_PRESETS: StockingColorPreset[] = [
   { id: 'black', label: '묵흑', hex: '#141215', sheenHex: '#dfd7e2' },
@@ -26,10 +33,17 @@ export interface HudActions {
   onModeChange: (mode: InteractionMode) => void;
   onCameraPreset: (preset: CameraPresetId) => void;
   onResetStockings: () => void;
+  onDryWater: () => void;
   onToggleMute: () => boolean;
   onConfigChange: (patch: Partial<StockingConfig>) => void;
   onCharacterChange: (id: CharacterId) => void;
   onUploadGlb: (file: File) => void;
+  onEnterVr: () => void;
+  onVrTierChange: (tier: VrQualityTier) => void;
+  onVrToggleCalibrate: () => void;
+  onVrToggleMirror: () => void;
+  onVrResetCalibration: () => void;
+  onVrManualRightOffset: (offset: VrHandOffset) => void;
 }
 
 export class StockingHud {
@@ -37,6 +51,17 @@ export class StockingHud {
   private drawer: HTMLElement;
   private hintEl: HTMLElement;
   private muteBtn: HTMLButtonElement;
+  private vrBtn: HTMLButtonElement;
+  private vrCalBtn: HTMLButtonElement;
+  private vrMirrorBtn: HTMLButtonElement;
+  private vrPosZInput: HTMLInputElement;
+  private vrPosYInput: HTMLInputElement;
+  private vrPitchInput: HTMLInputElement;
+  private vrYawInput: HTMLInputElement;
+  private vrPosZVal: HTMLElement;
+  private vrPosYVal: HTMLElement;
+  private vrPitchVal: HTMLElement;
+  private vrYawVal: HTMLElement;
   private rngDenier: HTMLInputElement;
   private rngElastic: HTMLInputElement;
   private denierValueEl: HTMLElement;
@@ -52,15 +77,19 @@ export class StockingHud {
   private styleButtons = new Map<StockingStyleMode, HTMLButtonElement>();
   private patternButtons = new Map<StockingPattern, HTMLButtonElement>();
   private poseButtons = new Map<PosePresetId, HTMLButtonElement>();
+  private vrTierButtons = new Map<VrQualityTier, HTMLButtonElement>();
   private actions: HudActions;
   private drawerOpen = false;
   private hintDismissed = false;
+  private lastVrRightPosXCm = 0;
+  private lastVrRightRollDeg = 0;
 
   constructor(
     root: HTMLElement,
     initialConfig: StockingConfig,
     initialChar: CharacterId,
     initialCaps: CharacterWearableCapabilities,
+    initialVrCal: VrCalibrationData,
     actions: HudActions,
   ) {
     this.root = root;
@@ -89,11 +118,11 @@ export class StockingHud {
         ${charPillsHtml}
       </div>
 
-      <div class="hint-pill" id="hint-pill">스타킹을 당기거나 윗단을 무릎 쪽으로 내려보세요 · 빈 곳 드래그로 회전</div>
+      <div class="hint-pill" id="hint-pill">당기기·분무기·윗단 내리기 · 빈 곳 드래그로 회전</div>
 
       <aside class="settings-drawer" id="settings-drawer" aria-hidden="true">
         <div class="drawer-header">
-          <span class="drawer-title">스타킹 설정</span>
+          <span class="drawer-title">스타킹 · VR 설정</span>
           <button type="button" class="icon-close" id="btn-close-drawer" aria-label="설정 닫기">✕</button>
         </div>
 
@@ -140,8 +169,41 @@ export class StockingHud {
           </div>
 
           <div class="control-group">
-            <span class="group-label">착용</span>
+            <span class="group-label">착용 · 물기</span>
             <div class="chip-row" id="wearables-row"></div>
+          </div>
+
+          <div class="control-group">
+            <span class="group-label">VR 최적화 (Quest 2 72Hz)</span>
+            <div class="chip-row" id="vr-tier-row"></div>
+          </div>
+
+          <div class="control-group">
+            <span class="group-label">VR 손 위치 · 각도 보정</span>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" id="btn-vr-cal" aria-pressed="false">트리거 손 보정</button>
+              <button type="button" class="chip-btn" id="btn-vr-mirror" aria-pressed="${initialVrCal.mirrorSymmetry}">양손 대칭</button>
+              <button type="button" class="chip-btn" id="btn-vr-reset">퀘스트2 기본값</button>
+            </div>
+            <p class="vr-cal-note">VR에서 트리거를 누른 채 조이스틱 위치·각도를 실제 손에 맞추고 떼면 저장됩니다.</p>
+            <div class="vr-cal-grid">
+              <label class="vr-mini-slider">
+                <span class="vr-mini-slider-head"><span>앞뒤 Z</span><strong id="val-vr-z">0.0cm</strong></span>
+                <input id="rng-vr-z" type="range" min="-10" max="10" step="0.5" value="0" />
+              </label>
+              <label class="vr-mini-slider">
+                <span class="vr-mini-slider-head"><span>상하 Y</span><strong id="val-vr-y">0.0cm</strong></span>
+                <input id="rng-vr-y" type="range" min="-10" max="10" step="0.5" value="0" />
+              </label>
+              <label class="vr-mini-slider">
+                <span class="vr-mini-slider-head"><span>기울기</span><strong id="val-vr-pitch">0°</strong></span>
+                <input id="rng-vr-pitch" type="range" min="-45" max="45" step="1" value="0" />
+              </label>
+              <label class="vr-mini-slider">
+                <span class="vr-mini-slider-head"><span>회전</span><strong id="val-vr-yaw">0°</strong></span>
+                <input id="rng-vr-yaw" type="range" min="-45" max="45" step="1" value="0" />
+              </label>
+            </div>
           </div>
 
           <div class="control-group">
@@ -156,6 +218,7 @@ export class StockingHud {
         <div class="bar-group" id="grp-mode">
           <button type="button" class="pill-btn" data-mode="pull" aria-pressed="true">당기기</button>
           <button type="button" class="pill-btn" data-mode="tear" aria-pressed="false">찢기</button>
+          <button type="button" class="pill-btn" data-mode="spray" aria-pressed="false">분무기</button>
           <button type="button" class="pill-btn" data-mode="orbit" aria-pressed="false">시점</button>
         </div>
         <div class="bar-divider"></div>
@@ -171,6 +234,7 @@ export class StockingHud {
           <button type="button" class="pill-btn action-btn" id="btn-reset">새 스타킹</button>
           <button type="button" class="pill-btn" id="btn-settings" aria-pressed="false">설정</button>
           <button type="button" class="pill-btn" id="btn-mute" aria-pressed="false">소리 켬</button>
+          <button type="button" class="pill-btn vr-btn" id="btn-vr" data-supported="false" title="Quest 2 등 WebXR 지원 기기에서 VR 모드로 입장합니다">VR 입장</button>
         </div>
       </nav>
     `;
@@ -178,6 +242,17 @@ export class StockingHud {
     this.drawer = this.root.querySelector('#settings-drawer')!;
     this.hintEl = this.root.querySelector('#hint-pill')!;
     this.muteBtn = this.root.querySelector('#btn-mute')!;
+    this.vrBtn = this.root.querySelector('#btn-vr')!;
+    this.vrCalBtn = this.root.querySelector('#btn-vr-cal')!;
+    this.vrMirrorBtn = this.root.querySelector('#btn-vr-mirror')!;
+    this.vrPosZInput = this.root.querySelector('#rng-vr-z')!;
+    this.vrPosYInput = this.root.querySelector('#rng-vr-y')!;
+    this.vrPitchInput = this.root.querySelector('#rng-vr-pitch')!;
+    this.vrYawInput = this.root.querySelector('#rng-vr-yaw')!;
+    this.vrPosZVal = this.root.querySelector('#val-vr-z')!;
+    this.vrPosYVal = this.root.querySelector('#val-vr-y')!;
+    this.vrPitchVal = this.root.querySelector('#val-vr-pitch')!;
+    this.vrYawVal = this.root.querySelector('#val-vr-yaw')!;
     this.rngDenier = this.root.querySelector<HTMLInputElement>('#rng-denier')!;
     this.rngElastic = this.root.querySelector<HTMLInputElement>('#rng-elastic')!;
     this.denierValueEl = this.root.querySelector('#val-denier')!;
@@ -187,7 +262,8 @@ export class StockingHud {
     this.tearCountEl = this.root.querySelector('#tear-count')!;
     this.wearablesRowEl = this.root.querySelector('#wearables-row')!;
 
-    this.bindEvents(initialConfig, initialCaps);
+    this.bindEvents(initialConfig, initialCaps, initialVrCal);
+    this.syncVrControls(initialVrCal, false);
     setTimeout(() => this.dismissHint(), 5200);
   }
 
@@ -196,6 +272,13 @@ export class StockingHud {
     this.strainFillEl.style.width = `${pct}%`;
     this.strainPctEl.textContent = `${pct}%`;
     this.tearCountEl.textContent = String(tearCount);
+  }
+
+  showNotice(text: string): void {
+    this.hintEl.textContent = text;
+    this.hintEl.classList.remove('is-hidden');
+    this.hintDismissed = false;
+    window.setTimeout(() => this.dismissHint(), 3600);
   }
 
   dismissHint(): void {
@@ -226,6 +309,41 @@ export class StockingHud {
     for (const btn of this.charButtons.values()) {
       btn.disabled = busy;
     }
+  }
+
+  setVrSupport(supported: boolean): void {
+    this.vrBtn.dataset.supported = String(supported);
+    this.vrBtn.textContent = supported ? 'VR 입장' : 'VR';
+    this.vrBtn.title = supported
+      ? 'Quest 2 / WebXR 헤드셋 VR 모드로 입장'
+      : 'Quest 2 브라우저 등 WebXR VR 지원 기기에서 입장 가능';
+  }
+
+  syncVrControls(cal: VrCalibrationData, calibrating: boolean): void {
+    this.vrCalBtn.setAttribute('aria-pressed', String(calibrating));
+    this.vrCalBtn.textContent = calibrating ? '보정 완료' : '트리거 손 보정';
+    this.vrMirrorBtn.setAttribute('aria-pressed', String(cal.mirrorSymmetry));
+    for (const [tier, btn] of this.vrTierButtons) {
+      btn.setAttribute('aria-pressed', String(tier === cal.qualityTier));
+    }
+
+    const r = handOffsetToEulerCm(cal.right);
+    this.lastVrRightPosXCm = r.posCm[0];
+    this.lastVrRightRollDeg = r.rotDeg[2];
+
+    const zCm = Math.max(-10, Math.min(10, r.posCm[2]));
+    const yCm = Math.max(-10, Math.min(10, r.posCm[1]));
+    const pitch = Math.max(-45, Math.min(45, r.rotDeg[0]));
+    const yaw = Math.max(-45, Math.min(45, r.rotDeg[1]));
+
+    this.vrPosZInput.value = String(zCm);
+    this.vrPosYInput.value = String(yCm);
+    this.vrPitchInput.value = String(Math.round(pitch));
+    this.vrYawInput.value = String(Math.round(yaw));
+    this.vrPosZVal.textContent = `${zCm.toFixed(1)}cm`;
+    this.vrPosYVal.textContent = `${yCm.toFixed(1)}cm`;
+    this.vrPitchVal.textContent = `${Math.round(pitch)}°`;
+    this.vrYawVal.textContent = `${Math.round(yaw)}°`;
   }
 
   syncConfigControls(cfg: StockingConfig, caps: CharacterWearableCapabilities): void {
@@ -280,9 +398,21 @@ export class StockingHud {
     if (caps.hasPouch) {
       addToggle('tgl-pouch', '파우치', cfg.showPouch, (showPouch) => this.actions.onConfigChange({ showPouch }));
     }
+
+    const dryBtn = document.createElement('button');
+    dryBtn.type = 'button';
+    dryBtn.className = 'chip-btn';
+    dryBtn.id = 'btn-dry-water';
+    dryBtn.textContent = '물기 건조';
+    dryBtn.addEventListener('click', () => this.actions.onDryWater());
+    this.wearablesRowEl.append(dryBtn);
   }
 
-  private bindEvents(cfg: StockingConfig, caps: CharacterWearableCapabilities): void {
+  private bindEvents(
+    cfg: StockingConfig,
+    caps: CharacterWearableCapabilities,
+    initialVrCal: VrCalibrationData,
+  ): void {
     this.root.querySelectorAll<HTMLButtonElement>('[data-char]').forEach((btn) => {
       const cid = btn.dataset.char as CharacterId;
       this.charButtons.set(cid, btn);
@@ -312,6 +442,10 @@ export class StockingHud {
 
     this.root.querySelector('#btn-reset')?.addEventListener('click', () => {
       this.actions.onResetStockings();
+    });
+
+    this.vrBtn.addEventListener('click', () => {
+      this.actions.onEnterVr();
     });
 
     const settingsBtn = this.root.querySelector<HTMLButtonElement>('#btn-settings')!;
@@ -401,6 +535,38 @@ export class StockingHud {
     this.buildChipGroup('#light-row', lights, cfg.lighting, undefined, (lighting) => {
       this.actions.onConfigChange({ lighting });
     });
+
+    const vrTiers: Array<[VrQualityTier, string]> = [
+      ['performance', '72Hz 성능 (드로우콜 최소)'],
+      ['balanced', '균형'],
+    ];
+    this.buildChipGroup('#vr-tier-row', vrTiers, initialVrCal.qualityTier, this.vrTierButtons, (tier) => {
+      this.actions.onVrTierChange(tier);
+    });
+
+    this.vrCalBtn.addEventListener('click', () => this.actions.onVrToggleCalibrate());
+    this.vrMirrorBtn.addEventListener('click', () => this.actions.onVrToggleMirror());
+    this.root.querySelector('#btn-vr-reset')?.addEventListener('click', () => this.actions.onVrResetCalibration());
+
+    const pushManualVrOffset = () => {
+      const zCm = Number(this.vrPosZInput.value);
+      const yCm = Number(this.vrPosYInput.value);
+      const pitch = Number(this.vrPitchInput.value);
+      const yaw = Number(this.vrYawInput.value);
+      this.vrPosZVal.textContent = `${zCm.toFixed(1)}cm`;
+      this.vrPosYVal.textContent = `${yCm.toFixed(1)}cm`;
+      this.vrPitchVal.textContent = `${Math.round(pitch)}°`;
+      this.vrYawVal.textContent = `${Math.round(yaw)}°`;
+      const offset = eulerCmToHandOffset(
+        [this.lastVrRightPosXCm, yCm, zCm],
+        [pitch, yaw, this.lastVrRightRollDeg],
+      );
+      this.actions.onVrManualRightOffset(offset);
+    };
+    this.vrPosZInput.addEventListener('input', pushManualVrOffset);
+    this.vrPosYInput.addEventListener('input', pushManualVrOffset);
+    this.vrPitchInput.addEventListener('input', pushManualVrOffset);
+    this.vrYawInput.addEventListener('input', pushManualVrOffset);
 
     this.renderWearableControls(cfg, caps);
 

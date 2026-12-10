@@ -69,6 +69,17 @@ body,
   background: rgba(217, 74, 100, 0.18);
 }
 
+#pinch-reticle[data-mode='spray'] {
+  border-color: #53d3ff;
+  background: radial-gradient(circle, rgba(96, 224, 255, 0.34) 0%, rgba(42, 165, 255, 0.06) 72%);
+  box-shadow: 0 0 14px rgba(68, 206, 255, 0.45);
+}
+
+body.is-vr-session #hud-root,
+body.is-vr-session #pinch-reticle {
+  display: none !important;
+}
+
 #hud-root {
   position: fixed;
   inset: 0;
@@ -269,6 +280,59 @@ body,
 .pill-btn[data-mode='tear'][aria-pressed='true'] {
   background: var(--tear);
   color: #fff;
+}
+
+.pill-btn[data-mode='spray'][aria-pressed='true'] {
+  background: linear-gradient(135deg, #2798ff 0%, #57d6ff 100%);
+  color: #081824;
+  font-weight: 600;
+}
+
+.pill-btn.vr-btn {
+  border-color: rgba(83, 205, 255, 0.42);
+  color: #bfeaff;
+}
+
+.pill-btn.vr-btn:hover {
+  background: rgba(56, 178, 255, 0.18);
+}
+
+.pill-btn.vr-btn[data-supported='true'] {
+  background: rgba(34, 146, 255, 0.22);
+  border-color: rgba(96, 214, 255, 0.65);
+  color: #e8f7ff;
+}
+
+.vr-cal-note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #9bc3d8;
+  margin: 0;
+}
+
+.vr-cal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.vr-mini-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.vr-mini-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.vr-mini-slider-head strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .pill-btn.action-btn {
