@@ -1,0 +1,2159 @@
+{
+  "character": "chatjip",
+  "height_m": 1.676391,
+  "bind_pose": "T (inverse binds); default node pose A",
+  "bone_count": 84,
+  "coordinates": {
+    "unit": "m",
+    "blender": {
+      "up": "+Z",
+      "forward": "-Y",
+      "left": "+X"
+    },
+    "glTF": {
+      "up": "+Y",
+      "forward": "+Z",
+      "left": "+X"
+    }
+  },
+  "files": {
+    "pbr": "chatjip_pbr.glb",
+    "toon": "chatjip_toon.glb",
+    "base_pbr": "chatjip_base_pbr.glb"
+  },
+  "parts": [
+    {
+      "id": "Body",
+      "slot": "base",
+      "layer": null,
+      "default_worn": true,
+      "nodes": [
+        "Body__boot_l_stockings",
+        "Body__boot_r_stockings",
+        "Body__exposed",
+        "Body__gloves",
+        "Body__gloves_jacket",
+        "Body__hair",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "Body__jacket_shorts",
+        "Body__shorts",
+        "Body__stockings"
+      ],
+      "toon_outline_nodes": [
+        "Body__boot_l_stockings__outline",
+        "Body__boot_r_stockings__outline",
+        "Body__exposed__outline",
+        "Body__gloves__outline",
+        "Body__gloves_jacket__outline",
+        "Body__hair__outline",
+        "Body__halter__outline",
+        "Body__halter_jacket__outline",
+        "Body__jacket__outline",
+        "Body__jacket_shorts__outline",
+        "Body__shorts__outline",
+        "Body__stockings__outline"
+      ],
+      "triangles": 22288,
+      "toon_outline_triangles": 22288,
+      "materials": [
+        "Body"
+      ],
+      "toon_materials": [
+        "Body",
+        "Ink"
+      ]
+    },
+    {
+      "id": "Face",
+      "slot": "base",
+      "layer": null,
+      "default_worn": true,
+      "nodes": [
+        "Face",
+        "Face__scalp"
+      ],
+      "toon_outline_nodes": [
+        "Face__outline",
+        "Face__scalp__outline"
+      ],
+      "triangles": 6824,
+      "toon_outline_triangles": 4232,
+      "materials": [
+        "EyeIris",
+        "EyeWhite",
+        "Face",
+        "FaceMouth"
+      ],
+      "toon_materials": [
+        "EyeIris",
+        "EyeWhite",
+        "Face",
+        "FaceMouth",
+        "Ink"
+      ]
+    },
+    {
+      "id": "halter",
+      "slot": "halter",
+      "layer": "tight",
+      "default_worn": true,
+      "nodes": [
+        "halter"
+      ],
+      "toon_outline_nodes": [
+        "halter__outline"
+      ],
+      "triangles": 12992,
+      "toon_outline_triangles": 12992,
+      "materials": [
+        "halter"
+      ],
+      "toon_materials": [
+        "Ink halter",
+        "halter"
+      ]
+    },
+    {
+      "id": "stockings",
+      "slot": "stockings",
+      "layer": "tight",
+      "default_worn": true,
+      "nodes": [
+        "stockings",
+        "stockings__boot_l",
+        "stockings__boot_r"
+      ],
+      "toon_outline_nodes": [
+        "stockings__outline",
+        "stockings__boot_l__outline",
+        "stockings__boot_r__outline"
+      ],
+      "triangles": 3488,
+      "toon_outline_triangles": 3488,
+      "materials": [
+        "stockings"
+      ],
+      "toon_materials": [
+        "Ink stockings",
+        "stockings"
+      ]
+    },
+    {
+      "id": "gloves",
+      "slot": "gloves",
+      "layer": "tight",
+      "default_worn": true,
+      "nodes": [
+        "gloves"
+      ],
+      "toon_outline_nodes": [
+        "gloves__outline"
+      ],
+      "triangles": 1130,
+      "toon_outline_triangles": 1130,
+      "materials": [
+        "gloves"
+      ],
+      "toon_materials": [
+        "Ink gloves",
+        "gloves"
+      ]
+    },
+    {
+      "id": "jacket",
+      "slot": "jacket",
+      "layer": "shell",
+      "default_worn": true,
+      "nodes": [
+        "jacket"
+      ],
+      "toon_outline_nodes": [
+        "jacket__outline"
+      ],
+      "triangles": 25684,
+      "toon_outline_triangles": 25684,
+      "materials": [
+        "Jacket lining",
+        "jacket PBR"
+      ],
+      "toon_materials": [
+        "Ink",
+        "Jacket lining",
+        "jacket PBR"
+      ]
+    },
+    {
+      "id": "shorts",
+      "slot": "shorts",
+      "layer": "shell",
+      "default_worn": true,
+      "nodes": [
+        "shorts"
+      ],
+      "toon_outline_nodes": [
+        "shorts__outline"
+      ],
+      "triangles": 8000,
+      "toon_outline_triangles": 8000,
+      "materials": [
+        "shorts PBR"
+      ],
+      "toon_materials": [
+        "Ink",
+        "shorts PBR"
+      ]
+    },
+    {
+      "id": "boot_l",
+      "slot": "boot_l",
+      "layer": "shell",
+      "default_worn": true,
+      "nodes": [
+        "boot_l"
+      ],
+      "toon_outline_nodes": [
+        "boot_l__outline"
+      ],
+      "triangles": 7000,
+      "toon_outline_triangles": 7000,
+      "materials": [
+        "boot_l PBR"
+      ],
+      "toon_materials": [
+        "Ink",
+        "boot_l PBR"
+      ]
+    },
+    {
+      "id": "boot_r",
+      "slot": "boot_r",
+      "layer": "shell",
+      "default_worn": true,
+      "nodes": [
+        "boot_r"
+      ],
+      "toon_outline_nodes": [
+        "boot_r__outline"
+      ],
+      "triangles": 7000,
+      "toon_outline_triangles": 7000,
+      "materials": [
+        "boot_l PBR.001"
+      ],
+      "toon_materials": [
+        "Ink",
+        "boot_l PBR.001"
+      ]
+    },
+    {
+      "id": "pouch",
+      "slot": "pouch",
+      "layer": "shell",
+      "default_worn": true,
+      "nodes": [
+        "pouch"
+      ],
+      "toon_outline_nodes": [
+        "pouch__outline"
+      ],
+      "triangles": 7476,
+      "toon_outline_triangles": 7476,
+      "materials": [
+        "Pouch buckle",
+        "Pouch buckle blue tabs",
+        "Pouch webbing PBR",
+        "pouch PBR"
+      ],
+      "toon_materials": [
+        "Ink",
+        "Pouch buckle",
+        "Pouch buckle blue tabs",
+        "Pouch webbing PBR",
+        "pouch PBR"
+      ]
+    },
+    {
+      "id": "hair",
+      "slot": "hair",
+      "layer": null,
+      "default_worn": true,
+      "nodes": [
+        "hair"
+      ],
+      "toon_outline_nodes": [
+        "hair__outline"
+      ],
+      "triangles": 27978,
+      "toon_outline_triangles": 27978,
+      "materials": [
+        "hair"
+      ],
+      "toon_materials": [
+        "Ink",
+        "hair"
+      ]
+    },
+    {
+      "id": "cable",
+      "slot": "acc_misc",
+      "layer": null,
+      "default_worn": true,
+      "nodes": [
+        "cable"
+      ],
+      "toon_outline_nodes": [
+        "cable__outline"
+      ],
+      "triangles": 796,
+      "toon_outline_triangles": 796,
+      "materials": [
+        "Cable blue"
+      ],
+      "toon_materials": [
+        "Cable blue",
+        "Ink"
+      ],
+      "requires_worn": [
+        "pouch"
+      ]
+    }
+  ],
+  "mask_pieces": {
+    "Body__exposed": {
+      "source": "Body",
+      "hidden_by_any": [],
+      "outline": "Body__exposed__outline",
+      "vertices": 3150,
+      "triangles": 4670
+    },
+    "Body__boot_l_stockings": {
+      "source": "Body",
+      "hidden_by_any": [
+        "boot_l",
+        "stockings"
+      ],
+      "outline": "Body__boot_l_stockings__outline",
+      "vertices": 678,
+      "triangles": 979
+    },
+    "Body__boot_r_stockings": {
+      "source": "Body",
+      "hidden_by_any": [
+        "boot_r",
+        "stockings"
+      ],
+      "outline": "Body__boot_r_stockings__outline",
+      "vertices": 677,
+      "triangles": 976
+    },
+    "Body__gloves": {
+      "source": "Body",
+      "hidden_by_any": [
+        "gloves"
+      ],
+      "outline": "Body__gloves__outline",
+      "vertices": 342,
+      "triangles": 466
+    },
+    "Body__gloves_jacket": {
+      "source": "Body",
+      "hidden_by_any": [
+        "gloves",
+        "jacket"
+      ],
+      "outline": "Body__gloves_jacket__outline",
+      "vertices": 50,
+      "triangles": 46
+    },
+    "Body__hair": {
+      "source": "Body",
+      "hidden_by_any": [
+        "hair"
+      ],
+      "outline": "Body__hair__outline",
+      "vertices": 217,
+      "triangles": 386
+    },
+    "Body__halter": {
+      "source": "Body",
+      "hidden_by_any": [
+        "halter"
+      ],
+      "outline": "Body__halter__outline",
+      "vertices": 5053,
+      "triangles": 9867
+    },
+    "Body__halter_jacket": {
+      "source": "Body",
+      "hidden_by_any": [
+        "halter",
+        "jacket"
+      ],
+      "outline": "Body__halter_jacket__outline",
+      "vertices": 502,
+      "triangles": 864
+    },
+    "Body__jacket": {
+      "source": "Body",
+      "hidden_by_any": [
+        "jacket"
+      ],
+      "outline": "Body__jacket__outline",
+      "vertices": 1226,
+      "triangles": 2110
+    },
+    "Body__jacket_shorts": {
+      "source": "Body",
+      "hidden_by_any": [
+        "jacket",
+        "shorts"
+      ],
+      "outline": "Body__jacket_shorts__outline",
+      "vertices": 90,
+      "triangles": 106
+    },
+    "Body__shorts": {
+      "source": "Body",
+      "hidden_by_any": [
+        "shorts"
+      ],
+      "outline": "Body__shorts__outline",
+      "vertices": 347,
+      "triangles": 489
+    },
+    "Body__stockings": {
+      "source": "Body",
+      "hidden_by_any": [
+        "stockings"
+      ],
+      "outline": "Body__stockings__outline",
+      "vertices": 745,
+      "triangles": 1329
+    },
+    "Face__scalp": {
+      "source": "Face",
+      "hidden_by_any": [
+        "hair"
+      ],
+      "outline": "Face__scalp__outline",
+      "vertices": 41,
+      "triangles": 45
+    },
+    "stockings__boot_l": {
+      "source": "stockings",
+      "hidden_by_any": [
+        "boot_l"
+      ],
+      "outline": "stockings__boot_l__outline",
+      "vertices": 648,
+      "triangles": 924
+    },
+    "stockings__boot_r": {
+      "source": "stockings",
+      "hidden_by_any": [
+        "boot_r"
+      ],
+      "outline": "stockings__boot_r__outline",
+      "vertices": 648,
+      "triangles": 924
+    },
+    "bust_detail": {
+      "source": "Body",
+      "hidden_by_any": [
+        "halter"
+      ],
+      "outline": "bust_detail__outline",
+      "vertices": 1090,
+      "triangles": 2112
+    }
+  },
+  "morphs": [
+    {
+      "vrm_index": 0,
+      "vrm_preset": "neutral",
+      "original": "target_0",
+      "name": "neutral"
+    },
+    {
+      "vrm_index": 1,
+      "vrm_preset": "angry",
+      "original": "target_1",
+      "name": "angry"
+    },
+    {
+      "vrm_index": 2,
+      "vrm_preset": "fun",
+      "original": "target_2",
+      "name": "fun"
+    },
+    {
+      "vrm_index": 3,
+      "vrm_preset": "joy",
+      "original": "target_3",
+      "name": "joy"
+    },
+    {
+      "vrm_index": 4,
+      "vrm_preset": "sorrow",
+      "original": "target_4",
+      "name": "sorrow"
+    },
+    {
+      "vrm_index": 5,
+      "vrm_preset": null,
+      "original": "target_5",
+      "name": "target_5"
+    },
+    {
+      "vrm_index": 6,
+      "vrm_preset": null,
+      "original": "target_6",
+      "name": "target_6"
+    },
+    {
+      "vrm_index": 7,
+      "vrm_preset": null,
+      "original": "target_7",
+      "name": "target_7"
+    },
+    {
+      "vrm_index": 8,
+      "vrm_preset": null,
+      "original": "target_8",
+      "name": "target_8"
+    },
+    {
+      "vrm_index": 9,
+      "vrm_preset": null,
+      "original": "target_9",
+      "name": "target_9"
+    },
+    {
+      "vrm_index": 10,
+      "vrm_preset": null,
+      "original": "target_10",
+      "name": "target_10"
+    },
+    {
+      "vrm_index": 11,
+      "vrm_preset": null,
+      "original": "target_11",
+      "name": "target_11"
+    },
+    {
+      "vrm_index": 12,
+      "vrm_preset": null,
+      "original": "target_12",
+      "name": "target_12"
+    },
+    {
+      "vrm_index": 13,
+      "vrm_preset": "blink",
+      "original": "target_13",
+      "name": "blink"
+    },
+    {
+      "vrm_index": 14,
+      "vrm_preset": "blink_r",
+      "original": "target_14",
+      "name": "blink_r"
+    },
+    {
+      "vrm_index": 15,
+      "vrm_preset": "blink_l",
+      "original": "target_15",
+      "name": "blink_l"
+    },
+    {
+      "vrm_index": 16,
+      "vrm_preset": null,
+      "original": "target_16",
+      "name": "target_16"
+    },
+    {
+      "vrm_index": 17,
+      "vrm_preset": null,
+      "original": "target_17",
+      "name": "target_17"
+    },
+    {
+      "vrm_index": 18,
+      "vrm_preset": null,
+      "original": "target_18",
+      "name": "target_18"
+    },
+    {
+      "vrm_index": 19,
+      "vrm_preset": null,
+      "original": "target_19",
+      "name": "target_19"
+    },
+    {
+      "vrm_index": 20,
+      "vrm_preset": null,
+      "original": "target_20",
+      "name": "target_20"
+    },
+    {
+      "vrm_index": 21,
+      "vrm_preset": null,
+      "original": "target_21",
+      "name": "target_21"
+    },
+    {
+      "vrm_index": 22,
+      "vrm_preset": null,
+      "original": "target_22",
+      "name": "target_22"
+    },
+    {
+      "vrm_index": 23,
+      "vrm_preset": null,
+      "original": "target_23",
+      "name": "target_23"
+    },
+    {
+      "vrm_index": 24,
+      "vrm_preset": null,
+      "original": "target_24",
+      "name": "target_24"
+    },
+    {
+      "vrm_index": 25,
+      "vrm_preset": null,
+      "original": "target_25",
+      "name": "target_25"
+    },
+    {
+      "vrm_index": 26,
+      "vrm_preset": null,
+      "original": "target_26",
+      "name": "target_26"
+    },
+    {
+      "vrm_index": 27,
+      "vrm_preset": null,
+      "original": "target_27",
+      "name": "target_27"
+    },
+    {
+      "vrm_index": 28,
+      "vrm_preset": null,
+      "original": "target_28",
+      "name": "target_28"
+    },
+    {
+      "vrm_index": 29,
+      "vrm_preset": null,
+      "original": "target_29",
+      "name": "target_29"
+    },
+    {
+      "vrm_index": 30,
+      "vrm_preset": null,
+      "original": "target_30",
+      "name": "target_30"
+    },
+    {
+      "vrm_index": 31,
+      "vrm_preset": null,
+      "original": "target_31",
+      "name": "target_31"
+    },
+    {
+      "vrm_index": 32,
+      "vrm_preset": null,
+      "original": "target_32",
+      "name": "target_32"
+    },
+    {
+      "vrm_index": 33,
+      "vrm_preset": null,
+      "original": "target_33",
+      "name": "target_33"
+    },
+    {
+      "vrm_index": 34,
+      "vrm_preset": null,
+      "original": "target_34",
+      "name": "target_34"
+    },
+    {
+      "vrm_index": 35,
+      "vrm_preset": null,
+      "original": "target_35",
+      "name": "target_35"
+    },
+    {
+      "vrm_index": 36,
+      "vrm_preset": null,
+      "original": "target_36",
+      "name": "target_36"
+    },
+    {
+      "vrm_index": 37,
+      "vrm_preset": null,
+      "original": "target_37",
+      "name": "target_37"
+    },
+    {
+      "vrm_index": 38,
+      "vrm_preset": null,
+      "original": "target_38",
+      "name": "target_38"
+    },
+    {
+      "vrm_index": 39,
+      "vrm_preset": "a",
+      "original": "target_39",
+      "name": "aa"
+    },
+    {
+      "vrm_index": 40,
+      "vrm_preset": "i",
+      "original": "target_40",
+      "name": "ih"
+    },
+    {
+      "vrm_index": 41,
+      "vrm_preset": "u",
+      "original": "target_41",
+      "name": "ou"
+    },
+    {
+      "vrm_index": 42,
+      "vrm_preset": "e",
+      "original": "target_42",
+      "name": "ee"
+    },
+    {
+      "vrm_index": 43,
+      "vrm_preset": "o",
+      "original": "target_43",
+      "name": "oh"
+    },
+    {
+      "vrm_index": 44,
+      "vrm_preset": null,
+      "original": "target_44",
+      "name": "target_44"
+    },
+    {
+      "vrm_index": 45,
+      "vrm_preset": null,
+      "original": "target_45",
+      "name": "target_45"
+    },
+    {
+      "vrm_index": 46,
+      "vrm_preset": null,
+      "original": "target_46",
+      "name": "target_46"
+    },
+    {
+      "vrm_index": 47,
+      "vrm_preset": null,
+      "original": "target_47",
+      "name": "target_47"
+    },
+    {
+      "vrm_index": 48,
+      "vrm_preset": null,
+      "original": "target_48",
+      "name": "target_48"
+    },
+    {
+      "vrm_index": 49,
+      "vrm_preset": null,
+      "original": "target_49",
+      "name": "target_49"
+    },
+    {
+      "vrm_index": 50,
+      "vrm_preset": null,
+      "original": "target_50",
+      "name": "target_50"
+    },
+    {
+      "vrm_index": 51,
+      "vrm_preset": null,
+      "original": "target_51",
+      "name": "target_51"
+    },
+    {
+      "vrm_index": 52,
+      "vrm_preset": null,
+      "original": "target_52",
+      "name": "target_52"
+    },
+    {
+      "vrm_index": 53,
+      "vrm_preset": null,
+      "original": "target_53",
+      "name": "target_53"
+    },
+    {
+      "vrm_index": 54,
+      "vrm_preset": null,
+      "original": "target_54",
+      "name": "target_54"
+    },
+    {
+      "vrm_index": 55,
+      "vrm_preset": null,
+      "original": "target_55",
+      "name": "target_55"
+    },
+    {
+      "vrm_index": 56,
+      "vrm_preset": null,
+      "original": "target_56",
+      "name": "target_56"
+    }
+  ],
+  "morph_nodes": {
+    "pbr": [
+      "Face"
+    ],
+    "toon": [
+      "Face",
+      "Face__outline"
+    ],
+    "base_pbr": [
+      "Face"
+    ]
+  },
+  "runtime_visibility": "Hide a mask piece and its outline if any listed part is worn. Toggle each detachable part and its outline together. Render a part only when every part in requires_worn is worn.",
+  "input_sha256": {
+    "characters/chatjip/s1_sheets/views/01-turnaround-dressed/back.png": "100bff55b50300e1347308833ad0467577e84458f84ad741df5b89ef3b42ac1a",
+    "characters/chatjip/s1_sheets/views/01-turnaround-dressed/front.png": "8090097edde0a1dbdb294ec94d490c982c36b458122e6f97225955e6903134da",
+    "characters/chatjip/s1_sheets/views/01-turnaround-dressed/q34.png": "23ed9d327b9ea715c70f134f226be8190351983825caf57b75e06dea945a7a29",
+    "characters/chatjip/s1_sheets/views/01-turnaround-dressed/side.png": "21b54084baba5aa988296eed0620ee84951a85bbd15d88f1f74433e21dfdb283",
+    "characters/chatjip/s1_sheets/views/02-body-base/back.png": "533a6836e12c9b52cebaf506db7feb819aa05ac426b36c62327379c22f6695bc",
+    "characters/chatjip/s1_sheets/views/02-body-base/front.png": "a43c83815fd2aa07301d897e316962032a5aafcbcb9bb021a62f79096087d523",
+    "characters/chatjip/s1_sheets/views/02-body-base/q34.png": "58d9c8ee5df3c5a2b079b8b977920f99ad5671ca7032141d54668549387afb13",
+    "characters/chatjip/s1_sheets/views/02-body-base/side.png": "76c42b22e144c97b573d6cba0a8f2f4b4f1f6a46f1a7b203c5f7e81dd580ba88",
+    "characters/chatjip/s1_sheets/views/07-turnaround-inner/back.png": "11d7b7e37f4490d907864a31846ac7008fed39bd32ef19fc71381b0214452039",
+    "characters/chatjip/s1_sheets/views/07-turnaround-inner/front.png": "a96aa6c5ebe168d71e78cd778bcc04e2e7d39361e4261a703642314c226f6751",
+    "characters/chatjip/s1_sheets/views/07-turnaround-inner/q34.png": "c7ac0a7ac1ae15064a761e0f692b917ca52b657ea05b3da1d859deaa2d88fbfb",
+    "characters/chatjip/s1_sheets/views/07-turnaround-inner/side.png": "0616e76b81057d635fe52883e9a53660bbacb3b36adca1a28038accefacc9a95",
+    "characters/chatjip/s5_body/bake_report.json": "45dc8678039e6aed59995575c9ebf55587fb8b445b882798fc9d305215ba086f",
+    "characters/chatjip/s5_body/body_base.blend": "4e8636245e9924ad74ce45cc438c0aae46b7e1c1870b1d11bbdd67ab672de93b",
+    "characters/chatjip/s5_body/polish/body_base.glb": "a4f00d9d4828d8db444792cf2698d432583edaacd7fe79fd0f7ef05585e99832",
+    "characters/chatjip/s5_body/polish/polish_report.json": "faf98dd7b512b48a055a1828df75f4561a105a2c450533333f02f86c744f5e37",
+    "characters/chatjip/s6_outfit/detail/bust_detail.glb": "dd1b381589c67daacbf7882616e7793d69f7fa92d190581d15aae725b7253fab",
+    "characters/chatjip/s6_outfit/hair/body_masks.json": "c4e653a2c5f62501a335585c425e94bf721db255cc330d5986e0051840361fe1",
+    "characters/chatjip/s6_outfit/hair/hair.glb": "1ac85edae4f2e1b0ddd42672ac3d3ab851d06b830d4138e31c545e41834897fe",
+    "characters/chatjip/s6_outfit/hair/hair_report.json": "13ef5cf3ab9a503227394f659cad5552f1bf3cfdcaf50e1feb47915646205717",
+    "characters/chatjip/s6_outfit/shell/body_masks.json": "3bff9a492a04751f56a60a3f2e6aeabda9d04d43392b503ecfeca4323fe68a60",
+    "characters/chatjip/s6_outfit/shell/boot_l.glb": "ea4d388e38833ebe3ef3ba74690774b09f7b3192d449ff00b1d38242ca5b0798",
+    "characters/chatjip/s6_outfit/shell/boot_r.glb": "d82a0594f536dcd53d925d19ffa5dd168b9acaf7f78842a76eb97ad0127ca8f9",
+    "characters/chatjip/s6_outfit/shell/polish/accessory_report.json": "f1ea3c6be6826af9ba6993aa98ffa3e28f0f739cb312b0ce5f2c2ca7ae1e02bc",
+    "characters/chatjip/s6_outfit/shell/polish/cable.glb": "d1c3aa2cec656c1a4ed9428dec4e5bfc76be1ebe7c273108bf18e77b2a044b6d",
+    "characters/chatjip/s6_outfit/shell/polish/jacket.glb": "a4782b4509eae049b0b6a424bbbe0b99260597e592b12bae27bdf87495f2721b",
+    "characters/chatjip/s6_outfit/shell/polish/polish_report.json": "a865ad90475637a53afda7c4daa69bda73413c7d6c8e3e5c29e594cd830fe1fc",
+    "characters/chatjip/s6_outfit/shell/polish/pouch.glb": "c4b187bf53e50b6e074f59b0e9387389e87d6d69ac5210a5a2f896dcbf6d5d60",
+    "characters/chatjip/s6_outfit/shell/polish/shorts.glb": "9efdee35f89505929ace50f20992fc12e2c5eadfb0d4349e1ea070de038287a8",
+    "characters/chatjip/s6_outfit/shell/shell_report.json": "6c0e7363017c97935c65614584bed97777489a5d26d30b4b0c9d938b73f17e33",
+    "characters/chatjip/s6_outfit/tight/body_masks.json": "e05b08c856b3fc7c2ae2cc7470071c76ec89629b7ace25520b57057e57e7da5f",
+    "characters/chatjip/s6_outfit/tight/polish/gloves.glb": "61d7d73fa8fcc3b1e9ca83abb94b8bc529168f87ac780363ceb105e7aadefbe1",
+    "characters/chatjip/s6_outfit/tight/polish/halter.glb": "2895aeb83bfee5c98ba912826a9c3127c960363897f3eb9062bf998de161831d",
+    "characters/chatjip/s6_outfit/tight/polish/stockings.glb": "c1cb7230acae6b281c895318ac5079c09e99ac3eb0dedc493b2a844e0a9b1eff",
+    "characters/chatjip/s6_outfit/tight/tight_report.json": "1ccea50ff0f9b8a807848c7181a2dd17f317998fe67510b7d09a39589c85c45c",
+    "templates/vroid/fem_vroid.vrm": "983631034570b7a70e2f158e48f12fe7f0fe3ebcba763363efd6e85a2fbbacb8",
+    "characters/chatjip/character.json": "aaa2982b684c190944a6fc9b24a7b99f544b17f43610b59a55460d01c1f48af6",
+    "characters/chatjip/sway.json": "9ed0f83bcbe47ad4796c09cdc06d8fe35f7bccc59f9ef0e69a07c4c4173a3629"
+  },
+  "derived_bones": [
+    {
+      "bone": "J_Adj_L_UpperLegFan50",
+      "source": "J_Bip_L_UpperLeg",
+      "fraction": 0.5,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_L_UpperLegFan75",
+      "source": "J_Bip_L_UpperLeg",
+      "fraction": 0.75,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_L_LowerLegFan50",
+      "source": "J_Bip_L_LowerLeg",
+      "fraction": 0.5,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_L_LowerLegFan75",
+      "source": "J_Bip_L_LowerLeg",
+      "fraction": 0.75,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_R_UpperLegFan50",
+      "source": "J_Bip_R_UpperLeg",
+      "fraction": 0.5,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_R_UpperLegFan75",
+      "source": "J_Bip_R_UpperLeg",
+      "fraction": 0.75,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_R_LowerLegFan50",
+      "source": "J_Bip_R_LowerLeg",
+      "fraction": 0.5,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    },
+    {
+      "bone": "J_Adj_R_LowerLegFan75",
+      "source": "J_Bip_R_LowerLeg",
+      "fraction": 0.75,
+      "copy": [
+        "translation"
+      ],
+      "rotation": "slerp_from_rest"
+    }
+  ],
+  "derived_bones_rule": "Each frame: copy the source bone's local position; local rotation = rest · slerp(identity, rest⁻¹ · source local rotation, fraction).",
+  "spring": {
+    "specVersion": "1.0",
+    "requires_worn": [
+      "jacket"
+    ],
+    "step_hz": 60,
+    "colliderGroups": [
+      {
+        "name": "Torso and thighs",
+        "colliders": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          10,
+          11
+        ]
+      },
+      {
+        "name": "Hair ends",
+        "colliders": [
+          7,
+          8
+        ]
+      },
+      {
+        "name": "Pouch shell",
+        "colliders": [
+          9
+        ]
+      }
+    ],
+    "colliders": [
+      {
+        "node": "J_Bip_C_UpperChest",
+        "shape": {
+          "capsule": {
+            "radius": 0.061992,
+            "offset": [
+              -0.000393157,
+              -0.021039544,
+              0.048161353
+            ],
+            "tail": [
+              3.561e-06,
+              0.071423941,
+              0.037752388
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Chest",
+        "shape": {
+          "sphere": {
+            "radius": 0.030996,
+            "offset": [
+              -0.074355718,
+              0.107228484,
+              -0.045968003
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Chest",
+        "shape": {
+          "sphere": {
+            "radius": 0.030996,
+            "offset": [
+              0.073644279,
+              0.107201247,
+              -0.045972955
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Spine",
+        "shape": {
+          "capsule": {
+            "radius": 0.059039999999999995,
+            "offset": [
+              -0.000407252,
+              0.051684349,
+              -0.023602259
+            ],
+            "tail": [
+              -0.000371934,
+              0.155932327,
+              -0.009696947
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Hips",
+        "shape": {
+          "capsule": {
+            "radius": 0.057602339999999995,
+            "offset": [
+              0.057401494,
+              0.021101329,
+              -0.004264009
+            ],
+            "tail": [
+              -0.058597542,
+              0.021562701,
+              -0.004368294
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_L_UpperLeg",
+        "shape": {
+          "capsule": {
+            "radius": 0.098,
+            "offset": [
+              0.005755074,
+              0.030888849,
+              -0.012105775
+            ],
+            "tail": [
+              0.007724438,
+              -0.288510213,
+              0.008831302
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_R_UpperLeg",
+        "shape": {
+          "capsule": {
+            "radius": 0.098,
+            "offset": [
+              -0.006754328,
+              0.030651895,
+              -0.012313959
+            ],
+            "tail": [
+              -0.010562564,
+              -0.288690234,
+              0.009229069
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Head",
+        "shape": {
+          "capsule": {
+            "radius": 0.032,
+            "offset": [
+              0.083608358,
+              -0.105762373,
+              0.05592113
+            ],
+            "tail": [
+              0.042597327,
+              -0.048720521,
+              0.104235957
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Head",
+        "shape": {
+          "capsule": {
+            "radius": 0.032,
+            "offset": [
+              -0.090237244,
+              -0.105580443,
+              0.048594911
+            ],
+            "tail": [
+              -0.053317488,
+              -0.048620146,
+              0.100193905
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_L_UpperLeg",
+        "shape": {
+          "capsule": {
+            "radius": 0.051,
+            "offset": [
+              -0.087466908,
+              -0.068511643,
+              0.008344268
+            ],
+            "tail": [
+              -0.053517076,
+              -0.171885993,
+              0.035161291
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Hips",
+        "shape": {
+          "sphere": {
+            "radius": 0.066,
+            "offset": [
+              -0.105473277,
+              0.040767949,
+              -0.058060229
+            ]
+          }
+        }
+      },
+      {
+        "node": "J_Bip_C_Hips",
+        "shape": {
+          "sphere": {
+            "radius": 0.066,
+            "offset": [
+              0.104524978,
+              0.039932708,
+              -0.057871438
+            ]
+          }
+        }
+      }
+    ],
+    "springs": [
+      {
+        "name": "Sway_Jacket_front_left",
+        "joints": [
+          {
+            "node": "Sway_Jacket_front_left_1",
+            "stiffness": 0.55,
+            "gravityPower": 0.06,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.36,
+            "hitRadius": 0.004
+          },
+          {
+            "node": "Sway_Jacket_front_left_2",
+            "stiffness": 0.55,
+            "gravityPower": 0.06,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.36,
+            "hitRadius": 0.004
+          },
+          {
+            "node": "Sway_Jacket_front_left_end"
+          }
+        ],
+        "colliderGroups": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "Sway_Jacket_edge_left",
+        "joints": [
+          {
+            "node": "Sway_Jacket_edge_left_1",
+            "stiffness": 1.9,
+            "gravityPower": 0.25,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.55,
+            "hitRadius": 0.003
+          },
+          {
+            "node": "Sway_Jacket_edge_left_end"
+          }
+        ],
+        "colliderGroups": [
+          0
+        ]
+      },
+      {
+        "name": "Sway_Jacket_back_left",
+        "joints": [
+          {
+            "node": "Sway_Jacket_back_left_1",
+            "stiffness": 0.38,
+            "gravityPower": 0.15,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.3,
+            "hitRadius": 0.005
+          },
+          {
+            "node": "Sway_Jacket_back_left_end"
+          }
+        ],
+        "colliderGroups": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "Sway_Jacket_front_right",
+        "joints": [
+          {
+            "node": "Sway_Jacket_front_right_1",
+            "stiffness": 0.55,
+            "gravityPower": 0.06,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.36,
+            "hitRadius": 0.004
+          },
+          {
+            "node": "Sway_Jacket_front_right_2",
+            "stiffness": 0.55,
+            "gravityPower": 0.06,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.36,
+            "hitRadius": 0.004
+          },
+          {
+            "node": "Sway_Jacket_front_right_end"
+          }
+        ],
+        "colliderGroups": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "Sway_Jacket_edge_right",
+        "joints": [
+          {
+            "node": "Sway_Jacket_edge_right_1",
+            "stiffness": 1.9,
+            "gravityPower": 0.25,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.55,
+            "hitRadius": 0.003
+          },
+          {
+            "node": "Sway_Jacket_edge_right_end"
+          }
+        ],
+        "colliderGroups": [
+          0
+        ]
+      },
+      {
+        "name": "Sway_Jacket_back_right",
+        "joints": [
+          {
+            "node": "Sway_Jacket_back_right_1",
+            "stiffness": 0.38,
+            "gravityPower": 0.15,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.3,
+            "hitRadius": 0.005
+          },
+          {
+            "node": "Sway_Jacket_back_right_end"
+          }
+        ],
+        "colliderGroups": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "Sway_Jacket_hood",
+        "joints": [
+          {
+            "node": "Sway_Jacket_hood_1",
+            "stiffness": 3.2,
+            "gravityPower": 0.15,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.55,
+            "hitRadius": 0.008
+          },
+          {
+            "node": "Sway_Jacket_hood_2",
+            "stiffness": 3.2,
+            "gravityPower": 0.15,
+            "gravityDir": [
+              0,
+              -1,
+              0
+            ],
+            "dragForce": 0.55,
+            "hitRadius": 0.008
+          },
+          {
+            "node": "Sway_Jacket_hood_end"
+          }
+        ],
+        "colliderGroups": [
+          1
+        ]
+      }
+    ],
+    "rotationLimitsDeg": {
+      "Sway_Jacket_front_left_1": 45,
+      "Sway_Jacket_front_left_2": 45,
+      "Sway_Jacket_edge_left_1": 20,
+      "Sway_Jacket_back_left_1": 20,
+      "Sway_Jacket_front_right_1": 45,
+      "Sway_Jacket_front_right_2": 45,
+      "Sway_Jacket_edge_right_1": 20,
+      "Sway_Jacket_back_right_1": 20,
+      "Sway_Jacket_hood_1": 25,
+      "Sway_Jacket_hood_2": 25
+    }
+  },
+  "body_sliders": [
+    {
+      "id": "height",
+      "label": "키",
+      "group": "길이",
+      "kind": "root_scale",
+      "range": [
+        -0.08,
+        0.08
+      ]
+    },
+    {
+      "id": "head",
+      "label": "머리 크기",
+      "group": "길이",
+      "kind": "bone_scale",
+      "bone": "J_Bip_C_Head",
+      "range": [
+        -0.1,
+        0.1
+      ]
+    },
+    {
+      "id": "neck",
+      "label": "목 길이",
+      "group": "길이",
+      "kind": "length",
+      "morph": "len_neck",
+      "segments": [
+        {
+          "bone": "J_Bip_C_Neck",
+          "children": [
+            "J_Bip_C_Head"
+          ]
+        }
+      ],
+      "range": [
+        -0.25,
+        0.25
+      ]
+    },
+    {
+      "id": "torso",
+      "label": "몸통 길이",
+      "group": "길이",
+      "kind": "length",
+      "morph": "len_torso",
+      "segments": [
+        {
+          "bone": "J_Bip_C_Spine",
+          "children": [
+            "J_Bip_C_Chest"
+          ]
+        },
+        {
+          "bone": "J_Bip_C_Chest",
+          "children": [
+            "J_Bip_C_UpperChest"
+          ]
+        },
+        {
+          "bone": "J_Bip_C_UpperChest",
+          "children": [
+            "J_Bip_C_Neck",
+            "J_Bip_L_Shoulder",
+            "J_Bip_R_Shoulder"
+          ]
+        }
+      ],
+      "range": [
+        -0.08,
+        0.08
+      ]
+    },
+    {
+      "id": "shoulder",
+      "label": "어깨 너비",
+      "group": "길이",
+      "kind": "length",
+      "morph": "len_shoulder",
+      "segments": [
+        {
+          "bone": "J_Bip_L_Shoulder",
+          "children": [
+            "J_Bip_L_UpperArm"
+          ]
+        },
+        {
+          "bone": "J_Bip_R_Shoulder",
+          "children": [
+            "J_Bip_R_UpperArm"
+          ]
+        }
+      ],
+      "range": [
+        -0.15,
+        0.15
+      ]
+    },
+    {
+      "id": "arm",
+      "label": "팔 길이",
+      "group": "길이",
+      "kind": "length",
+      "morph": "len_arm",
+      "segments": [
+        {
+          "bone": "J_Bip_L_UpperArm",
+          "children": [
+            "J_Bip_L_LowerArm"
+          ]
+        },
+        {
+          "bone": "J_Bip_L_LowerArm",
+          "children": [
+            "J_Bip_L_Hand"
+          ]
+        },
+        {
+          "bone": "J_Bip_R_UpperArm",
+          "children": [
+            "J_Bip_R_LowerArm"
+          ]
+        },
+        {
+          "bone": "J_Bip_R_LowerArm",
+          "children": [
+            "J_Bip_R_Hand"
+          ]
+        }
+      ],
+      "range": [
+        -0.08,
+        0.08
+      ]
+    },
+    {
+      "id": "leg",
+      "label": "다리 길이",
+      "group": "길이",
+      "kind": "length",
+      "morph": "len_leg",
+      "lift": true,
+      "segments": [
+        {
+          "bone": "J_Bip_L_UpperLeg",
+          "children": [
+            "J_Bip_L_LowerLeg"
+          ]
+        },
+        {
+          "bone": "J_Bip_L_LowerLeg",
+          "children": [
+            "J_Bip_L_Foot"
+          ]
+        },
+        {
+          "bone": "J_Bip_R_UpperLeg",
+          "children": [
+            "J_Bip_R_LowerLeg"
+          ]
+        },
+        {
+          "bone": "J_Bip_R_LowerLeg",
+          "children": [
+            "J_Bip_R_Foot"
+          ]
+        }
+      ],
+      "range": [
+        -0.08,
+        0.08
+      ],
+      "lift_per_unit_m": 0.8272183425724506
+    },
+    {
+      "id": "bust",
+      "label": "가슴",
+      "group": "굵기",
+      "kind": "morph_pair",
+      "negative": "bust_small",
+      "positive": "bust_large",
+      "range": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "waist",
+      "label": "허리",
+      "group": "굵기",
+      "kind": "morph",
+      "morph": "thick_waist",
+      "range": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "hips",
+      "label": "골반",
+      "group": "굵기",
+      "kind": "morph",
+      "morph": "thick_hips",
+      "range": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "thigh",
+      "label": "허벅지",
+      "group": "굵기",
+      "kind": "morph",
+      "morph": "thick_thigh",
+      "range": [
+        -1.2,
+        1.2
+      ]
+    },
+    {
+      "id": "calf",
+      "label": "종아리",
+      "group": "굵기",
+      "kind": "morph",
+      "morph": "thick_calf",
+      "range": [
+        -1.2,
+        1.2
+      ]
+    },
+    {
+      "id": "arm_thickness",
+      "label": "팔 굵기",
+      "group": "굵기",
+      "kind": "morph",
+      "morph": "thick_arm",
+      "range": [
+        -1.2,
+        1.2
+      ]
+    }
+  ],
+  "body_morph_nodes": {
+    "pbr": {
+      "thick_calf": [
+        "Body__boot_l_stockings",
+        "Body__boot_r_stockings",
+        "Body__exposed",
+        "Body__stockings",
+        "boot_l",
+        "boot_r",
+        "pouch",
+        "shorts",
+        "stockings",
+        "stockings__boot_l",
+        "stockings__boot_r"
+      ],
+      "len_leg": [
+        "Body__boot_l_stockings",
+        "Body__boot_r_stockings",
+        "Body__exposed",
+        "Body__jacket_shorts",
+        "Body__shorts",
+        "Body__stockings",
+        "boot_l",
+        "boot_r",
+        "cable",
+        "jacket",
+        "pouch",
+        "shorts",
+        "stockings",
+        "stockings__boot_l",
+        "stockings__boot_r"
+      ],
+      "bust_small": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "bust_detail",
+        "halter",
+        "jacket"
+      ],
+      "bust_large": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "bust_detail",
+        "halter",
+        "jacket"
+      ],
+      "thick_thigh": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__jacket_shorts",
+        "Body__shorts",
+        "Body__stockings",
+        "cable",
+        "halter",
+        "jacket",
+        "pouch",
+        "shorts",
+        "stockings"
+      ],
+      "thick_arm": [
+        "Body__exposed",
+        "Body__gloves",
+        "Body__gloves_jacket",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "bust_detail",
+        "gloves",
+        "halter",
+        "jacket"
+      ],
+      "thick_waist": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__jacket_shorts",
+        "Body__shorts",
+        "cable",
+        "halter",
+        "jacket",
+        "pouch",
+        "shorts"
+      ],
+      "thick_hips": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__jacket_shorts",
+        "Body__shorts",
+        "cable",
+        "halter",
+        "jacket",
+        "pouch",
+        "shorts",
+        "stockings"
+      ],
+      "len_neck": [
+        "Body__exposed",
+        "Body__halter",
+        "halter",
+        "jacket"
+      ],
+      "len_torso": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "Body__jacket_shorts",
+        "Body__shorts",
+        "halter",
+        "jacket",
+        "pouch",
+        "shorts"
+      ],
+      "len_shoulder": [
+        "Body__exposed",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "halter",
+        "jacket"
+      ],
+      "len_arm": [
+        "Body__exposed",
+        "Body__gloves",
+        "Body__gloves_jacket",
+        "Body__halter",
+        "Body__halter_jacket",
+        "Body__jacket",
+        "bust_detail",
+        "gloves",
+        "halter",
+        "jacket"
+      ]
+    },
+    "toon": {
+      "thick_calf": [
+        "Body__boot_l_stockings",
+        "Body__boot_l_stockings__outline",
+        "Body__boot_r_stockings",
+        "Body__boot_r_stockings__outline",
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__stockings",
+        "Body__stockings__outline",
+        "boot_l",
+        "boot_l__outline",
+        "boot_r",
+        "boot_r__outline",
+        "pouch",
+        "pouch__outline",
+        "shorts",
+        "shorts__outline",
+        "stockings",
+        "stockings__boot_l",
+        "stockings__boot_l__outline",
+        "stockings__boot_r",
+        "stockings__boot_r__outline",
+        "stockings__outline"
+      ],
+      "len_leg": [
+        "Body__boot_l_stockings",
+        "Body__boot_l_stockings__outline",
+        "Body__boot_r_stockings",
+        "Body__boot_r_stockings__outline",
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__jacket_shorts",
+        "Body__jacket_shorts__outline",
+        "Body__shorts",
+        "Body__shorts__outline",
+        "Body__stockings",
+        "Body__stockings__outline",
+        "boot_l",
+        "boot_l__outline",
+        "boot_r",
+        "boot_r__outline",
+        "cable",
+        "cable__outline",
+        "jacket",
+        "jacket__outline",
+        "pouch",
+        "pouch__outline",
+        "shorts",
+        "shorts__outline",
+        "stockings",
+        "stockings__boot_l",
+        "stockings__boot_l__outline",
+        "stockings__boot_r",
+        "stockings__boot_r__outline",
+        "stockings__outline"
+      ],
+      "bust_small": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__halter_jacket",
+        "Body__halter_jacket__outline",
+        "Body__jacket",
+        "Body__jacket__outline",
+        "bust_detail",
+        "bust_detail__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline"
+      ],
+      "bust_large": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__halter_jacket",
+        "Body__halter_jacket__outline",
+        "Body__jacket",
+        "Body__jacket__outline",
+        "bust_detail",
+        "bust_detail__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline"
+      ],
+      "thick_thigh": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__jacket_shorts",
+        "Body__jacket_shorts__outline",
+        "Body__shorts",
+        "Body__shorts__outline",
+        "Body__stockings",
+        "Body__stockings__outline",
+        "cable",
+        "cable__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline",
+        "pouch",
+        "pouch__outline",
+        "shorts",
+        "shorts__outline",
+        "stockings",
+        "stockings__outline"
+      ],
+      "thick_arm": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__gloves",
+        "Body__gloves__outline",
+        "Body__gloves_jacket",
+        "Body__gloves_jacket__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__halter_jacket",
+        "Body__halter_jacket__outline",
+        "Body__jacket",
+        "Body__jacket__outline",
+        "bust_detail",
+        "bust_detail__outline",
+        "gloves",
+        "gloves__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline"
+      ],
+      "thick_waist": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__jacket_shorts",
+        "Body__jacket_shorts__outline",
+        "Body__shorts",
+        "Body__shorts__outline",
+        "cable",
+        "cable__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline",
+        "pouch",
+        "pouch__outline",
+        "shorts",
+        "shorts__outline"
+      ],
+      "thick_hips": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__jacket_shorts",
+        "Body__jacket_shorts__outline",
+        "Body__shorts",
+        "Body__shorts__outline",
+        "cable",
+        "cable__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline",
+        "pouch",
+        "pouch__outline",
+        "shorts",
+        "shorts__outline",
+        "stockings",
+        "stockings__outline"
+      ],
+      "len_neck": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline"
+      ],
+      "len_torso": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__halter_jacket",
+        "Body__halter_jacket__outline",
+        "Body__jacket",
+        "Body__jacket__outline",
+        "Body__jacket_shorts",
+        "Body__jacket_shorts__outline",
+        "Body__shorts",
+        "Body__shorts__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline",
+        "pouch",
+        "pouch__outline",
+        "shorts",
+        "shorts__outline"
+      ],
+      "len_shoulder": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__halter_jacket",
+        "Body__halter_jacket__outline",
+        "Body__jacket",
+        "Body__jacket__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline"
+      ],
+      "len_arm": [
+        "Body__exposed",
+        "Body__exposed__outline",
+        "Body__gloves",
+        "Body__gloves__outline",
+        "Body__gloves_jacket",
+        "Body__gloves_jacket__outline",
+        "Body__halter",
+        "Body__halter__outline",
+        "Body__halter_jacket",
+        "Body__halter_jacket__outline",
+        "Body__jacket",
+        "Body__jacket__outline",
+        "bust_detail",
+        "bust_detail__outline",
+        "gloves",
+        "gloves__outline",
+        "halter",
+        "halter__outline",
+        "jacket",
+        "jacket__outline"
+      ]
+    },
+    "base_pbr": {
+      "bust_small": [
+        "Body"
+      ],
+      "bust_large": [
+        "Body"
+      ],
+      "thick_thigh": [
+        "Body"
+      ],
+      "thick_calf": [
+        "Body"
+      ],
+      "thick_arm": [
+        "Body"
+      ],
+      "thick_waist": [
+        "Body"
+      ],
+      "thick_hips": [
+        "Body"
+      ],
+      "len_neck": [
+        "Body"
+      ],
+      "len_torso": [
+        "Body"
+      ],
+      "len_shoulder": [
+        "Body"
+      ],
+      "len_arm": [
+        "Body"
+      ],
+      "len_leg": [
+        "Body"
+      ]
+    }
+  },
+  "bind_rebind": {
+    "chatjip_pbr.glb": {
+      "arm_turn_deg": {
+        "J_Bip_L_UpperArm": 62.64,
+        "J_Bip_L_LowerArm": 7.19,
+        "J_Bip_R_UpperArm": 62.48,
+        "J_Bip_R_LowerArm": 7.53
+      },
+      "max_reskin_error_mm": 0.0
+    },
+    "chatjip_toon.glb": {
+      "arm_turn_deg": {
+        "J_Bip_L_UpperArm": 62.64,
+        "J_Bip_L_LowerArm": 7.19,
+        "J_Bip_R_UpperArm": 62.48,
+        "J_Bip_R_LowerArm": 7.53
+      },
+      "max_reskin_error_mm": 0.0
+    },
+    "chatjip_base_pbr.glb": {
+      "arm_turn_deg": {
+        "J_Bip_L_UpperArm": 62.64,
+        "J_Bip_L_LowerArm": 7.19,
+        "J_Bip_R_UpperArm": 62.48,
+        "J_Bip_R_LowerArm": 7.53
+      },
+      "max_reskin_error_mm": 0.0
+    }
+  },
+  "motions": [
+    {
+      "id": "idle",
+      "name_ko": "대기",
+      "source_clip": "Idle_Loop",
+      "source_library": "UAL1",
+      "duration_s": 2.5,
+      "frame_count": 76,
+      "fps": 30,
+      "loop": true
+    },
+    {
+      "id": "walk",
+      "name_ko": "걷기",
+      "source_clip": "Walk_Loop",
+      "source_library": "UAL1",
+      "duration_s": 1.3333333333333333,
+      "frame_count": 41,
+      "fps": 30,
+      "loop": true
+    },
+    {
+      "id": "jog",
+      "name_ko": "가볍게 달리기",
+      "source_clip": "Jog_Fwd_Loop",
+      "source_library": "UAL1",
+      "duration_s": 0.9333333333333333,
+      "frame_count": 29,
+      "fps": 30,
+      "loop": true
+    },
+    {
+      "id": "sprint",
+      "name_ko": "전력 달리기",
+      "source_clip": "Sprint_Loop",
+      "source_library": "UAL1",
+      "duration_s": 0.6666666666666666,
+      "frame_count": 21,
+      "fps": 30,
+      "loop": true
+    },
+    {
+      "id": "crouch",
+      "name_ko": "쪼그려 앉기",
+      "source_clip": "Crouch_Idle_Loop",
+      "source_library": "UAL1",
+      "duration_s": 2.933333333333333,
+      "frame_count": 89,
+      "fps": 30,
+      "loop": true
+    },
+    {
+      "id": "sit",
+      "name_ko": "의자에 앉기",
+      "source_clip": "Sitting_Idle_Loop",
+      "source_library": "UAL1",
+      "duration_s": 1.6666666666666667,
+      "frame_count": 51,
+      "fps": 30,
+      "loop": true
+    },
+    {
+      "id": "talk",
+      "name_ko": "말하기",
+      "source_clip": "Idle_Talking_Loop",
+      "source_library": "UAL1",
+      "duration_s": 2.933333333333333,
+      "frame_count": 89,
+      "fps": 30,
+      "loop": true
+    }
+  ]
+}

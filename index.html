@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>스타킹 시뮬레이터 · 젬짱 & 지피짱</title>
+    <link rel="icon" href="/assets/ui/gemjjang_chibi.webp" type="image/webp" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-label="3D 스타킹 인터랙티브 뷰포트"></canvas>
+      <div id="pinch-reticle" aria-hidden="true"></div>
+      <div id="hud-root"></div>
+
+      <div id="loading-screen" data-character="gemhwang" role="status" aria-live="polite">
+        <div class="loading-stage">
+          <div class="chibi-spinner-wrap">
+            <div class="spinner-track" aria-hidden="true"></div>
+            <div class="spinner-ring" aria-hidden="true"></div>
+            <div class="chibi-bob">
+              <img
+                id="loading-avatar"
+                class="chibi-avatar"
+                src="/assets/ui/gemjjang_chibi.webp"
+                alt="젬짱 치비 아이콘"
+                width="148"
+                height="148"
+              />
+            </div>
+            <div class="chibi-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div class="loading-progress-wrap">
+            <div class="loading-meta">
+              <span id="loading-label">젬짱 준비 중...</span>
+              <strong id="loading-pct">0%</strong>
+            </div>
+            <div class="loading-bar-track">
+              <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            </div>
+          </div>
+
+          <p class="loading-tip">당겨서 튕기기 · 윗단 무릎으로 내리기 · 빈 곳 드래그로 회전</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+# Dependencies & Build
+node_modules/
+dist/
+.vite/
+.wrangler/
+
+# Logs & Cache
+*.log
+npm-debug.log*
+.eslintcache
+.playwright/
+test-results/
+playwright-report/
+
+# Local env & OS
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db

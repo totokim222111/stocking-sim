@@ -1,0 +1,4942 @@
+{
+ "character": "gemhwang",
+ "height_m": 1.682005,
+ "bind_pose": "T (inverse binds); default node pose A",
+ "bone_count": 183,
+ "coordinates": {
+  "unit": "m",
+  "blender": {
+   "up": "+Z",
+   "forward": "-Y",
+   "left": "+X"
+  },
+  "glTF": {
+   "up": "+Y",
+   "forward": "+Z",
+   "left": "+X"
+  }
+ },
+ "files": {
+  "pbr": "gemhwang_pbr.glb",
+  "toon": "gemhwang_toon.glb",
+  "base_pbr": "gemhwang_base_pbr.glb"
+ },
+ "parts": [
+  {
+   "id": "Body",
+   "slot": "base",
+   "layer": null,
+   "default_worn": true,
+   "nodes": [
+    "Body__exposed",
+    "Body__hair",
+    "Body__loafer_l_stockings",
+    "Body__loafer_r_stockings",
+    "Body__shirt",
+    "Body__shirt_stockings",
+    "Body__stockings"
+   ],
+   "toon_outline_nodes": [
+    "Body__exposed__outline",
+    "Body__hair__outline",
+    "Body__loafer_l_stockings__outline",
+    "Body__loafer_r_stockings__outline",
+    "Body__shirt__outline",
+    "Body__shirt_stockings__outline",
+    "Body__stockings__outline"
+   ],
+   "triangles": 22926,
+   "toon_outline_triangles": 22926,
+   "materials": [
+    "Body"
+   ],
+   "toon_materials": [
+    "Body",
+    "Ink"
+   ]
+  },
+  {
+   "id": "Face",
+   "slot": "base",
+   "layer": null,
+   "default_worn": true,
+   "nodes": [
+    "Face",
+    "Face__scalp"
+   ],
+   "toon_outline_nodes": [
+    "Face__outline",
+    "Face__scalp__outline"
+   ],
+   "triangles": 11472,
+   "toon_outline_triangles": 4232,
+   "materials": [
+    "EyeHighlight3D",
+    "EyeIris",
+    "EyeWhite",
+    "Face",
+    "FaceBrows3D",
+    "FaceCrease3D",
+    "FaceLashFeathers3D",
+    "FaceLashes3D",
+    "FaceLowerLashes3D",
+    "FaceMouth"
+   ],
+   "toon_materials": [
+    "EyeHighlight3D",
+    "EyeIris",
+    "EyeWhite",
+    "Face",
+    "FaceBrows3D",
+    "FaceCrease3D",
+    "FaceLashFeathers3D",
+    "FaceLashes3D",
+    "FaceLowerLashes3D",
+    "FaceMouth",
+    "Ink"
+   ]
+  },
+  {
+   "id": "stockings",
+   "slot": "stockings",
+   "layer": "tight",
+   "default_worn": true,
+   "nodes": [
+    "stockings"
+   ],
+   "toon_outline_nodes": [
+    "stockings__outline"
+   ],
+   "triangles": 4402,
+   "toon_outline_triangles": 4402,
+   "materials": [
+    "stockings PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "stockings PBR"
+   ]
+  },
+  {
+   "id": "shirt",
+   "slot": "shirt",
+   "layer": "shell",
+   "default_worn": true,
+   "nodes": [
+    "shirt"
+   ],
+   "toon_outline_nodes": [
+    "shirt__outline"
+   ],
+   "triangles": 17954,
+   "toon_outline_triangles": 17954,
+   "materials": [
+    "shirt PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "shirt PBR"
+   ]
+  },
+  {
+   "id": "bow",
+   "slot": "bow",
+   "layer": "shell",
+   "default_worn": true,
+   "nodes": [
+    "bow"
+   ],
+   "toon_outline_nodes": [
+    "bow__outline"
+   ],
+   "triangles": 4500,
+   "toon_outline_triangles": 4500,
+   "materials": [
+    "bow PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "bow PBR"
+   ]
+  },
+  {
+   "id": "suspenders",
+   "slot": "suspenders",
+   "layer": "shell",
+   "default_worn": true,
+   "nodes": [
+    "suspenders"
+   ],
+   "toon_outline_nodes": [
+    "suspenders__outline"
+   ],
+   "triangles": 1972,
+   "toon_outline_triangles": 1972,
+   "materials": [
+    "suspenders PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "suspenders PBR"
+   ]
+  },
+  {
+   "id": "loafer_l",
+   "slot": "loafer_l",
+   "layer": "shell",
+   "default_worn": true,
+   "nodes": [
+    "loafer_l"
+   ],
+   "toon_outline_nodes": [
+    "loafer_l__outline"
+   ],
+   "triangles": 6999,
+   "toon_outline_triangles": 6999,
+   "materials": [
+    "loafer_l PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "loafer_l PBR"
+   ]
+  },
+  {
+   "id": "loafer_r",
+   "slot": "loafer_r",
+   "layer": "shell",
+   "default_worn": true,
+   "nodes": [
+    "loafer_r"
+   ],
+   "toon_outline_nodes": [
+    "loafer_r__outline"
+   ],
+   "triangles": 6999,
+   "toon_outline_triangles": 6999,
+   "materials": [
+    "loafer_l PBR.001"
+   ],
+   "toon_materials": [
+    "Ink",
+    "loafer_l PBR.001"
+   ]
+  },
+  {
+   "id": "hair",
+   "slot": "hair",
+   "layer": null,
+   "default_worn": true,
+   "nodes": [
+    "hair"
+   ],
+   "toon_outline_nodes": [
+    "hair__outline"
+   ],
+   "triangles": 27483,
+   "toon_outline_triangles": 27483,
+   "materials": [
+    "hair PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "hair PBR"
+   ]
+  },
+  {
+   "id": "skirt",
+   "slot": "skirt",
+   "layer": "cloth",
+   "default_worn": true,
+   "nodes": [
+    "skirt"
+   ],
+   "toon_outline_nodes": [
+    "skirt__outline"
+   ],
+   "triangles": 9000,
+   "toon_outline_triangles": 9000,
+   "materials": [
+    "skirt PBR"
+   ],
+   "toon_materials": [
+    "Ink",
+    "skirt PBR"
+   ]
+  }
+ ],
+ "mask_pieces": {
+  "Body__exposed": {
+   "source": "Body",
+   "hidden_by_any": [],
+   "outline": "Body__exposed__outline",
+   "vertices": 2364,
+   "triangles": 3593
+  },
+  "Body__hair": {
+   "source": "Body",
+   "hidden_by_any": [
+    "hair"
+   ],
+   "outline": "Body__hair__outline",
+   "vertices": 19,
+   "triangles": 21
+  },
+  "Body__loafer_l_stockings": {
+   "source": "Body",
+   "hidden_by_any": [
+    "loafer_l",
+    "stockings"
+   ],
+   "outline": "Body__loafer_l_stockings__outline",
+   "vertices": 360,
+   "triangles": 391
+  },
+  "Body__loafer_r_stockings": {
+   "source": "Body",
+   "hidden_by_any": [
+    "loafer_r",
+    "stockings"
+   ],
+   "outline": "Body__loafer_r_stockings__outline",
+   "vertices": 389,
+   "triangles": 399
+  },
+  "Body__shirt": {
+   "source": "Body",
+   "hidden_by_any": [
+    "shirt"
+   ],
+   "outline": "Body__shirt__outline",
+   "vertices": 7621,
+   "triangles": 14910
+  },
+  "Body__shirt_stockings": {
+   "source": "Body",
+   "hidden_by_any": [
+    "shirt",
+    "stockings"
+   ],
+   "outline": "Body__shirt_stockings__outline",
+   "vertices": 41,
+   "triangles": 35
+  },
+  "Body__stockings": {
+   "source": "Body",
+   "hidden_by_any": [
+    "stockings"
+   ],
+   "outline": "Body__stockings__outline",
+   "vertices": 2247,
+   "triangles": 3577
+  },
+  "Face__scalp": {
+   "source": "Face",
+   "hidden_by_any": [
+    "hair"
+   ],
+   "outline": "Face__scalp__outline",
+   "vertices": 33,
+   "triangles": 42
+  }
+ },
+ "morphs": [
+  {
+   "vrm_index": 0,
+   "vrm_preset": "neutral",
+   "original": "target_0",
+   "name": "neutral"
+  },
+  {
+   "vrm_index": 1,
+   "vrm_preset": "angry",
+   "original": "target_1",
+   "name": "angry"
+  },
+  {
+   "vrm_index": 2,
+   "vrm_preset": "fun",
+   "original": "target_2",
+   "name": "fun"
+  },
+  {
+   "vrm_index": 3,
+   "vrm_preset": "joy",
+   "original": "target_3",
+   "name": "joy"
+  },
+  {
+   "vrm_index": 4,
+   "vrm_preset": "sorrow",
+   "original": "target_4",
+   "name": "sorrow"
+  },
+  {
+   "vrm_index": 5,
+   "vrm_preset": null,
+   "original": "target_5",
+   "name": "target_5"
+  },
+  {
+   "vrm_index": 6,
+   "vrm_preset": null,
+   "original": "target_6",
+   "name": "target_6"
+  },
+  {
+   "vrm_index": 7,
+   "vrm_preset": null,
+   "original": "target_7",
+   "name": "target_7"
+  },
+  {
+   "vrm_index": 8,
+   "vrm_preset": null,
+   "original": "target_8",
+   "name": "target_8"
+  },
+  {
+   "vrm_index": 9,
+   "vrm_preset": null,
+   "original": "target_9",
+   "name": "target_9"
+  },
+  {
+   "vrm_index": 10,
+   "vrm_preset": null,
+   "original": "target_10",
+   "name": "target_10"
+  },
+  {
+   "vrm_index": 11,
+   "vrm_preset": null,
+   "original": "target_11",
+   "name": "target_11"
+  },
+  {
+   "vrm_index": 12,
+   "vrm_preset": null,
+   "original": "target_12",
+   "name": "target_12"
+  },
+  {
+   "vrm_index": 13,
+   "vrm_preset": "blink",
+   "original": "target_13",
+   "name": "blink"
+  },
+  {
+   "vrm_index": 14,
+   "vrm_preset": "blink_r",
+   "original": "target_14",
+   "name": "blink_r"
+  },
+  {
+   "vrm_index": 15,
+   "vrm_preset": "blink_l",
+   "original": "target_15",
+   "name": "blink_l"
+  },
+  {
+   "vrm_index": 16,
+   "vrm_preset": null,
+   "original": "target_16",
+   "name": "target_16"
+  },
+  {
+   "vrm_index": 17,
+   "vrm_preset": null,
+   "original": "target_17",
+   "name": "target_17"
+  },
+  {
+   "vrm_index": 18,
+   "vrm_preset": null,
+   "original": "target_18",
+   "name": "target_18"
+  },
+  {
+   "vrm_index": 19,
+   "vrm_preset": null,
+   "original": "target_19",
+   "name": "target_19"
+  },
+  {
+   "vrm_index": 20,
+   "vrm_preset": null,
+   "original": "target_20",
+   "name": "target_20"
+  },
+  {
+   "vrm_index": 21,
+   "vrm_preset": null,
+   "original": "target_21",
+   "name": "target_21"
+  },
+  {
+   "vrm_index": 22,
+   "vrm_preset": null,
+   "original": "target_22",
+   "name": "target_22"
+  },
+  {
+   "vrm_index": 23,
+   "vrm_preset": null,
+   "original": "target_23",
+   "name": "target_23"
+  },
+  {
+   "vrm_index": 24,
+   "vrm_preset": null,
+   "original": "target_24",
+   "name": "target_24"
+  },
+  {
+   "vrm_index": 25,
+   "vrm_preset": null,
+   "original": "target_25",
+   "name": "target_25"
+  },
+  {
+   "vrm_index": 26,
+   "vrm_preset": null,
+   "original": "target_26",
+   "name": "target_26"
+  },
+  {
+   "vrm_index": 27,
+   "vrm_preset": null,
+   "original": "target_27",
+   "name": "target_27"
+  },
+  {
+   "vrm_index": 28,
+   "vrm_preset": null,
+   "original": "target_28",
+   "name": "target_28"
+  },
+  {
+   "vrm_index": 29,
+   "vrm_preset": null,
+   "original": "target_29",
+   "name": "target_29"
+  },
+  {
+   "vrm_index": 30,
+   "vrm_preset": null,
+   "original": "target_30",
+   "name": "target_30"
+  },
+  {
+   "vrm_index": 31,
+   "vrm_preset": null,
+   "original": "target_31",
+   "name": "target_31"
+  },
+  {
+   "vrm_index": 32,
+   "vrm_preset": null,
+   "original": "target_32",
+   "name": "target_32"
+  },
+  {
+   "vrm_index": 33,
+   "vrm_preset": null,
+   "original": "target_33",
+   "name": "target_33"
+  },
+  {
+   "vrm_index": 34,
+   "vrm_preset": null,
+   "original": "target_34",
+   "name": "target_34"
+  },
+  {
+   "vrm_index": 35,
+   "vrm_preset": null,
+   "original": "target_35",
+   "name": "target_35"
+  },
+  {
+   "vrm_index": 36,
+   "vrm_preset": null,
+   "original": "target_36",
+   "name": "target_36"
+  },
+  {
+   "vrm_index": 37,
+   "vrm_preset": null,
+   "original": "target_37",
+   "name": "target_37"
+  },
+  {
+   "vrm_index": 38,
+   "vrm_preset": null,
+   "original": "target_38",
+   "name": "target_38"
+  },
+  {
+   "vrm_index": 39,
+   "vrm_preset": "a",
+   "original": "target_39",
+   "name": "aa"
+  },
+  {
+   "vrm_index": 40,
+   "vrm_preset": "i",
+   "original": "target_40",
+   "name": "ih"
+  },
+  {
+   "vrm_index": 41,
+   "vrm_preset": "u",
+   "original": "target_41",
+   "name": "ou"
+  },
+  {
+   "vrm_index": 42,
+   "vrm_preset": "e",
+   "original": "target_42",
+   "name": "ee"
+  },
+  {
+   "vrm_index": 43,
+   "vrm_preset": "o",
+   "original": "target_43",
+   "name": "oh"
+  },
+  {
+   "vrm_index": 44,
+   "vrm_preset": null,
+   "original": "target_44",
+   "name": "target_44"
+  },
+  {
+   "vrm_index": 45,
+   "vrm_preset": null,
+   "original": "target_45",
+   "name": "target_45"
+  },
+  {
+   "vrm_index": 46,
+   "vrm_preset": null,
+   "original": "target_46",
+   "name": "target_46"
+  },
+  {
+   "vrm_index": 47,
+   "vrm_preset": null,
+   "original": "target_47",
+   "name": "target_47"
+  },
+  {
+   "vrm_index": 48,
+   "vrm_preset": null,
+   "original": "target_48",
+   "name": "target_48"
+  },
+  {
+   "vrm_index": 49,
+   "vrm_preset": null,
+   "original": "target_49",
+   "name": "target_49"
+  },
+  {
+   "vrm_index": 50,
+   "vrm_preset": null,
+   "original": "target_50",
+   "name": "target_50"
+  },
+  {
+   "vrm_index": 51,
+   "vrm_preset": null,
+   "original": "target_51",
+   "name": "target_51"
+  },
+  {
+   "vrm_index": 52,
+   "vrm_preset": null,
+   "original": "target_52",
+   "name": "target_52"
+  },
+  {
+   "vrm_index": 53,
+   "vrm_preset": null,
+   "original": "target_53",
+   "name": "target_53"
+  },
+  {
+   "vrm_index": 54,
+   "vrm_preset": null,
+   "original": "target_54",
+   "name": "target_54"
+  },
+  {
+   "vrm_index": 55,
+   "vrm_preset": null,
+   "original": "target_55",
+   "name": "target_55"
+  },
+  {
+   "vrm_index": 56,
+   "vrm_preset": null,
+   "original": "target_56",
+   "name": "target_56"
+  }
+ ],
+ "morph_nodes": {
+  "pbr": [
+   "Face"
+  ],
+  "toon": [
+   "Face",
+   "Face__outline"
+  ],
+  "base_pbr": [
+   "Face"
+  ]
+ },
+ "runtime_visibility": "Hide a mask piece and its outline if any listed part is worn. Toggle each detachable part and its outline together. Render a part only when every part in requires_worn is worn.",
+ "input_sha256": {
+  "characters/gemhwang/s1_sheets/views/01-turnaround-dressed/back.png": "ccbf3879b20ac363dd3ec6dad4f61051bb8297fc4931efb85622622fe8fcc785",
+  "characters/gemhwang/s1_sheets/views/01-turnaround-dressed/front.png": "3e58ccdd63435046bfcaa29e3d7c3e9cb9677999bb7b6f2df24ebb08afee4428",
+  "characters/gemhwang/s1_sheets/views/01-turnaround-dressed/q34.png": "6cb63e71b70187025f96878ba6ed8a8121b140dbb122890449ee9a8266773a65",
+  "characters/gemhwang/s1_sheets/views/01-turnaround-dressed/side.png": "da6b44133927f4694024780677ba999608af0e0957b2239b776964fbb980f7a4",
+  "characters/gemhwang/s1_sheets/views/02-body-base/back.png": "59bb68d2b091628e2971c3ef631cb94bdb57b8e583423b3bd37e512a118fb9ab",
+  "characters/gemhwang/s1_sheets/views/02-body-base/front.png": "ac24910202ebde506620665702d6f2ca309e10e936ab236ace10974b1630a61f",
+  "characters/gemhwang/s1_sheets/views/02-body-base/q34.png": "4164a8915666cdcea5ce4a4eb37af26510cb9d70e55f95505096ba53b3540c51",
+  "characters/gemhwang/s1_sheets/views/02-body-base/side.png": "dc189f763b52626e40bc32d3bfa03d8f98ef7f61fea823abb1253e7c6bc430bb",
+  "characters/gemhwang/s5_body/bake_report.json": "bcd86177a25534be894c3944c7b9233c47056119290fa96cf6b3644ed2a75ee5",
+  "characters/gemhwang/s5_body/body_base.blend": "e9e0df8e6911866ca5398b19f64fad9ed543b8ec459d91bc8043c031edd9e4d2",
+  "characters/gemhwang/s5_body/polish/body_base.glb": "3bcdc4d5cdfdf5c0c8890b81663a785be0a303846fce36e8cbcb1e81e4cee49e",
+  "characters/gemhwang/s5_body/polish/polish_report.json": "306e7d875a37aa98113b711a1e709652fa4ae9b43a1c68be0c79422d59941a81",
+  "characters/gemhwang/s6_outfit/cloth/skirt.cloth.json": "035f5dc60e9c1c389421805d91a84966a121deaa4ec563917fd938f4c2b91b42",
+  "characters/gemhwang/s6_outfit/cloth/skirt.glb": "99151b3de8e1e6c1da83e241bba41da32b2e2b6716c20f6570161372dceafa19",
+  "characters/gemhwang/s6_outfit/hair/body_masks.json": "5db64d67b2f4ac4c427d7690bfe40f822c96dc5d384c1e017c47dff32dd4d92a",
+  "characters/gemhwang/s6_outfit/hair/hair.glb": "ac30013a9f91ac503b31ac18103acd6e94c2f93e774be54418ea01c3b29bbef5",
+  "characters/gemhwang/s6_outfit/hair/hair_report.json": "277cfe4e5670504798b131b3c1f31941ab6d853e41d52324447468ef474eada1",
+  "characters/gemhwang/s6_outfit/shell/body_masks.json": "22fed0a12cd0c16747628133f9cfc13f3c66bd036959a2a4bbae7558759cbe7f",
+  "characters/gemhwang/s6_outfit/shell/bow.glb": "68640d9b4cfd5e28101c185ed5801a3af8252d573ef1b0545e848c31b4a39939",
+  "characters/gemhwang/s6_outfit/shell/loafer_l.glb": "87e3f776c238ea143457eff9794774599a814be0eb9191bf9f6bd95e1093a7bd",
+  "characters/gemhwang/s6_outfit/shell/loafer_r.glb": "a28bc0378f739cc3e7e36b310260e1284019856cbda1a887ed52fc510a2edc7a",
+  "characters/gemhwang/s6_outfit/shell/polish/shirt.glb": "2bbf614a94b770b3058f9577b2ab1a9d5ba73d6f676e1816b3c5c600bd0d23c6",
+  "characters/gemhwang/s6_outfit/shell/suspenders.glb": "60f90057f039b06e91b43c86e58eceb0599c2243650986c13098f55de59f3d28",
+  "characters/gemhwang/s6_outfit/tight/body_masks.json": "426618efac29832635647f4b6b801b6f9fc070478fe6cea6a21f89bde5058083",
+  "characters/gemhwang/s6_outfit/tight/stockings.glb": "fc039c7ebb9c322096b79bfa9dc61d07d3c13cb32f32f048079b97e846af4da2",
+  "templates/vroid/fem_vroid.vrm": "983631034570b7a70e2f158e48f12fe7f0fe3ebcba763363efd6e85a2fbbacb8",
+  "characters/gemhwang/s6_outfit/hair/hair.spring.json": "907480f5ed6597ab317e9899c034f29ca386b179f788a77b39602842961e019c",
+  "characters/gemhwang/character.json": "293e7c0e5ec9424cd2c33d149323b34dd62f13898f64148f7ce9627d2058c375"
+ },
+ "cloth": [
+  {
+   "schema": "char-factory/cloth@0.3",
+   "id": "skirt",
+   "columns": 24,
+   "rows": 4,
+   "closed": true,
+   "bones": [
+    [
+     "J_Sec_Skirt_00_1",
+     "J_Sec_Skirt_00_2",
+     "J_Sec_Skirt_00_3",
+     "J_Sec_Skirt_00_4"
+    ],
+    [
+     "J_Sec_Skirt_01_1",
+     "J_Sec_Skirt_01_2",
+     "J_Sec_Skirt_01_3",
+     "J_Sec_Skirt_01_4"
+    ],
+    [
+     "J_Sec_Skirt_02_1",
+     "J_Sec_Skirt_02_2",
+     "J_Sec_Skirt_02_3",
+     "J_Sec_Skirt_02_4"
+    ],
+    [
+     "J_Sec_Skirt_03_1",
+     "J_Sec_Skirt_03_2",
+     "J_Sec_Skirt_03_3",
+     "J_Sec_Skirt_03_4"
+    ],
+    [
+     "J_Sec_Skirt_04_1",
+     "J_Sec_Skirt_04_2",
+     "J_Sec_Skirt_04_3",
+     "J_Sec_Skirt_04_4"
+    ],
+    [
+     "J_Sec_Skirt_05_1",
+     "J_Sec_Skirt_05_2",
+     "J_Sec_Skirt_05_3",
+     "J_Sec_Skirt_05_4"
+    ],
+    [
+     "J_Sec_Skirt_06_1",
+     "J_Sec_Skirt_06_2",
+     "J_Sec_Skirt_06_3",
+     "J_Sec_Skirt_06_4"
+    ],
+    [
+     "J_Sec_Skirt_07_1",
+     "J_Sec_Skirt_07_2",
+     "J_Sec_Skirt_07_3",
+     "J_Sec_Skirt_07_4"
+    ],
+    [
+     "J_Sec_Skirt_08_1",
+     "J_Sec_Skirt_08_2",
+     "J_Sec_Skirt_08_3",
+     "J_Sec_Skirt_08_4"
+    ],
+    [
+     "J_Sec_Skirt_09_1",
+     "J_Sec_Skirt_09_2",
+     "J_Sec_Skirt_09_3",
+     "J_Sec_Skirt_09_4"
+    ],
+    [
+     "J_Sec_Skirt_10_1",
+     "J_Sec_Skirt_10_2",
+     "J_Sec_Skirt_10_3",
+     "J_Sec_Skirt_10_4"
+    ],
+    [
+     "J_Sec_Skirt_11_1",
+     "J_Sec_Skirt_11_2",
+     "J_Sec_Skirt_11_3",
+     "J_Sec_Skirt_11_4"
+    ],
+    [
+     "J_Sec_Skirt_12_1",
+     "J_Sec_Skirt_12_2",
+     "J_Sec_Skirt_12_3",
+     "J_Sec_Skirt_12_4"
+    ],
+    [
+     "J_Sec_Skirt_13_1",
+     "J_Sec_Skirt_13_2",
+     "J_Sec_Skirt_13_3",
+     "J_Sec_Skirt_13_4"
+    ],
+    [
+     "J_Sec_Skirt_14_1",
+     "J_Sec_Skirt_14_2",
+     "J_Sec_Skirt_14_3",
+     "J_Sec_Skirt_14_4"
+    ],
+    [
+     "J_Sec_Skirt_15_1",
+     "J_Sec_Skirt_15_2",
+     "J_Sec_Skirt_15_3",
+     "J_Sec_Skirt_15_4"
+    ],
+    [
+     "J_Sec_Skirt_16_1",
+     "J_Sec_Skirt_16_2",
+     "J_Sec_Skirt_16_3",
+     "J_Sec_Skirt_16_4"
+    ],
+    [
+     "J_Sec_Skirt_17_1",
+     "J_Sec_Skirt_17_2",
+     "J_Sec_Skirt_17_3",
+     "J_Sec_Skirt_17_4"
+    ],
+    [
+     "J_Sec_Skirt_18_1",
+     "J_Sec_Skirt_18_2",
+     "J_Sec_Skirt_18_3",
+     "J_Sec_Skirt_18_4"
+    ],
+    [
+     "J_Sec_Skirt_19_1",
+     "J_Sec_Skirt_19_2",
+     "J_Sec_Skirt_19_3",
+     "J_Sec_Skirt_19_4"
+    ],
+    [
+     "J_Sec_Skirt_20_1",
+     "J_Sec_Skirt_20_2",
+     "J_Sec_Skirt_20_3",
+     "J_Sec_Skirt_20_4"
+    ],
+    [
+     "J_Sec_Skirt_21_1",
+     "J_Sec_Skirt_21_2",
+     "J_Sec_Skirt_21_3",
+     "J_Sec_Skirt_21_4"
+    ],
+    [
+     "J_Sec_Skirt_22_1",
+     "J_Sec_Skirt_22_2",
+     "J_Sec_Skirt_22_3",
+     "J_Sec_Skirt_22_4"
+    ],
+    [
+     "J_Sec_Skirt_23_1",
+     "J_Sec_Skirt_23_2",
+     "J_Sec_Skirt_23_3",
+     "J_Sec_Skirt_23_4"
+    ]
+   ],
+   "rest": [
+    [
+     [
+      -0.011813400699757039,
+      1.11471,
+      0.11755987889628841
+     ],
+     [
+      -0.011813400699757039,
+      1.0458152709066868,
+      0.14533057376559644
+     ],
+     [
+      -0.011813400699757039,
+      0.9769205418133736,
+      0.16100505272824808
+     ],
+     [
+      -0.011813400699757039,
+      0.9080258127200603,
+      0.1752507908958117
+     ],
+     [
+      -0.011813400699757039,
+      0.8391310836267472,
+      0.18295805838675017
+     ]
+    ],
+    [
+     [
+      0.01421600279661131,
+      1.11471,
+      0.1183438026463072
+     ],
+     [
+      0.01992888202127872,
+      1.0455217550307512,
+      0.13966455817027068
+     ],
+     [
+      0.023863959431964815,
+      0.9763335100615025,
+      0.15435046699866778
+     ],
+     [
+      0.027653757481809434,
+      0.9071452650922537,
+      0.1684941858711133
+     ],
+     [
+      0.030876019215369446,
+      0.837957020123005,
+      0.18051983037604427
+     ]
+    ],
+    [
+     [
+      0.04026031965225353,
+      1.11471,
+      0.11139507569596534
+     ],
+     [
+      0.051873643269892744,
+      1.0455690364658832,
+      0.13150994224645607
+     ],
+     [
+      0.059248986222364464,
+      0.9764280729317665,
+      0.14428441096338213
+     ],
+     [
+      0.06735913075367232,
+      0.9072871093976498,
+      0.15833159334833424
+     ],
+     [
+      0.07195434925899712,
+      0.838146145863533,
+      0.16629074527143747
+     ]
+    ],
+    [
+     [
+      0.06552930939571015,
+      1.11471,
+      0.09854345640261672
+     ],
+     [
+      0.07933533700411975,
+      1.0456982078611852,
+      0.11234948401102633
+     ],
+     [
+      0.09307224955559053,
+      0.9766864157223701,
+      0.1260863965624971
+     ],
+     [
+      0.10403085812719691,
+      0.9076746235835551,
+      0.13704500513410348
+     ],
+     [
+      0.11059550732091646,
+      0.8386628314447403,
+      0.14360965432782305
+     ]
+    ],
+    [
+     [
+      0.08917633013795592,
+      1.11471,
+      0.07950719459169098
+     ],
+     [
+      0.11034627729042948,
+      1.047010894086957,
+      0.09172966927890173
+     ],
+     [
+      0.12751729882368926,
+      0.979311788173914,
+      0.10164336318339014
+     ],
+     [
+      0.14881238439753663,
+      0.9116126822608709,
+      0.11393808657186703
+     ],
+     [
+      0.15450240675917534,
+      0.8439135763478278,
+      0.11722322251405412
+     ]
+    ],
+    [
+     [
+      0.10632763529003073,
+      1.11471,
+      0.052856541493589364
+     ],
+     [
+      0.13727164698144867,
+      1.0487302804112435,
+      0.061147964436884014
+     ],
+     [
+      0.16372216630890077,
+      0.9827505608224869,
+      0.0682353597300586
+     ],
+     [
+      0.18200080560810422,
+      0.9167708412337303,
+      0.07313310636901996
+     ],
+     [
+      0.19381487704960842,
+      0.8507911216449737,
+      0.0762986772710946
+     ]
+    ],
+    [
+     [
+      0.11580291310328482,
+      1.11471,
+      0.021200746307149538
+     ],
+     [
+      0.15041370606361265,
+      1.0501340990692376,
+      0.02120074630714954
+     ],
+     [
+      0.17566835182580284,
+      0.9855581981384754,
+      0.02120074630714954
+     ],
+     [
+      0.19518782866824783,
+      0.9209822972077131,
+      0.02120074630714954
+     ],
+     [
+      0.2147186601109815,
+      0.8564063962769508,
+      0.021200746307149545
+     ]
+    ],
+    [
+     [
+      0.11765581211133477,
+      1.11471,
+      -0.013490424710275672
+     ],
+     [
+      0.15141809162398384,
+      1.0517718480169773,
+      -0.022537000240323818
+     ],
+     [
+      0.17734694429139544,
+      0.9888336960339545,
+      -0.029484615373222316
+     ],
+     [
+      0.19898961765916498,
+      0.9258955440509319,
+      -0.035283752224166735
+     ],
+     [
+      0.2168204133492068,
+      0.8629573920679092,
+      -0.04006149952971777
+     ]
+    ],
+    [
+     [
+      0.10307920768816192,
+      1.11471,
+      -0.0451325320735137
+     ],
+     [
+      0.13485405561621208,
+      1.0507819320067764,
+      -0.06347774907823288
+     ],
+     [
+      0.15863820495275946,
+      0.9868538640135527,
+      -0.07720953410013476
+     ],
+     [
+      0.17833520833293634,
+      0.922925796020329,
+      -0.08858160430390885
+     ],
+     [
+      0.19237873551369877,
+      0.8589977280271053,
+      -0.09668963850209386
+     ]
+    ],
+    [
+     [
+      0.0765833168933597,
+      1.11471,
+      -0.0671959712859672
+     ],
+     [
+      0.10370764221411888,
+      1.048659028659761,
+      -0.09432029660672636
+     ],
+     [
+      0.12406196294054968,
+      0.9826080573195218,
+      -0.11467461733315717
+     ],
+     [
+      0.1394648081712308,
+      0.9165570859792829,
+      -0.1300774625638383
+     ],
+     [
+      0.15088199971057403,
+      0.8505061146390438,
+      -0.14149465410318154
+     ]
+    ],
+    [
+     [
+      0.04576856120477518,
+      1.11471,
+      -0.07853413731099586
+     ],
+     [
+      0.06292589758222053,
+      1.0468440573826432,
+      -0.10825151563928095
+     ],
+     [
+      0.08064890356442951,
+      0.9789781147652865,
+      -0.13894866246331405
+     ],
+     [
+      0.09130421050572372,
+      0.9111121721479296,
+      -0.157404195455877
+     ],
+     [
+      0.09710953167506281,
+      0.8432462295305728,
+      -0.16745930667542744
+     ]
+    ],
+    [
+     [
+      0.015447970370887281,
+      1.11471,
+      -0.08054007561248333
+     ],
+     [
+      0.02431945365231431,
+      1.0455968506872655,
+      -0.11364890195726683
+     ],
+     [
+      0.03268761199939475,
+      0.9764837013745308,
+      -0.1448792940743526
+     ],
+     [
+      0.03780535694846446,
+      0.9073705520617962,
+      -0.1639789782444597
+     ],
+     [
+      0.0408563452575339,
+      0.8382574027490616,
+      -0.1753654216272055
+     ]
+    ],
+    [
+     [
+      -0.011813400699757028,
+      1.11471,
+      -0.07935326400224917
+     ],
+     [
+      -0.011813400699757021,
+      1.0450323543548585,
+      -0.11291413950731186
+     ],
+     [
+      -0.011813400699757018,
+      0.9753547087097169,
+      -0.1430184982780548
+     ],
+     [
+      -0.011813400699757016,
+      0.9056770630645752,
+      -0.15842454464602387
+     ],
+     [
+      -0.011813400699757016,
+      0.8359994174194336,
+      -0.16806210236858668
+     ]
+    ],
+    [
+     [
+      -0.03660998714781563,
+      1.11471,
+      -0.07134137417127902
+     ],
+     [
+      -0.047727659769663235,
+      1.044802038719505,
+      -0.11283309325793175
+     ],
+     [
+      -0.05580280866887862,
+      0.9748940774390101,
+      -0.1429699592284875
+     ],
+     [
+      -0.05928847830959114,
+      0.9049861161585153,
+      -0.15597865542602696
+     ],
+     [
+      -0.06178360340079522,
+      0.8350781548780203,
+      -0.16529058903764052
+     ]
+    ],
+    [
+     [
+      -0.059585657779615046,
+      1.11471,
+      -0.0615432301474066
+     ],
+     [
+      -0.0814754905684826,
+      1.0450597515195608,
+      -0.09945753270691239
+     ],
+     [
+      -0.09789791456609834,
+      0.9754095030391217,
+      -0.12790200545422126
+     ],
+     [
+      -0.10508966674850613,
+      0.9057592545586824,
+      -0.14035848562959588
+     ],
+     [
+      -0.11046524815332855,
+      0.8361090060782432,
+      -0.14966926574297085
+     ]
+    ],
+    [
+     [
+      -0.08382813323345578,
+      1.11471,
+      -0.050813986226549285
+     ],
+     [
+      -0.11324860012748154,
+      1.045666245263815,
+      -0.0802344531205751
+     ],
+     [
+      -0.1337576528187377,
+      0.9766224905276298,
+      -0.10074350581183125
+     ],
+     [
+      -0.1460888888895308,
+      0.9075787357914447,
+      -0.11307474188262437
+     ],
+     [
+      -0.1538379759207282,
+      0.8385349810552597,
+      -0.12082382891382178
+     ]
+    ],
+    [
+     [
+      -0.10328829227423307,
+      1.11471,
+      -0.031612306967466086
+     ],
+     [
+      -0.1355841075918843,
+      1.046359144308418,
+      -0.05025830463481049
+     ],
+     [
+      -0.16322353806516024,
+      0.9780082886168361,
+      -0.06621593725880431
+     ],
+     [
+      -0.17648981379147638,
+      0.9096574329252541,
+      -0.07387522512053676
+     ],
+     [
+      -0.18941839000942673,
+      0.8413065772336722,
+      -0.08133954208020898
+     ]
+    ],
+    [
+     [
+      -0.11239538037323987,
+      1.11471,
+      -0.005750113919483781
+     ],
+     [
+      -0.15103029634835746,
+      1.0481019874602555,
+      -0.016102308454660815
+     ],
+     [
+      -0.17988485142751554,
+      0.9814939749205112,
+      -0.023833863186080568
+     ],
+     [
+      -0.19747290076980015,
+      0.9148859623807669,
+      -0.028546566803784465
+     ],
+     [
+      -0.21150205328068217,
+      0.8482779498410226,
+      -0.03230566688956836
+     ]
+    ],
+    [
+     [
+      -0.11735803993118808,
+      1.11471,
+      0.02120074630714951
+     ],
+     [
+      -0.15423303168602176,
+      1.04973321916312,
+      0.021200746307149503
+     ],
+     [
+      -0.1800140943452776,
+      0.9847564383262396,
+      0.0212007463071495
+     ],
+     [
+      -0.2028208962436168,
+      0.9197796574893593,
+      0.021200746307149496
+     ],
+     [
+      -0.2187992618990008,
+      0.8548028766524791,
+      0.02120074630714949
+     ]
+    ],
+    [
+     [
+      -0.1092712085807539,
+      1.11471,
+      0.04731448722497009
+     ],
+     [
+      -0.1381290013712217,
+      1.0512255657702685,
+      0.0550469094985206
+     ],
+     [
+      -0.17152928895141653,
+      0.9877411315405369,
+      0.06399648958260104
+     ],
+     [
+      -0.1915956000908756,
+      0.9242566973108053,
+      0.06937324144749073
+     ],
+     [
+      -0.2099448066729483,
+      0.8607722630810738,
+      0.07428989653290893
+     ]
+    ],
+    [
+     [
+      -0.09563945756033394,
+      1.11471,
+      0.06959774280070849
+     ],
+     [
+      -0.12244037541926463,
+      1.0509653473667802,
+      0.08507125994109117
+     ],
+     [
+      -0.1450908209361472,
+      0.9872206947335601,
+      0.09814850075752826
+     ],
+     [
+      -0.16289686352858126,
+      0.9234760421003401,
+      0.10842882424147203
+     ],
+     [
+      -0.1786602575979829,
+      0.8597313894671201,
+      0.11752982405078322
+     ]
+    ],
+    [
+     [
+      -0.07863061630540683,
+      1.11471,
+      0.08801796191279929
+     ],
+     [
+      -0.09599080892680109,
+      1.049202924415469,
+      0.10537815453419354
+     ],
+     [
+      -0.11457055763705755,
+      0.9836958488309383,
+      0.12395790324444998
+     ],
+     [
+      -0.12832858245881387,
+      0.9181887732464075,
+      0.1377159280662063
+     ],
+     [
+      -0.13856302120630407,
+      0.8526816976618766,
+      0.1479503668136965
+     ]
+    ],
+    [
+     [
+      -0.05818937424466535,
+      1.11471,
+      0.10152628873740077
+     ],
+     [
+      -0.06866725648354449,
+      1.0478291008785368,
+      0.11967451313086297
+     ],
+     [
+      -0.08177460103753822,
+      0.9809482017570734,
+      0.1423770998506913
+     ],
+     [
+      -0.08980187880088565,
+      0.9140673026356101,
+      0.15628075278327688
+     ],
+     [
+      -0.09700192828347153,
+      0.8471864035141468,
+      0.1687516043041256
+     ]
+    ],
+    [
+     [
+      -0.03641617366687701,
+      1.11471,
+      0.11301954502752304
+     ],
+     [
+      -0.0425517335571121,
+      1.047040633687377,
+      0.13591776627076205
+     ],
+     [
+      -0.04765937087973477,
+      0.979371267374754,
+      0.1549797282654249
+     ],
+     [
+      -0.05159874784096617,
+      0.9117019010621309,
+      0.16968168323490668
+     ],
+     [
+      -0.05474023850118134,
+      0.8440325347495079,
+      0.18140588599033275
+     ]
+    ]
+   ],
+   "drive": [
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.536225
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.463775
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.402169
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.347831
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.268112
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.231888
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.134056
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.115944
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.534524
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.465476
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.400893
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.349107
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.267262
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.232738
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.133631
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.116369
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.567486
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.432514
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Chest",
+       0.425614
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.324386
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.283743
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.216257
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.141871
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.108129
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.558809
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.441191
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.419107
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.330893
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.279405
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.220595
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.139702
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.110298
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.505244
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.494756
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Chest",
+       0.378933
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.371067
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.252622
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.247378
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.126311
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.123689
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.503251
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.496749
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Chest",
+       0.377438
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.372562
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.251625
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.248375
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.125813
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.124187
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.536613
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.463387
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.59754
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.40246
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.731694
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.268306
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.865847
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.134153
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.500362
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.499638
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.375272
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.374728
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.250181
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.249819
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.125091
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.124909
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.524001
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.475999
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.393
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.357
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.262
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.238
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.131
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.119
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.518102
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.481898
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Chest",
+       0.388577
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.361423
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.259051
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.240949
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.129526
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.120474
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.507018
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.492982
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.380263
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.369737
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.253509
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.246491
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.126754
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.123246
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.511154
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.488846
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.383365
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.366635
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.255577
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.244423
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.127788
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.122212
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.511154
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.488846
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.383365
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.366635
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.255577
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.244423
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.127788
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.122212
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.507877
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.492123
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.380908
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.369092
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.253939
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.246061
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.126969
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.123031
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.515945
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.484055
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.386959
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.363041
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.257973
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.242027
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.128986
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.121014
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.510364
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.489636
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.382773
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.367227
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.255182
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.244818
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.127591
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.122409
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.528136
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.471864
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.396102
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.353898
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.264068
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.235932
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.132034
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.117966
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Hips",
+       0.514824
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.485176
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.636118
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.363882
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.757412
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.242588
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.878706
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.121294
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.578195
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.421805
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.566354
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.433646
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.710903
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.289097
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.855451
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.144549
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Hips",
+       0.522156
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.477844
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.641617
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.358383
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.761078
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.238922
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.880539
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.119461
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Chest",
+       0.510308
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.489692
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Chest",
+       0.382731
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.367269
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.255154
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.244846
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.127577
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.122423
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.515857
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.484143
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.386893
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.363107
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.257928
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.242071
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.128964
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.121036
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.547551
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.452449
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.410664
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.339336
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.273776
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.226224
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.136888
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.113112
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "J_Bip_C_Spine",
+       0.540426
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.459574
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Spine",
+       0.40532
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.34468
+      ],
+      [
+       "J_Bip_C_Hips",
+       0.25
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.5
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.270213
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.229787
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       0.75
+      ],
+      [
+       "J_Bip_C_Spine",
+       0.135107
+      ],
+      [
+       "J_Bip_C_Chest",
+       0.114893
+      ]
+     ],
+     [
+      [
+       "J_Bip_C_Hips",
+       1.0
+      ]
+     ]
+    ]
+   ],
+   "max_distance": [
+    0.03285,
+    0.0657,
+    0.1095,
+    0.15330000000000002
+   ],
+   "backstop": [
+    0.005475,
+    0.016425,
+    0.03285,
+    0.05475
+   ],
+   "drive_stiffness": [
+    0.25,
+    0.08,
+    0.03,
+    0.03
+   ],
+   "params": {
+    "substep_hz": 120,
+    "max_substeps": 8,
+    "iterations": 4,
+    "gravity": [
+     0,
+     -9.8,
+     0
+    ],
+    "gravity_tilt_scale": 3.0,
+    "damping": 0.02,
+    "horizontal": {
+     "stiffness": 0.3,
+     "min_ratio": 0.5,
+     "max_ratio": 1.5
+    },
+    "shear_stiffness": 0.15,
+    "bend": {
+     "stiffness": 0.1,
+     "min_ratio": 0.7
+    },
+    "margin": 0.004,
+    "friction": 0.3,
+    "thickness_scale": 1.0,
+    "gravity_lift_scale": 1.0,
+    "pinch_depth": 0.006,
+    "pinch_release_substeps": 6,
+    "hinge": {
+     "max_deg": 150,
+     "step_deg": 2,
+     "clearance": 0.008,
+     "max_rate_deg": 240,
+     "trap_radius": 0.07,
+     "max_step_deg": 32
+    }
+   },
+   "lift": {
+    "rows": [
+     0.3,
+     0.6,
+     0.85,
+     1.0
+    ],
+    "max_angle_deg": 110,
+    "facing": [
+     0.0,
+     0.7
+    ],
+    "side": 0.5
+   },
+   "colliders": [
+    {
+     "id": "thigh_l",
+     "bone": "J_Bip_L_UpperLeg",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.09251,
+     "b": [
+      -0.007591308438146221,
+      -0.36687407217995804,
+      0.018474471294435614
+     ],
+     "rb": 0.07024,
+     "side": "body",
+     "axes": {
+      "u": [
+       -0.29284531649003326,
+       -0.04204272773361679,
+       -0.9552350651303422
+      ],
+      "su": 1.0,
+      "sv": 0.8226679169147117
+     }
+    },
+    {
+     "id": "shin_l",
+     "bone": "J_Bip_L_LowerLeg",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.08128,
+     "b": [
+      0.0037892215593168864,
+      -0.47118805579738954,
+      0.033935681020398706
+     ],
+     "rb": 0.04838,
+     "side": "body",
+     "axes": {
+      "u": [
+       0.1319161483574335,
+       -0.07015224542411072,
+       -0.9887754003131829
+      ],
+      "su": 1.0,
+      "sv": 0.8467811399334375
+     }
+    },
+    {
+     "id": "forearm_l",
+     "bone": "J_Bip_L_LowerArm",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.032840268650000004,
+     "b": [
+      -0.23184476163797818,
+      0.030242809072413755,
+      -0.0011888975985915712
+     ],
+     "rb": 0.023856886625,
+     "side": "free"
+    },
+    {
+     "id": "hand_l",
+     "bone": "J_Bip_L_Hand",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.0493038534,
+     "b": [
+      -0.14701033564756774,
+      0.007275010037250635,
+      -0.0020175358949349816
+     ],
+     "rb": 0.02715276645,
+     "side": "free"
+    },
+    {
+     "id": "thigh_r",
+     "bone": "J_Bip_R_UpperLeg",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.09275,
+     "b": [
+      0.008723872701090502,
+      -0.36722493867438766,
+      0.018884292049541798
+     ],
+     "rb": 0.07063,
+     "side": "body",
+     "axes": {
+      "u": [
+       0.2653008721973616,
+       -0.043229169973634365,
+       -0.9631960787268136
+      ],
+      "su": 1.0,
+      "sv": 0.8252964214653272
+     }
+    },
+    {
+     "id": "shin_r",
+     "bone": "J_Bip_R_LowerLeg",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.08137,
+     "b": [
+      -0.003751455609307282,
+      -0.4712236239793684,
+      0.03367659206932988
+     ],
+     "rb": 0.04835,
+     "side": "body",
+     "axes": {
+      "u": [
+       -0.15292355808992333,
+       -0.06923467372149929,
+       -0.9858097916615534
+      ],
+      "su": 1.0,
+      "sv": 0.8477332946782232
+     }
+    },
+    {
+     "id": "forearm_r",
+     "bone": "J_Bip_R_LowerArm",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.03287010685,
+     "b": [
+      0.23227435147205946,
+      0.030132202550288187,
+      -0.00080224948189458
+     ],
+     "rb": 0.02404723575,
+     "side": "free"
+    },
+    {
+     "id": "hand_r",
+     "bone": "J_Bip_R_Hand",
+     "a": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ra": 0.0492980645,
+     "b": [
+      0.14701621138747076,
+      0.007274893039159263,
+      -0.0020175241579705135
+     ],
+     "rb": 0.027153874425000002,
+     "side": "free"
+    }
+   ],
+   "legs": [
+    {
+     "bone": "J_Bip_L_UpperLeg",
+     "pivot": [
+      0.09256574451579694,
+      0.9546722730031137,
+      -0.009804402421136218
+     ],
+     "axis": [
+      -0.007508846698333502,
+      -0.9987390607326401,
+      0.049637745598936474
+     ]
+    },
+    {
+     "bone": "J_Bip_R_UpperLeg",
+     "pivot": [
+      -0.09157587206034443,
+      0.955092066981111,
+      -0.006896058853322628
+     ],
+     "axis": [
+      0.004379465610064476,
+      -0.9986885643874972,
+      0.05100952501847169
+     ]
+    }
+   ],
+   "colliders_source": "gemhwang_base_pbr.glb",
+   "thickness": [
+    [
+     0.00219,
+     0.014370758477715214,
+     0.011318476799301274,
+     0.011005859033231084,
+     0.008926242855454142
+    ],
+    [
+     0.00219,
+     0.012555030708632512,
+     0.008536915133211892,
+     0.008792700643525816,
+     0.011551130210854545
+    ],
+    [
+     0.00219,
+     0.012343446936799275,
+     0.008621609598215093,
+     0.011016750511934894,
+     0.010255090479415798
+    ],
+    [
+     0.00219,
+     0.008917642646693043,
+     0.00837141614101583,
+     0.010075924079572607,
+     0.00935737266507772
+    ],
+    [
+     0.00219,
+     0.010905749733755023,
+     0.012010262828496987,
+     0.018980321215244796,
+     0.015247102589378144
+    ],
+    [
+     0.00219,
+     0.01319725999601883,
+     0.018236085143253165,
+     0.022077945307900155,
+     0.01961265654859433
+    ],
+    [
+     0.00219,
+     0.0120781008384485,
+     0.01229455798496564,
+     0.013063758103213939,
+     0.016762104155190027
+    ],
+    [
+     0.00219,
+     0.014229345709061852,
+     0.013986387846279997,
+     0.015483339020588412,
+     0.01347101207774753
+    ],
+    [
+     0.00219,
+     0.014791388749628117,
+     0.011850394903639405,
+     0.013539786078551167,
+     0.011661914994504839
+    ],
+    [
+     0.00219,
+     0.014485575967131424,
+     0.011135308207002415,
+     0.01318328629045409,
+     0.013189043666119673
+    ],
+    [
+     0.00219,
+     0.01026098595649266,
+     0.01444058393712016,
+     0.018304161836229405,
+     0.0159559033246376
+    ],
+    [
+     0.00219,
+     0.01072733057474909,
+     0.01355757289255415,
+     0.01402111730099864,
+     0.015035589075065348
+    ],
+    [
+     0.00219,
+     0.012450415622779978,
+     0.012590217557631723,
+     0.010272742174228194,
+     0.009023078263589406
+    ],
+    [
+     0.00219,
+     0.014613150113088277,
+     0.014966044263798859,
+     0.011673231588510722,
+     0.012409701289134047
+    ],
+    [
+     0.00219,
+     0.012439834457289115,
+     0.01176289471919988,
+     0.01016413872021377,
+     0.011401029237955523
+    ],
+    [
+     0.00219,
+     0.01418127022360908,
+     0.01043722928082329,
+     0.010221011021408474,
+     0.010472394915702293
+    ],
+    [
+     0.00219,
+     0.011628321248404593,
+     0.01475234739097691,
+     0.012032594021688681,
+     0.013845466920018933
+    ],
+    [
+     0.00219,
+     0.012928895803528266,
+     0.01575309592407483,
+     0.013523646046627293,
+     0.010930629275256934
+    ],
+    [
+     0.00219,
+     0.014619302096605915,
+     0.013297978127071721,
+     0.014117396470164948,
+     0.011565731544645366
+    ],
+    [
+     0.00219,
+     0.005752054839397903,
+     0.014761325923513634,
+     0.01568039665071421,
+     0.0169548579060052
+    ],
+    [
+     0.00219,
+     0.010820470546043851,
+     0.01283091894356376,
+     0.01227187776661125,
+     0.014147042850680464
+    ],
+    [
+     0.00219,
+     0.008834063935695231,
+     0.01179150596599157,
+     0.01170403123190394,
+     0.010510025192374269
+    ],
+    [
+     0.00219,
+     0.006198046629633326,
+     0.011935837457404142,
+     0.010539457085999389,
+     0.01097042173748237
+    ],
+    [
+     0.00219,
+     0.011697330854767455,
+     0.010573016155833833,
+     0.010728592762481054,
+     0.011902921355805295
+    ]
+   ],
+   "thickness_out": [
+    [
+     0.00219,
+     0.00219,
+     0.002769891449612711,
+     0.003345045960713684,
+     0.006338422244508185
+    ],
+    [
+     0.00219,
+     0.004161976699844663,
+     0.007938462278114173,
+     0.007452082387309087,
+     0.005230863597882042
+    ],
+    [
+     0.00219,
+     0.002901133673843931,
+     0.006986836707390482,
+     0.00501622326937516,
+     0.005534463469326038
+    ],
+    [
+     0.00219,
+     0.0058397640911852745,
+     0.006074519717340227,
+     0.0065000637136046376,
+     0.005998088175624754
+    ],
+    [
+     0.00219,
+     0.0025793117911534873,
+     0.004133953504776474,
+     0.00219,
+     0.00219
+    ],
+    [
+     0.00219,
+     0.004047548181452127,
+     0.00219,
+     0.004779088502102012,
+     0.003902910978416185
+    ],
+    [
+     0.00219,
+     0.006210423547468023,
+     0.006841140887383932,
+     0.008064832567615313,
+     0.006745124778457579
+    ],
+    [
+     0.00219,
+     0.004888126550777232,
+     0.006551319563689932,
+     0.00584140760474162,
+     0.006961725929353584
+    ],
+    [
+     0.00219,
+     0.005274559850308352,
+     0.007910599540453579,
+     0.0067821128210361625,
+     0.008465870703923769
+    ],
+    [
+     0.00219,
+     0.006255164677304584,
+     0.008795282035513633,
+     0.005800905679519174,
+     0.005936393234886578
+    ],
+    [
+     0.00219,
+     0.009923394290930325,
+     0.006258829789160424,
+     0.00219,
+     0.004960444805804107
+    ],
+    [
+     0.00219,
+     0.00822634380863128,
+     0.007958711197180023,
+     0.003047781707882248,
+     0.0037310988702545294
+    ],
+    [
+     0.00219,
+     0.006910418459393785,
+     0.005967769087551302,
+     0.007659822193160904,
+     0.008783198926098669
+    ],
+    [
+     0.00219,
+     0.004842398917254886,
+     0.0055352743757401315,
+     0.007350850636917674,
+     0.00804829257754351
+    ],
+    [
+     0.00219,
+     0.00876690283848425,
+     0.007386660781194112,
+     0.007654171702534335,
+     0.008015109250023612
+    ],
+    [
+     0.00219,
+     0.006902208206222384,
+     0.006974307562779283,
+     0.005649579631482438,
+     0.006564410039182097
+    ],
+    [
+     0.00219,
+     0.0047136487997586065,
+     0.0028503885061951385,
+     0.006486852546259979,
+     0.006398080889858583
+    ],
+    [
+     0.00219,
+     0.004922678121603226,
+     0.0044936606091978085,
+     0.006529682990927808,
+     0.0077766080428298585
+    ],
+    [
+     0.00219,
+     0.004155390001463246,
+     0.005508984535908882,
+     0.0038566102812438723,
+     0.006157192343639743
+    ],
+    [
+     0.00219,
+     0.008077731632014617,
+     0.0035989870187428065,
+     0.003846694158918022,
+     0.0045156761203170035
+    ],
+    [
+     0.00219,
+     0.006090398412827355,
+     0.005346191007076749,
+     0.0045087441657227926,
+     0.004404304029014993
+    ],
+    [
+     0.00219,
+     0.00857426574097003,
+     0.0063250111714451525,
+     0.005167631596278201,
+     0.006148883499892328
+    ],
+    [
+     0.00219,
+     0.008107355326531843,
+     0.005112013565998308,
+     0.006655705896051137,
+     0.00709905568246624
+    ],
+    [
+     0.00219,
+     0.006782928201308432,
+     0.005612441644291532,
+     0.005776774824717276,
+     0.0062207259594135094
+    ]
+   ]
+  }
+ ],
+ "hair_physics": {
+  "schema": "char-factory/hair-spring@0.2",
+  "id": "hair",
+  "chains": [
+   {
+    "id": "twintail_l",
+    "kind": "twintail",
+    "side": "L",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Hair_L_1",
+     "J_Sec_Hair_L_2",
+     "J_Sec_Hair_L_3",
+     "J_Sec_Hair_L_4"
+    ],
+    "rest_blender": [
+     [
+      0.11089217465138063,
+      0.09144149039114118,
+      1.6042640731048583
+     ],
+     [
+      0.13438817465138064,
+      0.09206449039114117,
+      1.5419640731048583
+     ],
+     [
+      0.15250857465138062,
+      0.09679929039114117,
+      1.4796640731048585
+     ],
+     [
+      0.15376347465138063,
+      0.10696309039114117,
+      1.4173640731048585
+     ],
+     [
+      0.14126787465138063,
+      0.11511549039114118,
+      1.3506140731048584
+     ]
+    ],
+    "rest_gltf": [
+     [
+      0.11089217465138063,
+      1.6042640731048583,
+      -0.09144149039114118
+     ],
+     [
+      0.13438817465138064,
+      1.5419640731048583,
+      -0.09206449039114117
+     ],
+     [
+      0.15250857465138062,
+      1.4796640731048585,
+      -0.09679929039114117
+     ],
+     [
+      0.15376347465138063,
+      1.4173640731048585,
+      -0.10696309039114117
+     ],
+     [
+      0.14126787465138063,
+      1.3506140731048584,
+      -0.11511549039114118
+     ]
+    ],
+    "radii_m": [
+     0.029815,
+     0.021983,
+     0.027501,
+     0.026699999999999998,
+     0.02136
+    ],
+    "freq_hz": 2.05,
+    "damping_ratio": 0.13,
+    "gravity_scale": 0.8,
+    "wind_amp": 0.58,
+    "phase": 0.0,
+    "max_angle_deg": 30.0,
+    "colliders_filter": [
+     "head",
+     "neck",
+     "upper_chest",
+     "shoulder_l",
+     "upperarm_l",
+     "lowerarm_l"
+    ]
+   },
+   {
+    "id": "twintail_r",
+    "kind": "twintail",
+    "side": "R",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Hair_R_1",
+     "J_Sec_Hair_R_2",
+     "J_Sec_Hair_R_3",
+     "J_Sec_Hair_R_4"
+    ],
+    "rest_blender": [
+     [
+      -0.11160782534861938,
+      0.08602139039114118,
+      1.6042640731048583
+     ],
+     [
+      -0.1367147253486194,
+      0.09307019039114117,
+      1.5419640731048583
+     ],
+     [
+      -0.15695332534861936,
+      0.08189179039114118,
+      1.4796640731048585
+     ],
+     [
+      -0.16038872534861937,
+      0.09094309039114118,
+      1.4173640731048585
+     ],
+     [
+      -0.15752292534861936,
+      0.10339419039114117,
+      1.3506140731048584
+     ]
+    ],
+    "rest_gltf": [
+     [
+      -0.11160782534861938,
+      1.6042640731048583,
+      -0.08602139039114118
+     ],
+     [
+      -0.1367147253486194,
+      1.5419640731048583,
+      -0.09307019039114117
+     ],
+     [
+      -0.15695332534861936,
+      1.4796640731048585,
+      -0.08189179039114118
+     ],
+     [
+      -0.16038872534861937,
+      1.4173640731048585,
+      -0.09094309039114118
+     ],
+     [
+      -0.15752292534861936,
+      1.3506140731048584,
+      -0.10339419039114117
+     ]
+    ],
+    "radii_m": [
+     0.03204,
+     0.024742,
+     0.029459,
+     0.028836,
+     0.02136
+    ],
+    "freq_hz": 2.05,
+    "damping_ratio": 0.13,
+    "gravity_scale": 0.8,
+    "wind_amp": 0.58,
+    "phase": 1.7,
+    "max_angle_deg": 30.0,
+    "colliders_filter": [
+     "head",
+     "neck",
+     "upper_chest",
+     "shoulder_r",
+     "upperarm_r",
+     "lowerarm_r"
+    ]
+   },
+   {
+    "id": "side_l",
+    "kind": "sideburn",
+    "side": "L",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Side_L_1",
+     "J_Sec_Side_L_2",
+     "J_Sec_Side_L_3"
+    ],
+    "rest_blender": [
+     [
+      0.06928467465138063,
+      -0.048475409608858835,
+      1.5775640731048584
+     ],
+     [
+      0.07377027465138063,
+      -0.034306609608858826,
+      1.5241640731048582
+     ],
+     [
+      0.06884857465138063,
+      -0.02079640960885883,
+      1.4707640731048583
+     ],
+     [
+      0.060598274651380624,
+      -0.024071609608858822,
+      1.4218140731048583
+     ]
+    ],
+    "rest_gltf": [
+     [
+      0.06928467465138063,
+      1.5775640731048584,
+      0.048475409608858835
+     ],
+     [
+      0.07377027465138063,
+      1.5241640731048582,
+      0.034306609608858826
+     ],
+     [
+      0.06884857465138063,
+      1.4707640731048583,
+      0.02079640960885883
+     ],
+     [
+      0.060598274651380624,
+      1.4218140731048583,
+      0.024071609608858822
+     ]
+    ],
+    "radii_m": [
+     0.01068,
+     0.01068,
+     0.01068,
+     0.01068
+    ],
+    "freq_hz": 2.8,
+    "damping_ratio": 0.15,
+    "gravity_scale": 0.6,
+    "wind_amp": 0.48,
+    "phase": 0.9,
+    "max_angle_deg": 26.0,
+    "colliders_filter": [
+     "face_jaw",
+     "neck",
+     "upper_chest"
+    ]
+   },
+   {
+    "id": "side_r",
+    "kind": "sideburn",
+    "side": "R",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Side_R_1",
+     "J_Sec_Side_R_2",
+     "J_Sec_Side_R_3"
+    ],
+    "rest_blender": [
+     [
+      -0.07631932534861936,
+      -0.04949890960885883,
+      1.5775640731048584
+     ],
+     [
+      -0.07296402534861937,
+      -0.040946009608858816,
+      1.5241640731048582
+     ],
+     [
+      -0.06629792534861938,
+      -0.03345220960885882,
+      1.4707640731048583
+     ],
+     [
+      -0.05946272534861937,
+      -0.03568610960885882,
+      1.4218140731048583
+     ]
+    ],
+    "rest_gltf": [
+     [
+      -0.07631932534861936,
+      1.5775640731048584,
+      0.04949890960885883
+     ],
+     [
+      -0.07296402534861937,
+      1.5241640731048582,
+      0.040946009608858816
+     ],
+     [
+      -0.06629792534861938,
+      1.4707640731048583,
+      0.03345220960885882
+     ],
+     [
+      -0.05946272534861937,
+      1.4218140731048583,
+      0.03568610960885882
+     ]
+    ],
+    "radii_m": [
+     0.012282,
+     0.011837,
+     0.01068,
+     0.01068
+    ],
+    "freq_hz": 2.8,
+    "damping_ratio": 0.15,
+    "gravity_scale": 0.6,
+    "wind_amp": 0.48,
+    "phase": 2.6,
+    "max_angle_deg": 26.0,
+    "colliders_filter": [
+     "face_jaw",
+     "neck",
+     "upper_chest"
+    ]
+   },
+   {
+    "id": "bang_l",
+    "kind": "bang",
+    "side": "L",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Bang_L_1",
+     "J_Sec_Bang_L_2"
+    ],
+    "rest_blender": [
+     [
+      0.03708447465138063,
+      -0.07513090960885882,
+      1.5820140731048584
+     ],
+     [
+      0.034610274651380626,
+      -0.07528220960885883,
+      1.5481940731048585
+     ],
+     [
+      0.023600974651380627,
+      -0.07530000960885884,
+      1.5152640731048583
+     ]
+    ],
+    "rest_gltf": [
+     [
+      0.03708447465138063,
+      1.5820140731048584,
+      0.07513090960885882
+     ],
+     [
+      0.034610274651380626,
+      1.5481940731048585,
+      0.07528220960885883
+     ],
+     [
+      0.023600974651380627,
+      1.5152640731048583,
+      0.07530000960885884
+     ]
+    ],
+    "radii_m": [
+     0.0071200000000000005,
+     0.0071200000000000005,
+     0.0071200000000000005
+    ],
+    "freq_hz": 3.75,
+    "damping_ratio": 0.19,
+    "gravity_scale": 0.38,
+    "wind_amp": 0.44,
+    "phase": 0.4,
+    "max_angle_deg": 18.0,
+    "colliders_filter": [
+     "forehead"
+    ]
+   },
+   {
+    "id": "bang_c",
+    "kind": "bang",
+    "side": "C",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Bang_C_1",
+     "J_Sec_Bang_C_2"
+    ],
+    "rest_blender": [
+     [
+      -0.0018530253486193718,
+      -0.08845420960885882,
+      1.6220640731048583
+     ],
+     [
+      -0.0035974253486193717,
+      -0.08603340960885883,
+      1.5686640731048582
+     ],
+     [
+      0.006673174651380629,
+      -0.07651040960885884,
+      1.5152640731048583
+     ]
+    ],
+    "rest_gltf": [
+     [
+      -0.0018530253486193718,
+      1.6220640731048583,
+      0.08845420960885882
+     ],
+     [
+      -0.0035974253486193717,
+      1.5686640731048582,
+      0.08603340960885883
+     ],
+     [
+      0.006673174651380629,
+      1.5152640731048583,
+      0.07651040960885884
+     ]
+    ],
+    "radii_m": [
+     0.0071200000000000005,
+     0.0071200000000000005,
+     0.0071200000000000005
+    ],
+    "freq_hz": 3.75,
+    "damping_ratio": 0.19,
+    "gravity_scale": 0.38,
+    "wind_amp": 0.44,
+    "phase": 1.5,
+    "max_angle_deg": 18.0,
+    "colliders_filter": [
+     "forehead"
+    ]
+   },
+   {
+    "id": "bang_r",
+    "kind": "bang",
+    "side": "R",
+    "parent": "J_Bip_C_Head",
+    "bones": [
+     "J_Sec_Bang_R_1",
+     "J_Sec_Bang_R_2"
+    ],
+    "rest_blender": [
+     [
+      -0.03390192534861937,
+      -0.08044420960885883,
+      1.6220640731048583
+     ],
+     [
+      -0.04266842534861937,
+      -0.07440110960885882,
+      1.5686640731048582
+     ],
+     [
+      -0.04850682534861937,
+      -0.06386350960885884,
+      1.5152640731048583
+     ]
+    ],
+    "rest_gltf": [
+     [
+      -0.03390192534861937,
+      1.6220640731048583,
+      0.08044420960885883
+     ],
+     [
+      -0.04266842534861937,
+      1.5686640731048582,
+      0.07440110960885882
+     ],
+     [
+      -0.04850682534861937,
+      1.5152640731048583,
+      0.06386350960885884
+     ]
+    ],
+    "radii_m": [
+     0.0071200000000000005,
+     0.0071200000000000005,
+     0.0071200000000000005
+    ],
+    "freq_hz": 3.75,
+    "damping_ratio": 0.19,
+    "gravity_scale": 0.38,
+    "wind_amp": 0.44,
+    "phase": 2.9,
+    "max_angle_deg": 18.0,
+    "colliders_filter": [
+     "forehead"
+    ]
+   }
+  ],
+  "substeps": 6,
+  "gravity": [
+   0.0,
+   -9.81,
+   0.0
+  ],
+  "colliders": [
+   {
+    "id": "head",
+    "bone": "J_Bip_C_Head",
+    "role": "head",
+    "side": "C",
+    "a": [
+     -0.0006659717904403807,
+     0.08000032096975708,
+     0.01498366037863889
+    ],
+    "b": [
+     -0.0006268838353571482,
+     0.12500032096975702,
+     0.014984613120841461
+    ],
+    "ra": 0.088,
+    "rb": 0.088
+   },
+   {
+    "id": "forehead",
+    "bone": "J_Bip_C_Head",
+    "role": "face",
+    "side": "C",
+    "a": [
+     0.023034066392341627,
+     0.09198046230680491,
+     -0.018895330480365378
+    ],
+    "b": [
+     -0.026807730989297854,
+     0.09202385072338083,
+     -0.023344465068606955
+    ],
+    "ra": 0.072,
+    "rb": 0.074
+   },
+   {
+    "id": "face_jaw",
+    "bone": "J_Bip_C_Head",
+    "role": "face",
+    "side": "C",
+    "a": [
+     0.0005076800833921881,
+     0.019999786020162006,
+     -0.009987554302169886
+    ],
+    "b": [
+     0.0005615345992846416,
+     0.08199978602016206,
+     -0.00998624163513523
+    ],
+    "ra": 0.064,
+    "rb": 0.072
+   },
+   {
+    "id": "neck",
+    "bone": "J_Bip_C_Neck",
+    "role": "body",
+    "side": "C",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.0001297177588024084,
+     0.06598485424317707,
+     -0.00906520461988352
+    ],
+    "ra": 0.048,
+    "rb": 0.046
+   },
+   {
+    "id": "upper_chest",
+    "bone": "J_Bip_C_Chest",
+    "role": "body",
+    "side": "C",
+    "a": [
+     0.0,
+     -0.02,
+     0.0
+    ],
+    "b": [
+     -0.0023801396754571215,
+     0.23926575675622602,
+     0.06920311850242207
+    ],
+    "ra": 0.095,
+    "rb": 0.082
+   },
+   {
+    "id": "shoulder_l",
+    "bone": "J_Bip_L_Shoulder",
+    "role": "shoulder",
+    "side": "L",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.09384006039335953,
+     -0.03288080556138978,
+     0.0069748466282043885
+    ],
+    "ra": 0.0587,
+    "rb": 0.066
+   },
+   {
+    "id": "upperarm_l",
+    "bone": "J_Bip_L_UpperArm",
+    "role": "arm",
+    "side": "L",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.22727642019418462,
+     -0.004500536102649491,
+     -0.0072155485109017285
+    ],
+    "ra": 0.062,
+    "rb": 0.047
+   },
+   {
+    "id": "lowerarm_l",
+    "bone": "J_Bip_L_LowerArm",
+    "role": "arm",
+    "side": "L",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     -0.23184476163797818,
+     0.030242809072413755,
+     -0.0011888975985915712
+    ],
+    "ra": 0.042,
+    "rb": 0.034
+   },
+   {
+    "id": "shoulder_r",
+    "bone": "J_Bip_R_Shoulder",
+    "role": "shoulder",
+    "side": "R",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.09380802635901359,
+     -0.031350138598309575,
+     0.005216246072181815
+    ],
+    "ra": 0.0589,
+    "rb": 0.066
+   },
+   {
+    "id": "upperarm_r",
+    "bone": "J_Bip_R_UpperArm",
+    "role": "arm",
+    "side": "R",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.22840353943841085,
+     -0.004356191344436466,
+     -0.00591803899960108
+    ],
+    "ra": 0.062,
+    "rb": 0.0475
+   },
+   {
+    "id": "lowerarm_r",
+    "bone": "J_Bip_R_LowerArm",
+    "role": "arm",
+    "side": "R",
+    "a": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "b": [
+     0.23227435147205946,
+     0.030132202550288187,
+     -0.00080224948189458
+    ],
+    "ra": 0.042,
+    "rb": 0.034
+   }
+  ],
+  "colliders_source": "gemhwang_base_pbr.glb"
+ },
+ "derived_bones": [
+  {
+   "bone": "J_Adj_L_UpperLegFan50",
+   "source": "J_Bip_L_UpperLeg",
+   "fraction": 0.5,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_L_UpperLegFan75",
+   "source": "J_Bip_L_UpperLeg",
+   "fraction": 0.75,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_L_LowerLegFan50",
+   "source": "J_Bip_L_LowerLeg",
+   "fraction": 0.5,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_L_LowerLegFan75",
+   "source": "J_Bip_L_LowerLeg",
+   "fraction": 0.75,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_R_UpperLegFan50",
+   "source": "J_Bip_R_UpperLeg",
+   "fraction": 0.5,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_R_UpperLegFan75",
+   "source": "J_Bip_R_UpperLeg",
+   "fraction": 0.75,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_R_LowerLegFan50",
+   "source": "J_Bip_R_LowerLeg",
+   "fraction": 0.5,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  },
+  {
+   "bone": "J_Adj_R_LowerLegFan75",
+   "source": "J_Bip_R_LowerLeg",
+   "fraction": 0.75,
+   "copy": [
+    "translation"
+   ],
+   "rotation": "slerp_from_rest"
+  }
+ ],
+ "derived_bones_rule": "Each frame: copy the source bone's local position; local rotation = rest · slerp(identity, rest⁻¹ · source local rotation, fraction).",
+ "body_sliders": [
+  {
+   "id": "height",
+   "label": "키",
+   "group": "길이",
+   "kind": "root_scale",
+   "range": [
+    -0.08,
+    0.08
+   ]
+  },
+  {
+   "id": "head",
+   "label": "머리 크기",
+   "group": "길이",
+   "kind": "bone_scale",
+   "bone": "J_Bip_C_Head",
+   "range": [
+    -0.1,
+    0.1
+   ]
+  },
+  {
+   "id": "neck",
+   "label": "목 길이",
+   "group": "길이",
+   "kind": "length",
+   "morph": "len_neck",
+   "segments": [
+    {
+     "bone": "J_Bip_C_Neck",
+     "children": [
+      "J_Bip_C_Head"
+     ]
+    }
+   ],
+   "range": [
+    -0.25,
+    0.25
+   ]
+  },
+  {
+   "id": "torso",
+   "label": "몸통 길이",
+   "group": "길이",
+   "kind": "length",
+   "morph": "len_torso",
+   "segments": [
+    {
+     "bone": "J_Bip_C_Spine",
+     "children": [
+      "J_Bip_C_Chest"
+     ]
+    },
+    {
+     "bone": "J_Bip_C_Chest",
+     "children": [
+      "J_Bip_C_UpperChest"
+     ]
+    },
+    {
+     "bone": "J_Bip_C_UpperChest",
+     "children": [
+      "J_Bip_C_Neck",
+      "J_Bip_L_Shoulder",
+      "J_Bip_R_Shoulder"
+     ]
+    }
+   ],
+   "range": [
+    -0.08,
+    0.08
+   ]
+  },
+  {
+   "id": "shoulder",
+   "label": "어깨 너비",
+   "group": "길이",
+   "kind": "length",
+   "morph": "len_shoulder",
+   "segments": [
+    {
+     "bone": "J_Bip_L_Shoulder",
+     "children": [
+      "J_Bip_L_UpperArm"
+     ]
+    },
+    {
+     "bone": "J_Bip_R_Shoulder",
+     "children": [
+      "J_Bip_R_UpperArm"
+     ]
+    }
+   ],
+   "range": [
+    -0.15,
+    0.15
+   ]
+  },
+  {
+   "id": "arm",
+   "label": "팔 길이",
+   "group": "길이",
+   "kind": "length",
+   "morph": "len_arm",
+   "segments": [
+    {
+     "bone": "J_Bip_L_UpperArm",
+     "children": [
+      "J_Bip_L_LowerArm"
+     ]
+    },
+    {
+     "bone": "J_Bip_L_LowerArm",
+     "children": [
+      "J_Bip_L_Hand"
+     ]
+    },
+    {
+     "bone": "J_Bip_R_UpperArm",
+     "children": [
+      "J_Bip_R_LowerArm"
+     ]
+    },
+    {
+     "bone": "J_Bip_R_LowerArm",
+     "children": [
+      "J_Bip_R_Hand"
+     ]
+    }
+   ],
+   "range": [
+    -0.08,
+    0.08
+   ]
+  },
+  {
+   "id": "leg",
+   "label": "다리 길이",
+   "group": "길이",
+   "kind": "length",
+   "morph": "len_leg",
+   "lift": true,
+   "segments": [
+    {
+     "bone": "J_Bip_L_UpperLeg",
+     "children": [
+      "J_Bip_L_LowerLeg"
+     ]
+    },
+    {
+     "bone": "J_Bip_L_LowerLeg",
+     "children": [
+      "J_Bip_L_Foot"
+     ]
+    },
+    {
+     "bone": "J_Bip_R_UpperLeg",
+     "children": [
+      "J_Bip_R_LowerLeg"
+     ]
+    },
+    {
+     "bone": "J_Bip_R_LowerLeg",
+     "children": [
+      "J_Bip_R_Foot"
+     ]
+    }
+   ],
+   "range": [
+    -0.08,
+    0.08
+   ],
+   "lift_per_unit_m": 0.8349461443722248
+  },
+  {
+   "id": "bust",
+   "label": "가슴",
+   "group": "굵기",
+   "kind": "morph_pair",
+   "negative": "bust_small",
+   "positive": "bust_large",
+   "range": [
+    -1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "waist",
+   "label": "허리",
+   "group": "굵기",
+   "kind": "morph",
+   "morph": "thick_waist",
+   "range": [
+    -1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "hips",
+   "label": "골반",
+   "group": "굵기",
+   "kind": "morph",
+   "morph": "thick_hips",
+   "range": [
+    -1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "thigh",
+   "label": "허벅지",
+   "group": "굵기",
+   "kind": "morph",
+   "morph": "thick_thigh",
+   "range": [
+    -1.2,
+    1.2
+   ]
+  },
+  {
+   "id": "calf",
+   "label": "종아리",
+   "group": "굵기",
+   "kind": "morph",
+   "morph": "thick_calf",
+   "range": [
+    -1.2,
+    1.2
+   ]
+  },
+  {
+   "id": "arm_thickness",
+   "label": "팔 굵기",
+   "group": "굵기",
+   "kind": "morph",
+   "morph": "thick_arm",
+   "range": [
+    -1.2,
+    1.2
+   ]
+  }
+ ],
+ "body_morph_nodes": {
+  "pbr": {
+   "bust_large": [
+    "Body__exposed",
+    "Body__shirt",
+    "bow",
+    "shirt",
+    "suspenders"
+   ],
+   "thick_arm": [
+    "Body__exposed",
+    "Body__shirt",
+    "shirt",
+    "suspenders"
+   ],
+   "len_neck": [
+    "Body__exposed",
+    "Body__shirt",
+    "shirt",
+    "suspenders"
+   ],
+   "len_torso": [
+    "Body__exposed",
+    "Body__shirt",
+    "Body__shirt_stockings",
+    "Body__stockings",
+    "bow",
+    "shirt",
+    "skirt",
+    "stockings",
+    "suspenders"
+   ],
+   "len_shoulder": [
+    "Body__exposed",
+    "Body__shirt",
+    "shirt",
+    "suspenders"
+   ],
+   "len_arm": [
+    "Body__exposed",
+    "Body__shirt",
+    "shirt",
+    "suspenders"
+   ],
+   "thick_calf": [
+    "Body__loafer_l_stockings",
+    "Body__loafer_r_stockings",
+    "Body__stockings",
+    "stockings"
+   ],
+   "len_leg": [
+    "Body__loafer_l_stockings",
+    "Body__loafer_r_stockings",
+    "Body__stockings",
+    "stockings"
+   ],
+   "bust_small": [
+    "Body__shirt",
+    "bow",
+    "shirt",
+    "suspenders"
+   ],
+   "thick_thigh": [
+    "Body__shirt",
+    "Body__shirt_stockings",
+    "Body__stockings",
+    "stockings"
+   ],
+   "thick_waist": [
+    "Body__shirt",
+    "Body__shirt_stockings",
+    "Body__stockings",
+    "shirt",
+    "skirt",
+    "stockings",
+    "suspenders"
+   ],
+   "thick_hips": [
+    "Body__shirt",
+    "Body__shirt_stockings",
+    "Body__stockings",
+    "shirt",
+    "skirt",
+    "stockings"
+   ]
+  },
+  "toon": {
+   "bust_large": [
+    "Body__exposed",
+    "Body__exposed__outline",
+    "Body__shirt",
+    "Body__shirt__outline",
+    "bow",
+    "bow__outline",
+    "shirt",
+    "shirt__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "thick_arm": [
+    "Body__exposed",
+    "Body__exposed__outline",
+    "Body__shirt",
+    "Body__shirt__outline",
+    "shirt",
+    "shirt__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "len_neck": [
+    "Body__exposed",
+    "Body__exposed__outline",
+    "Body__shirt",
+    "Body__shirt__outline",
+    "shirt",
+    "shirt__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "len_torso": [
+    "Body__exposed",
+    "Body__exposed__outline",
+    "Body__shirt",
+    "Body__shirt__outline",
+    "Body__shirt_stockings",
+    "Body__shirt_stockings__outline",
+    "Body__stockings",
+    "Body__stockings__outline",
+    "bow",
+    "bow__outline",
+    "shirt",
+    "shirt__outline",
+    "skirt",
+    "skirt__outline",
+    "stockings",
+    "stockings__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "len_shoulder": [
+    "Body__exposed",
+    "Body__exposed__outline",
+    "Body__shirt",
+    "Body__shirt__outline",
+    "shirt",
+    "shirt__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "len_arm": [
+    "Body__exposed",
+    "Body__exposed__outline",
+    "Body__shirt",
+    "Body__shirt__outline",
+    "shirt",
+    "shirt__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "thick_calf": [
+    "Body__loafer_l_stockings",
+    "Body__loafer_l_stockings__outline",
+    "Body__loafer_r_stockings",
+    "Body__loafer_r_stockings__outline",
+    "Body__stockings",
+    "Body__stockings__outline",
+    "stockings",
+    "stockings__outline"
+   ],
+   "len_leg": [
+    "Body__loafer_l_stockings",
+    "Body__loafer_l_stockings__outline",
+    "Body__loafer_r_stockings",
+    "Body__loafer_r_stockings__outline",
+    "Body__stockings",
+    "Body__stockings__outline",
+    "stockings",
+    "stockings__outline"
+   ],
+   "bust_small": [
+    "Body__shirt",
+    "Body__shirt__outline",
+    "bow",
+    "bow__outline",
+    "shirt",
+    "shirt__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "thick_thigh": [
+    "Body__shirt",
+    "Body__shirt__outline",
+    "Body__shirt_stockings",
+    "Body__shirt_stockings__outline",
+    "Body__stockings",
+    "Body__stockings__outline",
+    "stockings",
+    "stockings__outline"
+   ],
+   "thick_waist": [
+    "Body__shirt",
+    "Body__shirt__outline",
+    "Body__shirt_stockings",
+    "Body__shirt_stockings__outline",
+    "Body__stockings",
+    "Body__stockings__outline",
+    "shirt",
+    "shirt__outline",
+    "skirt",
+    "skirt__outline",
+    "stockings",
+    "stockings__outline",
+    "suspenders",
+    "suspenders__outline"
+   ],
+   "thick_hips": [
+    "Body__shirt",
+    "Body__shirt__outline",
+    "Body__shirt_stockings",
+    "Body__shirt_stockings__outline",
+    "Body__stockings",
+    "Body__stockings__outline",
+    "shirt",
+    "shirt__outline",
+    "skirt",
+    "skirt__outline",
+    "stockings",
+    "stockings__outline"
+   ]
+  },
+  "base_pbr": {
+   "bust_small": [
+    "Body"
+   ],
+   "bust_large": [
+    "Body"
+   ],
+   "thick_thigh": [
+    "Body"
+   ],
+   "thick_calf": [
+    "Body"
+   ],
+   "thick_arm": [
+    "Body"
+   ],
+   "thick_waist": [
+    "Body"
+   ],
+   "thick_hips": [
+    "Body"
+   ],
+   "len_neck": [
+    "Body"
+   ],
+   "len_torso": [
+    "Body"
+   ],
+   "len_shoulder": [
+    "Body"
+   ],
+   "len_arm": [
+    "Body"
+   ],
+   "len_leg": [
+    "Body"
+   ]
+  }
+ },
+ "bind_rebind": {
+  "gemhwang_pbr.glb": {
+   "arm_turn_deg": {
+    "J_Bip_L_UpperArm": 67.22,
+    "J_Bip_L_LowerArm": 8.35,
+    "J_Bip_R_UpperArm": 67.45,
+    "J_Bip_R_LowerArm": 8.62
+   },
+   "max_reskin_error_mm": 0.0
+  },
+  "gemhwang_toon.glb": {
+   "arm_turn_deg": {
+    "J_Bip_L_UpperArm": 67.22,
+    "J_Bip_L_LowerArm": 8.35,
+    "J_Bip_R_UpperArm": 67.45,
+    "J_Bip_R_LowerArm": 8.62
+   },
+   "max_reskin_error_mm": 0.0
+  },
+  "gemhwang_base_pbr.glb": {
+   "arm_turn_deg": {
+    "J_Bip_L_UpperArm": 67.22,
+    "J_Bip_L_LowerArm": 8.35,
+    "J_Bip_R_UpperArm": 67.45,
+    "J_Bip_R_LowerArm": 8.62
+   },
+   "max_reskin_error_mm": 0.0
+  }
+ },
+ "motions": [
+  {
+   "id": "idle",
+   "name_ko": "대기",
+   "source_clip": "Idle_Loop",
+   "source_library": "UAL1",
+   "duration_s": 2.5,
+   "frame_count": 76,
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "id": "walk",
+   "name_ko": "걷기",
+   "source_clip": "Walk_Loop",
+   "source_library": "UAL1",
+   "duration_s": 1.3333333333333333,
+   "frame_count": 41,
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "id": "jog",
+   "name_ko": "가볍게 달리기",
+   "source_clip": "Jog_Fwd_Loop",
+   "source_library": "UAL1",
+   "duration_s": 0.9333333333333333,
+   "frame_count": 29,
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "id": "sprint",
+   "name_ko": "전력 달리기",
+   "source_clip": "Sprint_Loop",
+   "source_library": "UAL1",
+   "duration_s": 0.6666666666666666,
+   "frame_count": 21,
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "id": "crouch",
+   "name_ko": "쪼그려 앉기",
+   "source_clip": "Crouch_Idle_Loop",
+   "source_library": "UAL1",
+   "duration_s": 2.933333333333333,
+   "frame_count": 89,
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "id": "sit",
+   "name_ko": "의자에 앉기",
+   "source_clip": "Sitting_Idle_Loop",
+   "source_library": "UAL1",
+   "duration_s": 1.6666666666666667,
+   "frame_count": 51,
+   "fps": 30,
+   "loop": true
+  },
+  {
+   "id": "talk",
+   "name_ko": "말하기",
+   "source_clip": "Idle_Talking_Loop",
+   "source_library": "UAL1",
+   "duration_s": 2.933333333333333,
+   "frame_count": 89,
+   "fps": 30,
+   "loop": true
+  }
+ ],
+ "variant": {
+  "id": "gemhwang_v4",
+  "base": "gemhwang_v3",
+  "tool": "tools/detail/gem_v4.py",
+  "baked_body_morphs": {
+   "thick_thigh": -0.8,
+   "thick_calf": -1.2
+  }
+ }
+}
